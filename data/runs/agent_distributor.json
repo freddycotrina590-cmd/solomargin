@@ -2,18 +2,18 @@
   "agent_name": "distributor",
   "role": "Distribuidor IndexNow y APIs Oficiales",
   "status": "ok",
-  "summary": "[EN VIVO] IndexNow: warning (16 URLs) · Dev.to: warning · Hashnode: awaiting_api_key.",
-  "started_at": "2026-12-10T03:55:51+00:00",
-  "finished_at": "2026-12-10T03:56:56+00:00",
-  "duration_seconds": 65.094,
+  "summary": "[DRY-RUN] IndexNow: dry-run (23 URLs) · Dev.to: awaiting_api_key · Hashnode: awaiting_api_key.",
+  "started_at": "2026-12-10T04:52:17+00:00",
+  "finished_at": "2026-12-10T04:52:17+00:00",
+  "duration_seconds": 0.003,
   "artifacts": [
-    "data/distribution_state.json"
+    "data\\distribution_state.json"
   ],
   "metrics": {
-    "live": true,
-    "sitemap_urls": 16,
-    "indexnow_status": "warning",
-    "devto_status": "warning",
+    "live": false,
+    "sitemap_urls": 23,
+    "indexnow_status": "dry-run",
+    "devto_status": "awaiting_api_key",
     "hashnode_status": "awaiting_api_key"
   },
   "errors": []

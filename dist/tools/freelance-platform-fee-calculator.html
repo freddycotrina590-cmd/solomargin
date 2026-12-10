@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Platform Fee Calculator — Upwork, Fiverr, PayPal &amp; Stripe | SoloMargin</title>
+  <meta name="description" content="Calculate Upwork, Fiverr, PayPal, and Stripe fees and find the exact invoice total so marketplace fees never shrink your net pay." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-platform-fee-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Freelance Platform Fee Calculator — Upwork, Fiverr, PayPal &amp; Stripe | SoloMargin" />
+  <meta property="og:description" content="Calculate Upwork, Fiverr, PayPal, and Stripe fees and find the exact invoice total so marketplace fees never shrink your net pay." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-platform-fee-calculator.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Freelance Platform Fee Calculator — Upwork, Fiverr, PayPal &amp; Stripe | SoloMargin" />
+  <meta name="twitter:description" content="Calculate Upwork, Fiverr, PayPal, and Stripe fees and find the exact invoice total so marketplace fees never shrink your net pay." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Platform Fee Calculator — Upwork, Fiverr, PayPal & Stripe", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't adding 10% recover a 10% Upwork fee?", "acceptedAnswer": {"@type": "Answer", "text": "Charging $1,100 minus a 10% fee ($110) leaves you with $990. Dividing by (1 - 0.10) gives $1,111.11 so you keep the full $1,000."}}, {"@type": "Question", "name": "Should freelancers list payment fees as a separate line item?", "acceptedAnswer": {"@type": "Answer", "text": "Usually it is cleaner to bake payment and platform overhead into your base project or hourly rate."}}, {"@type": "Question", "name": "How much does Fiverr take on orders and tips?", "acceptedAnswer": {"@type": "Answer", "text": "Fiverr charges sellers a flat 20% service fee across gig orders, extras, and tips."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">Free Tools</a>
+        <a href="../store/index.html">Pro Kits</a>
+        <a href="../blog/index.html">Guides</a>
+        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal &amp; Stripe)</h1>
+      <p class="lead" style="margin-left:0;">See exact marketplace or payment fees and calculate the exact invoice amount (gross-up) so you take home 100% of your target pay.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field">
+            <label for="pf-platform">Platform / Payment Processor</label>
+            <select id="pf-platform" onchange="applyPlatformPreset()">
+              <option value="upwork">Upwork (10% flat fee)</option>
+              <option value="fiverr">Fiverr (20% seller fee)</option>
+              <option value="paypal">PayPal Standard (3.49% + $0.49)</option>
+              <option value="stripe">Stripe Card (2.9% + $0.30)</option>
+              <option value="custom">Custom Fee (%)</option>
+            </select>
+          </div>
+          <div class="field"><label for="pf-net">Desired Take-Home Amount ($)</label><input id="pf-net" type="number" value="1500" min="1" oninput="calcPlatformFee()"></div>
+          <div class="field"><label for="pf-pct">Platform Fee Rate (%)</label><input id="pf-pct" type="number" value="10" min="0" max="50" step="0.1" oninput="calcPlatformFee()"></div>
+          <div class="field"><label for="pf-fixed">Fixed Fee per Invoice ($)</label><input id="pf-fixed" type="number" value="0" min="0" step="0.01" oninput="calcPlatformFee()"></div>
+        </div>
+        <div>
+          <div class="card" id="pf-summary">
+            <div class="metric-box"><div class="metric-label">Invoice Amount to Charge (To Keep 100%)</div><div class="metric-val" id="pf-gross">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Platform Fee Paid on Gross Invoice</div><div class="metric-val" id="pf-fee" style="color:#f59e0b;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Take-Home If You Absorb Fees Instead</div><div class="metric-val" id="pf-absorbed" style="color:#38bdf8;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('pf-summary', this)">Copy Fee Breakdown</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">PRO DOWNLOADABLE KIT · $19</span>
+      <h2 style="margin: 10px 0 6px;">Build Fees &amp; Margin Buffers Into Every Quote</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Freelance Pricing OS:</strong> Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy Now — PayPal or Card ($19)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Gross-Up Invoice = (Desired Net + Fixed Fee) / (1 - Platform Fee Rate). Simply adding 10% on top of $1,000 leaves you short because the platform charges 10% on the new higher total.</p>
+        <div class="faq-item"><h3>Why doesn&#x27;t adding 10% recover a 10% Upwork fee?</h3><p>Charging $1,100 minus a 10% fee ($110) leaves you with $990. Dividing by (1 - 0.10) gives $1,111.11 so you keep the full $1,000.</p></div><div class="faq-item"><h3>Should freelancers list payment fees as a separate line item?</h3><p>Usually it is cleaner to bake payment and platform overhead into your base project or hourly rate.</p></div><div class="faq-item"><h3>How much does Fiverr take on orders and tips?</h3><p>Fiverr charges sellers a flat 20% service fee across gig orders, extras, and tips.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a><a class="btn btn-secondary" href="project-quote-margin-calculator.html">3-Tier Project Quote Calculator</a><a class="btn btn-secondary" href="client-discount-break-even-calculator.html">Discount Break-Even Calculator</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;"><strong>Save this system in Excel:</strong> Freelance Pricing OS ($19)</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Copy Calculator Link</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Get Pro Kit ($19)</button>
+        <button class="sticky-close" type="button" aria-label="Close" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Pro Kit Checkout</h3>
+      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function applyPlatformPreset() {
+      const p = document.getElementById('pf-platform').value;
+      const pctEl = document.getElementById('pf-pct');
+      const fixEl = document.getElementById('pf-fixed');
+      if (p === 'upwork') { pctEl.value = 10; fixEl.value = 0; }
+      else if (p === 'fiverr') { pctEl.value = 20; fixEl.value = 0; }
+      else if (p === 'paypal') { pctEl.value = 3.49; fixEl.value = 0.49; }
+      else if (p === 'stripe') { pctEl.value = 2.9; fixEl.value = 0.30; }
+      calcPlatformFee();
+    }
+    function calcPlatformFee() {
+      const target = parseFloat(document.getElementById('pf-net').value) || 0;
+      const pct = Math.min(0.80, (parseFloat(document.getElementById('pf-pct').value) || 0) / 100);
+      const fixed = parseFloat(document.getElementById('pf-fixed').value) || 0;
+      const gross = (target + fixed) / (1 - pct);
+      const fee = gross - target;
+      const absorbed = Math.max(0, target - (target * pct + fixed));
+      document.getElementById('pf-gross').textContent = fmtUSD(gross);
+      document.getElementById('pf-fee').textContent = fmtUSD(fee);
+      document.getElementById('pf-absorbed').textContent = fmtUSD(absorbed);
+    }
+    calcPlatformFee();
+    </script>
+</body>
+</html>

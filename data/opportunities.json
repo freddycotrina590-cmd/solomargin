@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T03:55:51+00:00",
+  "updated_at": "2026-12-10T04:52:16+00:00",
   "niche": "freelancers-solopreneurs",
   "llm_mode": "deterministic",
   "active_opportunities": [
@@ -90,31 +90,75 @@
       "target_product_slug": "freelance-pricing-os",
       "conversion_angle": "See how much extra work a 15% client discount forces you to deliver just to make the same profit.",
       "status": "published"
-    }
-  ],
-  "backlog": [
+    },
+    {
+      "tool_slug": "freelance-platform-fee-calculator",
+      "title": "Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal & Stripe)",
+      "primary_keyword": "upwork fiverr paypal fee calculator",
+      "search_intent": "high-commercial",
+      "estimated_monthly_searches": 18500,
+      "opportunity_score": 95,
+      "target_product_slug": "freelance-pricing-os",
+      "conversion_angle": "Gross up your client invoice so marketplace and payment processor fees never cut into your net pay.",
+      "status": "published"
+    },
     {
       "tool_slug": "contractor-vs-employee-cost-calculator",
       "title": "Contractor vs Full-Time Employee Cost Calculator",
       "primary_keyword": "contractor vs employee cost calculator",
-      "opportunity_score": 83,
+      "search_intent": "high-commercial",
+      "estimated_monthly_searches": 7800,
+      "opportunity_score": 86,
       "target_product_slug": "retainer-profit-kit",
-      "status": "backlog"
+      "conversion_angle": "Show clients why hiring you on a monthly retainer costs less than a salaried full-time hire.",
+      "status": "published"
     },
     {
       "tool_slug": "saas-mrr-freelance-bridge-calculator",
-      "title": "Freelance-to-Retainer MRR Stability Calculator",
-      "primary_keyword": "freelance recurring revenue calculator",
-      "opportunity_score": 81,
+      "title": "Retainer MRR Salary-Replacement Calculator",
+      "primary_keyword": "retainer clients to replace salary calculator",
+      "search_intent": "high-commercial",
+      "estimated_monthly_searches": 5100,
+      "opportunity_score": 84,
+      "target_product_slug": "retainer-profit-kit",
+      "conversion_angle": "Calculate the exact number of monthly retainer clients needed to replace your full-time paycheck.",
+      "status": "published"
+    },
+    {
+      "tool_slug": "quarterly-estimated-tax-penalty-estimator",
+      "title": "Quarterly Self-Employment Tax Safe-Harbor Estimator",
+      "primary_keyword": "quarterly tax safe harbor calculator",
+      "search_intent": "problem-solving",
+      "estimated_monthly_searches": 6900,
+      "opportunity_score": 85,
+      "target_product_slug": "solopreneur-tax-runway",
+      "conversion_angle": "Calculate safe-harbor quarterly tax transfers so you stay penalty-free all year.",
+      "status": "published"
+    }
+  ],
+  "backlog": [
+    {
+      "tool_slug": "scope-creep-cost-estimator",
+      "title": "Unbilled Scope Creep Annual Loss Estimator",
+      "primary_keyword": "scope creep cost calculator",
+      "opportunity_score": 82,
       "target_product_slug": "retainer-profit-kit",
       "status": "backlog"
     },
     {
-      "tool_slug": "quarterly-estimated-tax-penalty-estimator",
-      "title": "Self-Employment Tax Safe-Harbor Estimator",
-      "primary_keyword": "quarterly tax safe harbor calculator",
-      "opportunity_score": 80,
+      "tool_slug": "freelance-equipment-roi-calculator",
+      "title": "Freelance Software & Equipment Break-Even Calculator",
+      "primary_keyword": "freelance expense break-even calculator",
+      "opportunity_score": 79,
       "target_product_slug": "solopreneur-tax-runway",
+      "status": "backlog"
+    },
+    {
+      "tool_slug": "value-based-pricing-anchor-generator",
+      "title": "Value-Based Project ROI Price Anchor Calculator",
+      "primary_keyword": "value based pricing calculator",
+      "opportunity_score": 84,
+      "target_product_slug": "freelance-pricing-os",
       "status": "backlog"
     }
   ]

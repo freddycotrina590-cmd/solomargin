@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarterly Self-Employment Tax Safe-Harbor Estimator (Free) | SoloMargin</title>
+  <meta name="description" content="Estimate your annual safe-harbor tax target and quarterly self-employment tax payments to avoid underpayment penalties." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/quarterly-estimated-tax-penalty-estimator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quarterly Self-Employment Tax Safe-Harbor Estimator (Free) | SoloMargin" />
+  <meta property="og:description" content="Estimate your annual safe-harbor tax target and quarterly self-employment tax payments to avoid underpayment penalties." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/quarterly-estimated-tax-penalty-estimator.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quarterly Self-Employment Tax Safe-Harbor Estimator (Free) | SoloMargin" />
+  <meta name="twitter:description" content="Estimate your annual safe-harbor tax target and quarterly self-employment tax payments to avoid underpayment penalties." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Quarterly Self-Employment Tax Safe-Harbor Estimator (Free)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the 100% / 110% safe-harbor rule mean?", "acceptedAnswer": {"@type": "Answer", "text": "Paying at least 100% of last year's tax (110% if prior AGI exceeded $150k) in timely quarterly installments generally avoids underpayment penalties even if income grows."}}, {"@type": "Question", "name": "Is this formal tax advice?", "acceptedAnswer": {"@type": "Answer", "text": "No—use this estimator for cash budgeting and confirm exact filings with a licensed CPA in your jurisdiction."}}, {"@type": "Question", "name": "How should I save for taxes between quarterly deadlines?", "acceptedAnswer": {"@type": "Answer", "text": "Automate a transfer into your Tax Savings account on every invoice payment."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">Free Tools</a>
+        <a href="../store/index.html">Pro Kits</a>
+        <a href="../blog/index.html">Guides</a>
+        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Quarterly Self-Employment Tax Safe-Harbor Estimator</h1>
+      <p class="lead" style="margin-left:0;">Estimate your safe-harbor quarterly tax target (100% or 110% of prior-year tax vs 90% of current-year estimate).</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="qt-prior">Prior Year Total Tax Liability ($)</label><input id="qt-prior" type="number" value="14000" min="0" oninput="calcSafeHarbor()"></div>
+          <div class="field"><label for="qt-curr">Estimated Current Year Tax ($)</label><input id="qt-curr" type="number" value="18500" min="0" oninput="calcSafeHarbor()"></div>
+          <div class="field">
+            <label for="qt-high">Prior Year AGI Over $150,000?</label>
+            <select id="qt-high" onchange="calcSafeHarbor()">
+              <option value="no">No (100% Safe Harbor)</option>
+              <option value="yes">Yes (110% Safe Harbor)</option>
+            </select>
+          </div>
+          <div class="field"><label for="qt-paid">Estimated Taxes Already Paid YTD ($)</label><input id="qt-paid" type="number" value="4000" min="0" oninput="calcSafeHarbor()"></div>
+        </div>
+        <div>
+          <div class="card" id="qt-summary">
+            <div class="metric-box"><div class="metric-label">Minimum Annual Safe-Harbor Target</div><div class="metric-val" id="qt-target">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Quarterly Transfer Benchmark</div><div class="metric-val" id="qt-qtr" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Remaining Safe-Harbor Balance</div><div class="metric-val" id="qt-rem" style="color:#f59e0b;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('qt-summary', this)">Copy Safe-Harbor Plan</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">PRO DOWNLOADABLE KIT · $12</span>
+      <h2 style="margin: 10px 0 6px;">Automate Your Monthly &amp; Quarterly Tax Reserve</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Solopreneur Tax &amp; Runway Tracker:</strong> 12-Month Runway &amp; Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('solopreneur-tax-runway', 'paypal')">Buy Now — PayPal or Card ($12)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Safe-Harbor Minimum = min(Prior-Year Tax × 100% or 110%, Current-Year Estimated Tax × 90%). Dividing by 4 gives your quarterly benchmark.</p>
+        <div class="faq-item"><h3>What does the 100% / 110% safe-harbor rule mean?</h3><p>Paying at least 100% of last year&#x27;s tax (110% if prior AGI exceeded $150k) in timely quarterly installments generally avoids underpayment penalties even if income grows.</p></div><div class="faq-item"><h3>Is this formal tax advice?</h3><p>No—use this estimator for cash budgeting and confirm exact filings with a licensed CPA in your jurisdiction.</p></div><div class="faq-item"><h3>How should I save for taxes between quarterly deadlines?</h3><p>Automate a transfer into your Tax Savings account on every invoice payment.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="freelance-tax-runway-calculator.html">Tax Reserve &amp; Runway Calculator</a><a class="btn btn-secondary" href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a><a class="btn btn-secondary" href="day-rate-to-salary-converter.html">Day Rate vs Salary Converter</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;"><strong>Save this system in Excel:</strong> Solopreneur Tax &amp; Runway Tracker ($12)</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Copy Calculator Link</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('solopreneur-tax-runway', 'paypal')">Get Pro Kit ($12)</button>
+        <button class="sticky-close" type="button" aria-label="Close" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Pro Kit Checkout</h3>
+      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcSafeHarbor() {
+      const prior = parseFloat(document.getElementById('qt-prior').value) || 0;
+      const curr = parseFloat(document.getElementById('qt-curr').value) || 0;
+      const high = document.getElementById('qt-high').value === 'yes';
+      const paid = parseFloat(document.getElementById('qt-paid').value) || 0;
+      const priorRule = prior * (high ? 1.10 : 1.00);
+      const currRule = curr * 0.90;
+      const target = Math.min(priorRule, currRule);
+      const rem = Math.max(0, target - paid);
+      document.getElementById('qt-target').textContent = fmtUSD(target) + '/yr';
+      document.getElementById('qt-qtr').textContent = fmtUSD(target / 4) + '/qtr';
+      document.getElementById('qt-rem').textContent = fmtUSD(rem);
+    }
+    calcSafeHarbor();
+    </script>
+</body>
+</html>

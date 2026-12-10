@@ -48,10 +48,10 @@ class QAPublisherAgent(BaseAgent):
         tools_count = len(list((self.dist_dir / "tools").glob("*.html"))) if (self.dist_dir / "tools").exists() else 0
         blog_count = len([p for p in (self.dist_dir / "blog").glob("*.html") if p.name != "index.html"]) if (self.dist_dir / "blog").exists() else 0
 
-        if tools_count < 8:
-            errors.append(f"Expected 8 interactive tool pages in dist/tools/, found {tools_count}")
-        if blog_count < 5:
-            errors.append(f"Expected 5 blog articles in dist/blog/, found {blog_count}")
+        if tools_count < 12:
+            errors.append(f"Expected 12 interactive tool pages in dist/tools/, found {tools_count}")
+        if blog_count < 8:
+            errors.append(f"Expected 8 blog articles in dist/blog/, found {blog_count}")
 
         required_images = [
             self.dist_dir / "assets" / "og-cover.png",

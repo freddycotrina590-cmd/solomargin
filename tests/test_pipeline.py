@@ -29,8 +29,8 @@ class SoloMarginPipelineTests(unittest.TestCase):
         self.assertEqual(qa_report["status"], "PASS")
         self.assertEqual(qa_report["broken_links"], [])
         self.assertEqual(qa_report["seo_issues"], [])
-        self.assertEqual(qa_report["tools_count"], 8)
-        self.assertEqual(qa_report["blog_articles_count"], 5)
+        self.assertEqual(qa_report["tools_count"], 12)
+        self.assertEqual(qa_report["blog_articles_count"], 8)
         self.assertEqual(qa_report["verified_zips"], 3)
         self.assertGreater(qa_report["verified_excel_formulas"], 20)
 
@@ -60,12 +60,14 @@ class SoloMarginPipelineTests(unittest.TestCase):
 
         store_html = (PROJECT_ROOT / "dist" / "store" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Buy Now", store_html)
+        self.assertIn("excel-preview", store_html)
         self.assertNotIn("Setup Pending", store_html)
         self.assertNotIn("Buy with Crypto", store_html)
 
-        tool_html = (PROJECT_ROOT / "dist" / "tools" / "day-rate-to-salary-converter.html").read_text(encoding="utf-8")
+        tool_html = (PROJECT_ROOT / "dist" / "tools" / "freelance-platform-fee-calculator.html").read_text(encoding="utf-8")
         self.assertIn("application/ld+json", tool_html)
         self.assertIn("FAQPage", tool_html)
+        self.assertIn("sticky-cta", tool_html)
 
         for zip_name in [
             "freelance-pricing-os.zip",

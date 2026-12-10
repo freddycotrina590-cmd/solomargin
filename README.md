@@ -1,34 +1,38 @@
-# SoloMargin — Multi-Agent Digital Assets & Treasury System ($0 Bootstrapping)
+# SoloMargin — 12 Free Financial & Pricing Calculators for Freelancers
 
-Sistema multi-agente modular en Python que investiga oportunidades SEO para freelancers, construye micro-herramientas web gratuitas, empaqueta kits digitales Pro (`.xlsx` con fórmulas reales + plantillas `.md` en `.zip`), redacta guías SEO y materiales de distribución orgánica, audita la calidad técnica y controla ingresos PayPal/Cripto con una escalera de reinversión por hitos.
+**Live Site:** https://freddycotrina590-cmd.github.io/solomargin/  
+**Pro Excel Kits Store:** https://freddycotrina590-cmd.github.io/solomargin/store/index.html
 
-## Arquitectura de los 5 Agentes (`agents/`)
-1. `ResearcherAgent` (`agents/researcher.py`) — Valida pares *Herramienta Gratuita -> Producto Pro* y mantiene `data/opportunities.json`.
-2. `BuilderAgent` (`agents/builder.py` + `agents/xlsx_builder.py` + `agents/web_assets.py`) — Genera los 3 `.zip` en `products/` y todo el sitio estático en `dist/`.
-3. `CopywriterSEOAgent` (`agents/copywriter_seo.py`) — Genera 3 artículos SEO, `sitemap.xml`, `robots.txt` y copys orgánicos en `distribution/`.
-4. `QAPublisherAgent` (`agents/qa_publisher.py`) — Verifica HTML, tags SEO, enlaces internos rotos, integridad de `.zip` y fórmulas en `.xlsx` (`data/qa_report.json`).
-5. `TreasuryAgent` (`agents/treasury.py`) — Administra `data/sales_ledger.json` (separando ventas reales de simuladas), sincronización opcional solo lectura y `data/reinvestment_plan.json`.
+SoloMargin is an open-source suite of **12 zero-signup browser calculators** and **formula-driven Excel templates** helping freelancers, consultants, and solo studios price accurately and protect margins.
 
-## Comandos Principales
-```powershell
-# Ejecutar ciclo completo de los 5 agentes
-.\.venv\Scripts\python orchestrator.py --mode full
+## 12 Free Interactive Calculators
+1. [Freelance Hourly Rate Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-hourly-rate-calculator.html)
+2. [Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal & Stripe)](https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-platform-fee-calculator.html)
+3. [Project Quote & 3-Tier Margin Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/project-quote-margin-calculator.html)
+4. [Monthly Retainer Pricing Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/retainer-pricing-calculator.html)
+5. [Consultant Day Rate to Full-Time Salary Converter](https://freddycotrina590-cmd.github.io/solomargin/tools/day-rate-to-salary-converter.html)
+6. [Contractor vs Full-Time Employee Cost Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/contractor-vs-employee-cost-calculator.html)
+7. [Retainer MRR Salary-Replacement Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/saas-mrr-freelance-bridge-calculator.html)
+8. [Solo Studio Utilization & Capacity Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/agency-utilization-rate-calculator.html)
+9. [Client Discount vs Margin Break-Even Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/client-discount-break-even-calculator.html)
+10. [Freelance Tax Reserve & Cash Runway Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-tax-runway-calculator.html)
+11. [Quarterly Self-Employment Tax Safe-Harbor Estimator](https://freddycotrina590-cmd.github.io/solomargin/tools/quarterly-estimated-tax-penalty-estimator.html)
+12. [Late Invoice Fee & Follow-Up Email Generator](https://freddycotrina590-cmd.github.io/solomargin/tools/late-fee-invoice-calculator.html)
 
-# Reconstruir productos, sitio web, SEO y QA
-.\.venv\Scripts\python orchestrator.py --mode build
+## Pro Business Kits (Instant ZIP + Excel Workbooks)
+- **Freelance Pricing OS (\$19):** Rate & Profit Planner + 3-Tier Quote Builder + Client Proposal & Rate Increase Scripts.
+- **Retainer Profit Kit (\$15):** Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist & Change Order Pack.
+- **Solopreneur Tax & Runway Tracker (\$12):** 12-Month Runway & Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.
 
-# Evaluar tesorería y reinversión
-.\.venv\Scripts\python orchestrator.py --mode treasury
+---
 
-# Simular venta de prueba (no afecta datos reales)
-.\.venv\Scripts\python orchestrator.py --record-sale --product freelance-pricing-os --channel paypal --amount 19 --simulated
+## Multi-Agent Automation Architecture (7 Python Agents)
+1. `ResearcherAgent` (`agents/researcher.py`) — Validates SEO tool opportunities and backlog.
+2. `BuilderAgent` (`agents/builder.py`) — Builds `.xlsx` formula workbooks, `.zip` kits, cover PNGs, and static pages in `dist/`.
+3. `CopywriterSEOAgent` (`agents/copywriter_seo.py`) — Generates 8 SEO guides, `sitemap.xml`, `feed.xml`, `robots.txt`, and organic launch kits.
+4. `QAPublisherAgent` (`agents/qa_publisher.py`) — Audits HTML, JSON-LD schema, links, `.zip` integrity, and `.xlsx` formulas.
+5. `TreasuryAgent` (`agents/treasury.py`) — Tracks PayPal/Crypto revenue and milestone reinvestment ladder.
+6. `DistributorAgent` (`agents/distributor.py`) — Submits IndexNow pings and publishes via official Dev.to/Hashnode APIs idempotently.
+7. `GitSyncAgent` (`agents/git_deployer.py`) — Syncs changes and pushes deployments automatically.
 
-# Limpiar simulación
-.\.venv\Scripts\python orchestrator.py --reset-simulation
-
-# Iniciar panel local + vista previa del sitio
-.\.venv\Scripts\python dashboard_server.py
-
-# Ejecutar suite de pruebas
-.\.venv\Scripts\python -m unittest discover -s tests -v
-```
+Guía de administración en español: [INICIO_RAPIDO.md](INICIO_RAPIDO.md).

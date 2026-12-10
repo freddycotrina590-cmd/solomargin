@@ -1,25 +1,180 @@
 {
-  "run_at": "2026-12-10T03:56:56+00:00",
-  "mode": "distribute",
+  "run_at": "2026-12-10T04:52:17+00:00",
+  "mode": "full",
   "overall_status": "ok",
   "agents": [
+    {
+      "agent_name": "researcher",
+      "role": "Investigador de Oportunidades",
+      "status": "ok",
+      "summary": "12 herramientas activas validadas + 3 en backlog.",
+      "started_at": "2026-12-10T04:52:16+00:00",
+      "finished_at": "2026-12-10T04:52:16+00:00",
+      "duration_seconds": 0.003,
+      "artifacts": [
+        "data\\opportunities.json"
+      ],
+      "metrics": {
+        "active_opportunities": 12,
+        "backlog_ideas": 3,
+        "llm_mode": "deterministic"
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "builder",
+      "role": "Constructor de Productos y Sitio Web",
+      "status": "ok",
+      "summary": "3 kits Pro (.zip + .xlsx) y 25 archivos web generados en dist/.",
+      "started_at": "2026-12-10T04:52:16+00:00",
+      "finished_at": "2026-12-10T04:52:17+00:00",
+      "duration_seconds": 0.305,
+      "artifacts": [
+        "data\\products_catalog.json",
+        "products\\covers\\freelance-pricing-os-cover.png",
+        "dist\\assets\\covers\\freelance-pricing-os-cover.png",
+        "products\\covers\\retainer-profit-kit-cover.png",
+        "dist\\assets\\covers\\retainer-profit-kit-cover.png",
+        "products\\covers\\solopreneur-tax-runway-cover.png",
+        "dist\\assets\\covers\\solopreneur-tax-runway-cover.png",
+        "dist\\assets\\og-cover.png",
+        "dist\\assets\\styles.css",
+        "dist\\assets\\app.js",
+        "dist\\index.html",
+        "dist\\store\\index.html",
+        "dist\\tools\\freelance-hourly-rate-calculator.html",
+        "dist\\tools\\project-quote-margin-calculator.html",
+        "dist\\tools\\retainer-pricing-calculator.html",
+        "dist\\tools\\freelance-tax-runway-calculator.html",
+        "dist\\tools\\late-fee-invoice-calculator.html",
+        "dist\\tools\\day-rate-to-salary-converter.html",
+        "dist\\tools\\agency-utilization-rate-calculator.html",
+        "dist\\tools\\client-discount-break-even-calculator.html",
+        "dist\\tools\\freelance-platform-fee-calculator.html",
+        "dist\\tools\\contractor-vs-employee-cost-calculator.html",
+        "dist\\tools\\saas-mrr-freelance-bridge-calculator.html",
+        "dist\\tools\\quarterly-estimated-tax-penalty-estimator.html",
+        "dist\\googlef3679bf3dcf3a86b.html",
+        "dist\\8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt"
+      ],
+      "metrics": {
+        "products_built": 3,
+        "web_files_built": 25
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "copywriter_seo",
+      "role": "Agente de Copy, SEO y Distribución",
+      "status": "ok",
+      "summary": "8 artículos SEO, sitemap.xml, feed.xml, robots.txt y materiales de distribución generados.",
+      "started_at": "2026-12-10T04:52:17+00:00",
+      "finished_at": "2026-12-10T04:52:17+00:00",
+      "duration_seconds": 0.032,
+      "artifacts": [
+        "dist\\blog\\index.html",
+        "dist\\blog\\how-to-calculate-your-freelance-hourly-rate.html",
+        "dist\\blog\\how-to-price-monthly-retainers-without-scope-creep.html",
+        "dist\\blog\\freelance-tax-reserve-and-runway-guide.html",
+        "dist\\blog\\consultant-day-rate-vs-full-time-salary-guide.html",
+        "dist\\blog\\why-client-discounts-destroy-freelance-profit-margins.html",
+        "dist\\blog\\upwork-fiverr-paypal-fees-how-much-to-add-to-your-rate.html",
+        "dist\\blog\\contractor-vs-full-time-employee-true-cost-breakdown.html",
+        "dist\\blog\\how-many-retainer-clients-to-replace-your-salary.html",
+        "dist\\sitemap.xml",
+        "dist\\robots.txt",
+        "dist\\feed.xml",
+        "distribution\\gumroad_payhip_listings.md",
+        "distribution\\organic_articles\\how-to-calculate-your-freelance-hourly-rate.md",
+        "distribution\\organic_articles\\how-to-price-monthly-retainers-without-scope-creep.md",
+        "distribution\\organic_articles\\freelance-tax-reserve-and-runway-guide.md",
+        "distribution\\organic_articles\\consultant-day-rate-vs-full-time-salary-guide.md",
+        "distribution\\organic_articles\\why-client-discounts-destroy-freelance-profit-margins.md",
+        "distribution\\organic_articles\\upwork-fiverr-paypal-fees-how-much-to-add-to-your-rate.md",
+        "distribution\\organic_articles\\contractor-vs-full-time-employee-true-cost-breakdown.md",
+        "distribution\\organic_articles\\how-many-retainer-clients-to-replace-your-salary.md",
+        "distribution\\social_threads.md",
+        "distribution\\launch_playbook.md"
+      ],
+      "metrics": {
+        "articles_published": 8,
+        "sitemap_urls": 23
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "qa_publisher",
+      "role": "Auditoría QA y Empaquetado",
+      "status": "ok",
+      "summary": "QA PASS: 24 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
+      "started_at": "2026-12-10T04:52:17+00:00",
+      "finished_at": "2026-12-10T04:52:17+00:00",
+      "duration_seconds": 0.146,
+      "artifacts": [
+        "data\\qa_report.json"
+      ],
+      "metrics": {
+        "qa_status": "PASS",
+        "html_pages": 24,
+        "verified_zips": 3,
+        "excel_formulas": 87,
+        "warnings": 0
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "treasury",
+      "role": "Tesorería y Reinversión",
+      "status": "ok",
+      "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
+      "started_at": "2026-12-10T04:52:17+00:00",
+      "finished_at": "2026-12-10T04:52:17+00:00",
+      "duration_seconds": 0.002,
+      "artifacts": [
+        "data\\sales_ledger.json",
+        "data\\reinvestment_plan.json"
+      ],
+      "metrics": {
+        "real_net_usd": 0,
+        "real_reinvestment_fund_usd": 0.0,
+        "real_level": 0,
+        "simulated_net_usd": 0
+      },
+      "errors": []
+    },
     {
       "agent_name": "distributor",
       "role": "Distribuidor IndexNow y APIs Oficiales",
       "status": "ok",
-      "summary": "[EN VIVO] IndexNow: warning (16 URLs) · Dev.to: warning · Hashnode: awaiting_api_key.",
-      "started_at": "2026-12-10T03:55:51+00:00",
-      "finished_at": "2026-12-10T03:56:56+00:00",
-      "duration_seconds": 65.094,
+      "summary": "[DRY-RUN] IndexNow: dry-run (23 URLs) · Dev.to: awaiting_api_key · Hashnode: awaiting_api_key.",
+      "started_at": "2026-12-10T04:52:17+00:00",
+      "finished_at": "2026-12-10T04:52:17+00:00",
+      "duration_seconds": 0.003,
       "artifacts": [
-        "data/distribution_state.json"
+        "data\\distribution_state.json"
       ],
       "metrics": {
-        "live": true,
-        "sitemap_urls": 16,
-        "indexnow_status": "warning",
-        "devto_status": "warning",
+        "live": false,
+        "sitemap_urls": 23,
+        "indexnow_status": "dry-run",
+        "devto_status": "awaiting_api_key",
         "hashnode_status": "awaiting_api_key"
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "git_sync",
+      "role": "Sincronización y Despliegue Git",
+      "status": "ok",
+      "summary": "Git listo (git.exe). 0 archivos pendientes en solomargin.",
+      "started_at": "2026-12-10T04:52:17+00:00",
+      "finished_at": "2026-12-10T04:52:17+00:00",
+      "duration_seconds": 0.243,
+      "artifacts": [],
+      "metrics": {
+        "git_available": true,
+        "pending_changes": 0,
+        "pushed": false
       },
       "errors": []
     }

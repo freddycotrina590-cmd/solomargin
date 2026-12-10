@@ -122,6 +122,72 @@ ARTICLES = [
             ),
         ],
     },
+    {
+        "slug": "upwork-fiverr-paypal-fees-how-much-to-add-to-your-rate",
+        "title": "Upwork, Fiverr & PayPal Fees: How Much to Add So You Keep 100% of Your Rate",
+        "description": "Stop losing 10% to 20% of your freelance pay to marketplace and payment fees—learn the exact gross-up formula.",
+        "tool_slug": "freelance-platform-fee-calculator",
+        "tool_label": "Freelance Platform Fee Calculator",
+        "product_slug": "freelance-pricing-os",
+        "sections": [
+            (
+                "Why Adding 10% Still Leaves You Short",
+                "If you want $1,000 net on a 10% fee platform and bill $1,100, the 10% fee takes $110 and leaves you with $990. Because fees apply to the gross invoice, you must divide by (1 - fee rate).",
+            ),
+            (
+                "Use the Exact Gross-Up Formula",
+                "Gross Invoice = (Target Net + Fixed Transaction Fee) / (1 - Percentage Fee). For $1,000 net on a 10% platform, the exact invoice is $1,111.11.",
+            ),
+            (
+                "Bake Processor Overhead Into Your Standard Quote",
+                "Instead of itemizing processor fees awkwardly on client invoices, include fee buffers inside your base hourly and project rates.",
+            ),
+        ],
+    },
+    {
+        "slug": "contractor-vs-full-time-employee-true-cost-breakdown",
+        "title": "Contractor vs Full-Time Employee: The Real Cost Math Clients Need to See",
+        "description": "Learn how to compare a $95k salaried hire against a freelance retainer by accounting for payroll taxes, benefits, PTO, and overhead.",
+        "tool_slug": "contractor-vs-employee-cost-calculator",
+        "tool_label": "Contractor vs Employee Cost Calculator",
+        "product_slug": "retainer-profit-kit",
+        "sections": [
+            (
+                "Salary Is Only 70% to 75% of Employer Cost",
+                "Once an employer pays payroll taxes, health coverage, retirement match, paid vacation, and onboarding overhead, a $95,000 salary typically costs $122,000–$130,000 per year.",
+            ),
+            (
+                "How Freelancers Win Larger Retainers With ROI Math",
+                "Framing a $2,500/month retainer against the fully loaded cost of a full-time hire helps founders say yes quickly without budget friction.",
+            ),
+            (
+                "Keep Capacity Boundaries Clear",
+                "Define weekly response times and monthly hour caps so you deliver reliable outcomes without acting like an on-call employee.",
+            ),
+        ],
+    },
+    {
+        "slug": "how-many-retainer-clients-to-replace-your-salary",
+        "title": "How Many Monthly Retainer Clients Do You Need to Replace a Full-Time Salary?",
+        "description": "Calculate your exact gross MRR target after taxes and overhead—and see how 3 to 5 retainers create calm freelance income.",
+        "tool_slug": "saas-mrr-freelance-bridge-calculator",
+        "tool_label": "Retainer MRR Salary-Replacement Calculator",
+        "product_slug": "retainer-profit-kit",
+        "sections": [
+            (
+                "Start From Spendable Take-Home Pay, Not Gross Revenue",
+                "If you want $4,500/month take-home after a 25% tax reserve and $500/month in software expenses, you need $6,500/month in gross recurring revenue.",
+            ),
+            (
+                "The 4-Client Sweet Spot",
+                "Four retainers at $1,650–$1,800/month hit $6,600–$7,200 MRR while avoiding both single-client dependency and calendar overload.",
+            ),
+            (
+                "Pair Retainers With a 6-Month Cash Runway",
+                "Predictable recurring retainers plus a healthy tax and emergency reserve let you turn down bad-fit projects.",
+            ),
+        ],
+    },
 ]
 
 
@@ -366,20 +432,20 @@ Tienda Pro: {base_url}/store/index.html
 
 ## 1. Directorios Gratuitos de Herramientas (Product Hunt / BetaList / SaaSHub / AlternativeTo)
 - **Name:** SoloMargin
-- **Tagline (60 chars):** 8 free financial & pricing calculators for freelancers
+- **Tagline (60 chars):** 12 free financial & pricing calculators for freelancers
 - **URL:** {base_url}/
 - **Description:**
-  SoloMargin gives freelancers and solo consultants 8 free, zero-signup financial calculators (Hourly Rate, Day Rate vs Salary, 3-Tier Quote Margin, Monthly Retainer, Studio Utilization, Discount Break-Even, Tax Reserve & Runway, and Late Invoice Fee + Follow-Up Email Generator). Runs 100% in the browser, with optional $12–$19 formula-driven Excel kits for deeper workflows.
+  SoloMargin gives freelancers and solo consultants 12 free, zero-signup financial calculators (Hourly Rate, Upwork/Fiverr/PayPal Fee Gross-Up, Contractor vs Employee Cost, Retainer MRR Bridge, Day Rate vs Salary, 3-Tier Quote Margin, Monthly Retainer, Studio Utilization, Discount Break-Even, Tax Reserve & Runway, Safe-Harbor Quarterly Tax, and Late Invoice Fee + Follow-Up Email Generator). Runs 100% in the browser, with optional $12–$19 formula-driven Excel kits.
 - **Topics:** Freelancing, Finance, Productivity, Spreadsheets, Calculators
 
 ## 2. Show HN / IndieHackers Post
-- **Title:** Show IH: 8 free client-side pricing & margin calculators for freelancers (no signup)
+- **Title:** Show IH: 12 free client-side pricing & margin calculators for freelancers (no signup)
 - **Body:**
-  I kept seeing freelancers divide their target salary by 2,080 hours or give 15% discounts without realizing how fast their real profit margin collapses.
-  So I built SoloMargin ({base_url}/) — 8 completely free browser calculators covering hourly rates, day-rate-to-salary math, 3-tier quotes, retainers, utilization capacity, discount break-even, tax reserves, and overdue invoice follow-ups.
+  I kept seeing freelancers divide their target salary by 2,080 hours, lose 10%–20% to platform fees, or give 15% discounts without realizing how fast their real profit margin collapses.
+  So I built SoloMargin ({base_url}/) — 12 completely free browser calculators covering hourly rates, Upwork/Fiverr/PayPal gross-up fees, contractor vs employee ROI, retainer MRR targets, 3-tier quotes, utilization capacity, discount break-even, tax reserves, and overdue invoice follow-ups.
   No login, no email gate. Feedback on the formulas or edge cases is very welcome!
 
-## 3. Publicación de los 5 artículos SEO (Dev.to / Hashnode / Medium)
+## 3. Publicación de los 8 artículos SEO (Dev.to / Hashnode / Medium)
 Sube cada archivo `.md` de `distribution/organic_articles/` respetando el campo `canonical_url` para que los backlinks fortalezcan tu dominio principal en Google.
 
 ## 4. Comunidades de Valor (Reddit / LinkedIn / Grupos Freelance)

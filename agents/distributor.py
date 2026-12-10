@@ -102,13 +102,49 @@ class DistributorAgent(BaseAgent):
         newly_published: list[str] = []
         errors: list[str] = []
 
-        pending = [
+        # Sync already-published articles from Dev.to API to avoid duplicates across workflows
+        existing_canonicals: set[str] = set()
+        existing_titles: set[str] = set()
+        try:
+            me_req = urllib.request.Request(
+                "https://dev.to/api/articles/me?per_page=100",
+                headers={"api-key": api_key, "User-Agent": "SoloMargin-Publisher/1.0"},
+                method="GET",
+            )
+            with urllib.request.urlopen(me_req, timeout=15) as me_resp:
+                me_articles = json.loads(me_resp.read().decode("utf-8"))
+            if isinstance(me_articles, list):
+                for item in me_articles:
+                    c_url = str(item.get("canonical_url") or "").strip()
+                    t_str = str(item.get("title") or "").strip().lower()
+                    if c_url:
+                        existing_canonicals.add(c_url)
+                    if t_str:
+                        existing_titles.add(t_str)
+                    # Backfill slug into devto_state if canonical matches
+                    slug_part = c_url.rstrip("/").rsplit("/", 1)[-1].replace(".html", "")
+                    if slug_part and slug_part not in devto_state:
+                        devto_state[slug_part] = {
+                            "url": item.get("url", ""),
+                            "id": item.get("id"),
+                            "published_at": item.get("published_at") or utc_now_iso(),
+                        }
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError):
+            pass
+
+        all_articles = [
             _parse_markdown_article(md_file)
             for md_file in sorted(articles_dir.glob("*.md"))
         ]
-        pending = [art for art in pending if art["slug"] not in devto_state]
+        pending = [
+            art for art in all_articles
+            if art["slug"] not in devto_state
+            and art["canonical_url"] not in existing_canonicals
+            and art["title"].strip().lower() not in existing_titles
+        ]
 
-        for idx, art in enumerate(pending):
+        # Cap at 2 new articles per run with 32s spacing to stay safely under Dev.to's rate limit
+        for idx, art in enumerate(pending[:2]):
             if idx > 0:
                 time.sleep(32)
             payload = {

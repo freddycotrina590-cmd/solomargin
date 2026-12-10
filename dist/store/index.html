@@ -82,6 +82,29 @@
           <thead><tr><th>Pro Kit</th><th>Included Excel Tabs</th><th>Automated Formulas</th></tr></thead>
           <tbody><tr><td><strong>Freelance Pricing OS</strong></td><td>Rate Calculator, 3-Tier Quote Builder, Annual Profit Planner</td><td style='color:var(--muted);'>Break-even rate, margin buffer, 3-tier quote anchors, quarterly net</td></tr><tr><td><strong>Retainer Profit Kit</strong></td><td>Retainer Tier Designer, Scope-Creep Impact, Client Profitability</td><td style='color:var(--muted);'>10h/20h/35h margins, effective rate erosion, annualized overage value</td></tr><tr><td><strong>Tax &amp; Runway Tracker</strong></td><td>Monthly Ledger, Quarterly Tax Estimator, 12-Month Runway</td><td style='color:var(--muted);'>Pre-tax net, 25% tax transfer, 6-month emergency fund surplus/gap</td></tr></tbody>
         </table>
+        <h3 style="margin-top:22px;">Preview Inside the Excel Workbook (Blue = Edit, Green = Live Formula)</h3>
+        <table class="excel-preview">
+          <thead><tr><th>Cell</th><th>Parameter / Formula</th><th>Sample Value / Formula</th></tr></thead>
+          <tbody>
+            <tr><td>B4</td><td>Target Annual Net Income ($)</td><td class="excel-cell-in">$85,000.00</td></tr>
+            <tr><td>B6</td><td>Effective Tax Rate (%)</td><td class="excel-cell-in">25.0%</td></tr>
+            <tr><td>B10</td><td>Annual Gross Revenue Needed ($)</td><td class="excel-cell-out">=IFERROR((B4+(B5*12))/(1-B6),0)</td></tr>
+            <tr><td>B13</td><td>Recommended Hourly Rate ($)</td><td class="excel-cell-out">=B12*(1+B9)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section">
+      <div class="card">
+        <h2>Free Web Calculator vs. Pro Excel Kit</h2>
+        <table class="table-list">
+          <thead><tr><th>Capability</th><th>Free Calculators</th><th>Pro Excel Kits ($12–$19)</th></tr></thead>
+          <tbody>
+            <tr><td>Quick single-scenario calculation</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Save client-by-client history &amp; multi-tab links</td><td style="color:var(--muted);">Session only</td><td style="color:#6ee7b7;">Full Excel + Google Sheets</td></tr>
+            <tr><td>Client proposal, change order &amp; rate-increase scripts</td><td style="color:var(--muted);">—</td><td style="color:#6ee7b7;">Included (.md templates)</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
     

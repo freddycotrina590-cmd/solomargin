@@ -186,7 +186,48 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
 footer.site-footer {
   border-top: 1px solid rgba(148,163,184,0.16);
   margin-top: 48px;
-  padding: 28px 0;
+  padding: 28px 0 88px;
   color: var(--muted);
   font-size: 0.9rem;
+}
+.excel-preview {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+}
+.excel-preview th, .excel-preview td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+}
+.excel-preview th { background: #1e293b; color: #94a3b8; font-weight: 700; }
+.excel-cell-in { background: rgba(56,189,248,0.14); color: #7dd3fc; font-weight: 700; }
+.excel-cell-out { background: rgba(16,185,129,0.14); color: #6ee7b7; font-weight: 700; }
+.sticky-cta {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(960px, calc(100% - 24px));
+  background: rgba(15,23,42,0.96);
+  border: 1px solid rgba(16,185,129,0.5);
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  z-index: 60;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+.sticky-close {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 2px 6px;
 }

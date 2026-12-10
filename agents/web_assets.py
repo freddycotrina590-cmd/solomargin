@@ -195,9 +195,50 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
 footer.site-footer {
   border-top: 1px solid rgba(148,163,184,0.16);
   margin-top: 48px;
-  padding: 28px 0;
+  padding: 28px 0 88px;
   color: var(--muted);
   font-size: 0.9rem;
+}
+.excel-preview {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+}
+.excel-preview th, .excel-preview td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+}
+.excel-preview th { background: #1e293b; color: #94a3b8; font-weight: 700; }
+.excel-cell-in { background: rgba(56,189,248,0.14); color: #7dd3fc; font-weight: 700; }
+.excel-cell-out { background: rgba(16,185,129,0.14); color: #6ee7b7; font-weight: 700; }
+.sticky-cta {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(960px, calc(100% - 24px));
+  background: rgba(15,23,42,0.96);
+  border: 1px solid rgba(16,185,129,0.5);
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  z-index: 60;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+.sticky-close {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 2px 6px;
 }
 """
 
@@ -271,6 +312,18 @@ function copyTextById(elementId, btnEl) {{
 function fmtUSD(num) {{
   if (!isFinite(num)) return "$0.00";
   return "$" + num.toLocaleString("en-US", {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});
+}}
+
+function copyCurrentUrl(btnEl) {{
+  if (navigator.clipboard && navigator.clipboard.writeText) {{
+    navigator.clipboard.writeText(window.location.href).then(() => {{
+      if (btnEl) {{
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Link Copied!";
+        setTimeout(() => (btnEl.textContent = prev), 1500);
+      }}
+    }});
+  }}
 }}
 """
 
@@ -485,17 +538,17 @@ def render_home_page(
 
     body = f"""
     <section class="hero">
-      <div class="hero-badge">8 Free Client-Side Calculators · Instant Pro Excel Kits</div>
+      <div class="hero-badge">12 Free Client-Side Calculators · Instant Pro Excel Kits</div>
       <h1>Price Your Freelance Work With Real Margin</h1>
-      <p class="lead">Stop guessing hourly rates, absorbing scope creep, or underpricing discounts. Run your numbers free in seconds, or grab our ready-to-use Excel &amp; template systems.</p>
+      <p class="lead">Stop guessing hourly rates, losing money to platform fees, or underpricing discounts. Run your numbers free in seconds, or grab our ready-to-use Excel &amp; template systems.</p>
       <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="#tools">Try 8 Free Calculators</a>
+        <a class="btn btn-primary" href="#tools">Try 12 Free Calculators</a>
         <a class="btn btn-secondary" href="store/index.html">Browse Pro Kits ($12–$19)</a>
       </div>
     </section>
 
     <section id="tools" class="section">
-      <h2>8 Free Financial Calculators for Freelancers</h2>
+      <h2>12 Free Financial Calculators for Freelancers</h2>
       <div class="grid grid-3">{''.join(tool_cards)}</div>
     </section>
 
@@ -506,15 +559,15 @@ def render_home_page(
 
     <section class="section card">
       <h2>Learn the Exact Pricing &amp; Margin Formulas</h2>
-      <p style="color:var(--muted);">Read our step-by-step playbooks on hourly rates, day-rate comparisons, discounts, retainers, and cash runway.</p>
+      <p style="color:var(--muted);">Read our step-by-step playbooks on hourly rates, platform fees, day-rate comparisons, discounts, retainers, and cash runway.</p>
       <a class="btn btn-secondary" href="blog/index.html">Read Freelance Finance Guides &rarr;</a>
     </section>
     """
     canonical = f"{base_url}/" if base_url else ""
     og_img = f"{base_url}/assets/og-cover.png" if base_url else ""
     return render_page_shell(
-        title="SoloMargin — 8 Free Freelance Pricing Calculators & Pro Excel Kits",
-        description="Free freelance hourly rate, day rate vs salary, discount break-even, retainer pricing, utilization, tax runway, and late invoice calculators plus downloadable Excel business kits.",
+        title="SoloMargin — 12 Free Freelance Pricing Calculators & Pro Excel Kits",
+        description="12 free freelance hourly rate, Upwork/PayPal fee, day rate vs salary, discount break-even, retainer pricing, utilization, tax runway, and late invoice calculators plus Excel business kits.",
         root_prefix="",
         body_html=body,
         canonical_url=canonical,
@@ -587,6 +640,29 @@ def render_store_page(
           <thead><tr><th>Pro Kit</th><th>Included Excel Tabs</th><th>Automated Formulas</th></tr></thead>
           <tbody>{tab_rows}</tbody>
         </table>
+        <h3 style="margin-top:22px;">Preview Inside the Excel Workbook (Blue = Edit, Green = Live Formula)</h3>
+        <table class="excel-preview">
+          <thead><tr><th>Cell</th><th>Parameter / Formula</th><th>Sample Value / Formula</th></tr></thead>
+          <tbody>
+            <tr><td>B4</td><td>Target Annual Net Income ($)</td><td class="excel-cell-in">$85,000.00</td></tr>
+            <tr><td>B6</td><td>Effective Tax Rate (%)</td><td class="excel-cell-in">25.0%</td></tr>
+            <tr><td>B10</td><td>Annual Gross Revenue Needed ($)</td><td class="excel-cell-out">=IFERROR((B4+(B5*12))/(1-B6),0)</td></tr>
+            <tr><td>B13</td><td>Recommended Hourly Rate ($)</td><td class="excel-cell-out">=B12*(1+B9)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section">
+      <div class="card">
+        <h2>Free Web Calculator vs. Pro Excel Kit</h2>
+        <table class="table-list">
+          <thead><tr><th>Capability</th><th>Free Calculators</th><th>Pro Excel Kits ($12–$19)</th></tr></thead>
+          <tbody>
+            <tr><td>Quick single-scenario calculation</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Save client-by-client history &amp; multi-tab links</td><td style="color:var(--muted);">Session only</td><td style="color:#6ee7b7;">Full Excel + Google Sheets</td></tr>
+            <tr><td>Client proposal, change order &amp; rate-increase scripts</td><td style="color:var(--muted);">—</td><td style="color:#6ee7b7;">Included (.md templates)</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
     """
@@ -613,8 +689,28 @@ def _tool_shell(
     faqs: list[tuple[str, str]],
     related: list[tuple[str, str]],
     base_url: str,
+    upsell_product: dict[str, Any] | None = None,
 ) -> str:
     faq_section, faq_schema = render_faq_and_links(formula_text, faqs, related)
+    if upsell_product:
+        p_slug = html.escape(upsell_product["slug"])
+        p_name = html.escape(upsell_product["name"])
+        p_price = upsell_product["price_usd"]
+        cta_btn = f'<button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout(\'{p_slug}\', \'paypal\')">Get Pro Kit (${p_price:.0f})</button>'
+        cta_label = f"<strong>Save this system in Excel:</strong> {p_name} (${p_price:.0f})"
+    else:
+        cta_btn = '<a class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" href="../store/index.html">Browse Pro Excel Kits ($12–$19)</a>'
+        cta_label = "<strong>Upgrade to Excel + Templates:</strong> Save every client quote &amp; tax ledger"
+    sticky_html = f"""
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;">{cta_label}</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Copy Calculator Link</button>
+        {cta_btn}
+        <button class="sticky-close" type="button" aria-label="Close" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    """
     canonical = f"{base_url}/tools/{slug}.html" if base_url else ""
     og_img = f"{base_url}/assets/og-cover.png" if base_url else ""
     app_schema = {
@@ -629,7 +725,7 @@ def _tool_shell(
         title=title,
         description=description,
         root_prefix="../",
-        body_html=body + faq_section,
+        body_html=body + faq_section + sticky_html,
         extra_script=script,
         canonical_url=canonical,
         og_image_url=og_img,
@@ -1180,6 +1276,277 @@ def render_tool_pages(
             ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
         ],
         base_url,
+        upsell_product=p1,
+    )
+
+    # 9. Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal & Stripe)
+    body9 = f"""
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal &amp; Stripe)</h1>
+      <p class="lead" style="margin-left:0;">See exact marketplace or payment fees and calculate the exact invoice amount (gross-up) so you take home 100% of your target pay.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field">
+            <label for="pf-platform">Platform / Payment Processor</label>
+            <select id="pf-platform" onchange="applyPlatformPreset()">
+              <option value="upwork">Upwork (10% flat fee)</option>
+              <option value="fiverr">Fiverr (20% seller fee)</option>
+              <option value="paypal">PayPal Standard (3.49% + $0.49)</option>
+              <option value="stripe">Stripe Card (2.9% + $0.30)</option>
+              <option value="custom">Custom Fee (%)</option>
+            </select>
+          </div>
+          <div class="field"><label for="pf-net">Desired Take-Home Amount ($)</label><input id="pf-net" type="number" value="1500" min="1" oninput="calcPlatformFee()"></div>
+          <div class="field"><label for="pf-pct">Platform Fee Rate (%)</label><input id="pf-pct" type="number" value="10" min="0" max="50" step="0.1" oninput="calcPlatformFee()"></div>
+          <div class="field"><label for="pf-fixed">Fixed Fee per Invoice ($)</label><input id="pf-fixed" type="number" value="0" min="0" step="0.01" oninput="calcPlatformFee()"></div>
+        </div>
+        <div>
+          <div class="card" id="pf-summary">
+            <div class="metric-box"><div class="metric-label">Invoice Amount to Charge (To Keep 100%)</div><div class="metric-val" id="pf-gross">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Platform Fee Paid on Gross Invoice</div><div class="metric-val" id="pf-fee" style="color:#f59e0b;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Take-Home If You Absorb Fees Instead</div><div class="metric-val" id="pf-absorbed" style="color:#38bdf8;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('pf-summary', this)">Copy Fee Breakdown</button>
+          </div>
+          {render_upsell_card(p1, "Build Fees & Margin Buffers Into Every Quote")}
+        </div>
+      </div>
+    </section>
+    """
+    script9 = """<script>
+    function applyPlatformPreset() {
+      const p = document.getElementById('pf-platform').value;
+      const pctEl = document.getElementById('pf-pct');
+      const fixEl = document.getElementById('pf-fixed');
+      if (p === 'upwork') { pctEl.value = 10; fixEl.value = 0; }
+      else if (p === 'fiverr') { pctEl.value = 20; fixEl.value = 0; }
+      else if (p === 'paypal') { pctEl.value = 3.49; fixEl.value = 0.49; }
+      else if (p === 'stripe') { pctEl.value = 2.9; fixEl.value = 0.30; }
+      calcPlatformFee();
+    }
+    function calcPlatformFee() {
+      const target = parseFloat(document.getElementById('pf-net').value) || 0;
+      const pct = Math.min(0.80, (parseFloat(document.getElementById('pf-pct').value) || 0) / 100);
+      const fixed = parseFloat(document.getElementById('pf-fixed').value) || 0;
+      const gross = (target + fixed) / (1 - pct);
+      const fee = gross - target;
+      const absorbed = Math.max(0, target - (target * pct + fixed));
+      document.getElementById('pf-gross').textContent = fmtUSD(gross);
+      document.getElementById('pf-fee').textContent = fmtUSD(fee);
+      document.getElementById('pf-absorbed').textContent = fmtUSD(absorbed);
+    }
+    calcPlatformFee();
+    </script>"""
+    pages["freelance-platform-fee-calculator"] = _tool_shell(
+        "freelance-platform-fee-calculator",
+        "Freelance Platform Fee Calculator — Upwork, Fiverr, PayPal & Stripe | SoloMargin",
+        "Calculate Upwork, Fiverr, PayPal, and Stripe fees and find the exact invoice total so marketplace fees never shrink your net pay.",
+        body9,
+        script9,
+        "Gross-Up Invoice = (Desired Net + Fixed Fee) / (1 - Platform Fee Rate). Simply adding 10% on top of $1,000 leaves you short because the platform charges 10% on the new higher total.",
+        [
+            ("Why doesn't adding 10% recover a 10% Upwork fee?", "Charging $1,100 minus a 10% fee ($110) leaves you with $990. Dividing by (1 - 0.10) gives $1,111.11 so you keep the full $1,000."),
+            ("Should freelancers list payment fees as a separate line item?", "Usually it is cleaner to bake payment and platform overhead into your base project or hourly rate."),
+            ("How much does Fiverr take on orders and tips?", "Fiverr charges sellers a flat 20% service fee across gig orders, extras, and tips."),
+        ],
+        [
+            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
+            ("3-Tier Project Quote Calculator", "project-quote-margin-calculator.html"),
+            ("Discount Break-Even Calculator", "client-discount-break-even-calculator.html"),
+        ],
+        base_url,
+        upsell_product=p1,
+    )
+
+    # 10. Contractor vs Full-Time Employee Cost Calculator
+    body10 = f"""
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Contractor vs Full-Time Employee Cost Calculator</h1>
+      <p class="lead" style="margin-left:0;">Help clients compare the true annual cost of hiring an employee (salary + benefits + payroll taxes) vs contracting you on retainer.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="ce-sal">Full-Time Base Salary ($/yr)</label><input id="ce-sal" type="number" value="95000" min="0" oninput="calcEmpVsCont()"></div>
+          <div class="field"><label for="ce-load">Employer Taxes, Benefits &amp; PTO Load (%)</label><input id="ce-load" type="number" value="28" min="0" max="80" oninput="calcEmpVsCont()"></div>
+          <div class="field"><label for="ce-equip">Annual Onboarding, Software &amp; Overhead ($)</label><input id="ce-equip" type="number" value="4500" min="0" oninput="calcEmpVsCont()"></div>
+          <div class="field"><label for="ce-rate">Your Contractor Hourly Rate ($/hr)</label><input id="ce-rate" type="number" value="95" min="1" oninput="calcEmpVsCont()"></div>
+          <div class="field"><label for="ce-hrs">Contracted Hours per Year</label><input id="ce-hrs" type="number" value="1040" min="1" oninput="calcEmpVsCont()"></div>
+        </div>
+        <div>
+          <div class="card" id="ce-summary">
+            <div class="metric-box"><div class="metric-label">True Annual Full-Time Employee Cost</div><div class="metric-val" id="ce-emp" style="color:#f59e0b;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Annual Contractor Retainer Cost</div><div class="metric-val" id="ce-cont">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Client Annual Savings With Contractor</div><div class="metric-val" id="ce-diff" style="color:#38bdf8;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('ce-summary', this)">Copy ROI Comparison</button>
+          </div>
+          {render_upsell_card(p2, "Pitch Retainers Against Full-Time Hires")}
+        </div>
+      </div>
+    </section>
+    """
+    script10 = """<script>
+    function calcEmpVsCont() {
+      const sal = parseFloat(document.getElementById('ce-sal').value) || 0;
+      const load = (parseFloat(document.getElementById('ce-load').value) || 0) / 100;
+      const eq = parseFloat(document.getElementById('ce-equip').value) || 0;
+      const rate = parseFloat(document.getElementById('ce-rate').value) || 0;
+      const hrs = parseFloat(document.getElementById('ce-hrs').value) || 0;
+      const empCost = sal * (1 + load) + eq;
+      const contCost = rate * hrs;
+      const diff = empCost - contCost;
+      document.getElementById('ce-emp').textContent = fmtUSD(empCost) + '/yr';
+      document.getElementById('ce-cont').textContent = fmtUSD(contCost) + '/yr';
+      document.getElementById('ce-diff').textContent = (diff >= 0 ? 'Saves ' : '+') + fmtUSD(Math.abs(diff)) + '/yr';
+    }
+    calcEmpVsCont();
+    </script>"""
+    pages["contractor-vs-employee-cost-calculator"] = _tool_shell(
+        "contractor-vs-employee-cost-calculator",
+        "Contractor vs Full-Time Employee Cost Calculator (Free) | SoloMargin",
+        "Compare true employer cost of a full-time hire (salary, benefits, payroll taxes, overhead) versus a freelance contractor retainer.",
+        body10,
+        script10,
+        "True Employee Cost = Base Salary × (1 + Employer Tax/Benefits Load) + Equipment & Onboarding Overhead. Contractor Cost = Hourly Rate × Contracted Hours.",
+        [
+            ("What is the typical employer overhead multiplier on salary?", "In North America and Europe, payroll taxes, health insurance, retirement match, and paid time off typically add 25% to 35% on top of base salary."),
+            ("How can freelancers use this comparison in sales calls?", "Show CFOs and founders that a $2,000–$4,000/month retainer delivers senior expertise without $120k+ fixed payroll commitment."),
+            ("When is a full-time hire cheaper than a contractor?", "Only when the company needs 1,800+ dedicated hours per year of ongoing execution."),
+        ],
+        [
+            ("Day Rate vs Salary Converter", "day-rate-to-salary-converter.html"),
+            ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
+            ("Retainer MRR Bridge Calculator", "saas-mrr-freelance-bridge-calculator.html"),
+        ],
+        base_url,
+        upsell_product=p2,
+    )
+
+    # 11. Retainer MRR Salary-Replacement Calculator
+    body11 = f"""
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Retainer MRR Salary-Replacement Calculator</h1>
+      <p class="lead" style="margin-left:0;">Find out exactly how many monthly retainer clients you need to cover your living burn, business tools, and taxes.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="mr-living">Target Monthly Take-Home Pay ($)</label><input id="mr-living" type="number" value="4500" min="0" oninput="calcMrrBridge()"></div>
+          <div class="field"><label for="mr-biz">Monthly Business Overhead ($)</label><input id="mr-biz" type="number" value="500" min="0" oninput="calcMrrBridge()"></div>
+          <div class="field"><label for="mr-tax">Effective Tax Rate (%)</label><input id="mr-tax" type="number" value="25" min="0" max="70" oninput="calcMrrBridge()"></div>
+          <div class="field"><label for="mr-retainer">Average Monthly Retainer Price ($/client)</label><input id="mr-retainer" type="number" value="1800" min="1" oninput="calcMrrBridge()"></div>
+        </div>
+        <div>
+          <div class="card" id="mr-summary">
+            <div class="metric-box"><div class="metric-label">Monthly Gross MRR Target</div><div class="metric-val" id="mr-gross">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Retainer Clients Needed</div><div class="metric-val" id="mr-clients" style="color:#38bdf8;">0</div></div>
+            <div class="metric-box"><div class="metric-label">Annualized Recurring Revenue</div><div class="metric-val" id="mr-arr">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('mr-summary', this)">Copy MRR Plan</button>
+          </div>
+          {render_upsell_card(p2, "Build Predictable Monthly Retainer Income")}
+        </div>
+      </div>
+    </section>
+    """
+    script11 = """<script>
+    function calcMrrBridge() {
+      const liv = parseFloat(document.getElementById('mr-living').value) || 0;
+      const biz = parseFloat(document.getElementById('mr-biz').value) || 0;
+      const tax = Math.min(0.80, (parseFloat(document.getElementById('mr-tax').value) || 0) / 100);
+      const ret = Math.max(1, parseFloat(document.getElementById('mr-retainer').value) || 1);
+      const grossMrr = (liv / (1 - tax)) + biz;
+      const clients = Math.ceil(grossMrr / ret);
+      document.getElementById('mr-gross').textContent = fmtUSD(grossMrr) + '/mo';
+      document.getElementById('mr-clients').textContent = clients + ' clients';
+      document.getElementById('mr-arr').textContent = fmtUSD(grossMrr * 12) + '/yr';
+    }
+    calcMrrBridge();
+    </script>"""
+    pages["saas-mrr-freelance-bridge-calculator"] = _tool_shell(
+        "saas-mrr-freelance-bridge-calculator",
+        "Retainer MRR Salary-Replacement Calculator (Free) | SoloMargin",
+        "Calculate the exact monthly recurring revenue and number of retainer clients required to replace your full-time paycheck.",
+        body11,
+        script11,
+        "Gross MRR Needed = (Target Monthly Take-Home / (1 - Tax Rate)) + Business Overhead. Clients Needed = ceil(Gross MRR / Average Monthly Retainer).",
+        [
+            ("How many retainer clients can one freelancer safely manage?", "Most solo operators stay comfortable with 3 to 6 retainer clients—fewer than 3 creates concentration risk, and more than 6 crowds your calendar."),
+            ("What if my retainers are smaller than $1,500/month?", "Either bundle extra deliverables into a $1,500–$2,500 tier or keep small maintenance clients under 5 hours/month."),
+            ("Why separate tax before counting take-home pay?", "Counting gross MRR as spendable salary leads to painful tax-season shortfalls."),
+        ],
+        [
+            ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
+            ("Studio Utilization Calculator", "agency-utilization-rate-calculator.html"),
+            ("Tax Reserve & Runway Calculator", "freelance-tax-runway-calculator.html"),
+        ],
+        base_url,
+        upsell_product=p2,
+    )
+
+    # 12. Quarterly Self-Employment Tax Safe-Harbor Estimator
+    body12 = f"""
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Quarterly Self-Employment Tax Safe-Harbor Estimator</h1>
+      <p class="lead" style="margin-left:0;">Estimate your safe-harbor quarterly tax target (100% or 110% of prior-year tax vs 90% of current-year estimate).</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="qt-prior">Prior Year Total Tax Liability ($)</label><input id="qt-prior" type="number" value="14000" min="0" oninput="calcSafeHarbor()"></div>
+          <div class="field"><label for="qt-curr">Estimated Current Year Tax ($)</label><input id="qt-curr" type="number" value="18500" min="0" oninput="calcSafeHarbor()"></div>
+          <div class="field">
+            <label for="qt-high">Prior Year AGI Over $150,000?</label>
+            <select id="qt-high" onchange="calcSafeHarbor()">
+              <option value="no">No (100% Safe Harbor)</option>
+              <option value="yes">Yes (110% Safe Harbor)</option>
+            </select>
+          </div>
+          <div class="field"><label for="qt-paid">Estimated Taxes Already Paid YTD ($)</label><input id="qt-paid" type="number" value="4000" min="0" oninput="calcSafeHarbor()"></div>
+        </div>
+        <div>
+          <div class="card" id="qt-summary">
+            <div class="metric-box"><div class="metric-label">Minimum Annual Safe-Harbor Target</div><div class="metric-val" id="qt-target">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Quarterly Transfer Benchmark</div><div class="metric-val" id="qt-qtr" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Remaining Safe-Harbor Balance</div><div class="metric-val" id="qt-rem" style="color:#f59e0b;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('qt-summary', this)">Copy Safe-Harbor Plan</button>
+          </div>
+          {render_upsell_card(p3, "Automate Your Monthly & Quarterly Tax Reserve")}
+        </div>
+      </div>
+    </section>
+    """
+    script12 = """<script>
+    function calcSafeHarbor() {
+      const prior = parseFloat(document.getElementById('qt-prior').value) || 0;
+      const curr = parseFloat(document.getElementById('qt-curr').value) || 0;
+      const high = document.getElementById('qt-high').value === 'yes';
+      const paid = parseFloat(document.getElementById('qt-paid').value) || 0;
+      const priorRule = prior * (high ? 1.10 : 1.00);
+      const currRule = curr * 0.90;
+      const target = Math.min(priorRule, currRule);
+      const rem = Math.max(0, target - paid);
+      document.getElementById('qt-target').textContent = fmtUSD(target) + '/yr';
+      document.getElementById('qt-qtr').textContent = fmtUSD(target / 4) + '/qtr';
+      document.getElementById('qt-rem').textContent = fmtUSD(rem);
+    }
+    calcSafeHarbor();
+    </script>"""
+    pages["quarterly-estimated-tax-penalty-estimator"] = _tool_shell(
+        "quarterly-estimated-tax-penalty-estimator",
+        "Quarterly Self-Employment Tax Safe-Harbor Estimator (Free) | SoloMargin",
+        "Estimate your annual safe-harbor tax target and quarterly self-employment tax payments to avoid underpayment penalties.",
+        body12,
+        script12,
+        "Safe-Harbor Minimum = min(Prior-Year Tax × 100% or 110%, Current-Year Estimated Tax × 90%). Dividing by 4 gives your quarterly benchmark.",
+        [
+            ("What does the 100% / 110% safe-harbor rule mean?", "Paying at least 100% of last year's tax (110% if prior AGI exceeded $150k) in timely quarterly installments generally avoids underpayment penalties even if income grows."),
+            ("Is this formal tax advice?", "No—use this estimator for cash budgeting and confirm exact filings with a licensed CPA in your jurisdiction."),
+            ("How should I save for taxes between quarterly deadlines?", "Automate a transfer into your Tax Savings account on every invoice payment."),
+        ],
+        [
+            ("Tax Reserve & Runway Calculator", "freelance-tax-runway-calculator.html"),
+            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
+            ("Day Rate vs Salary Converter", "day-rate-to-salary-converter.html"),
+        ],
+        base_url,
+        upsell_product=p3,
     )
 
     return pages

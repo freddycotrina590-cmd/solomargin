@@ -68,3 +68,15 @@ function fmtUSD(num) {
   if (!isFinite(num)) return "$0.00";
   return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
+
+function copyCurrentUrl(btnEl) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      if (btnEl) {
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Link Copied!";
+        setTimeout(() => (btnEl.textContent = prev), 1500);
+      }
+    });
+  }
+}

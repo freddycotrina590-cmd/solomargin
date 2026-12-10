@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retainer MRR Salary-Replacement Calculator (Free) | SoloMargin</title>
+  <meta name="description" content="Calculate the exact monthly recurring revenue and number of retainer clients required to replace your full-time paycheck." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/saas-mrr-freelance-bridge-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Retainer MRR Salary-Replacement Calculator (Free) | SoloMargin" />
+  <meta property="og:description" content="Calculate the exact monthly recurring revenue and number of retainer clients required to replace your full-time paycheck." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/saas-mrr-freelance-bridge-calculator.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Retainer MRR Salary-Replacement Calculator (Free) | SoloMargin" />
+  <meta name="twitter:description" content="Calculate the exact monthly recurring revenue and number of retainer clients required to replace your full-time paycheck." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retainer MRR Salary-Replacement Calculator (Free)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many retainer clients can one freelancer safely manage?", "acceptedAnswer": {"@type": "Answer", "text": "Most solo operators stay comfortable with 3 to 6 retainer clients—fewer than 3 creates concentration risk, and more than 6 crowds your calendar."}}, {"@type": "Question", "name": "What if my retainers are smaller than $1,500/month?", "acceptedAnswer": {"@type": "Answer", "text": "Either bundle extra deliverables into a $1,500–$2,500 tier or keep small maintenance clients under 5 hours/month."}}, {"@type": "Question", "name": "Why separate tax before counting take-home pay?", "acceptedAnswer": {"@type": "Answer", "text": "Counting gross MRR as spendable salary leads to painful tax-season shortfalls."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">Free Tools</a>
+        <a href="../store/index.html">Pro Kits</a>
+        <a href="../blog/index.html">Guides</a>
+        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Retainer MRR Salary-Replacement Calculator</h1>
+      <p class="lead" style="margin-left:0;">Find out exactly how many monthly retainer clients you need to cover your living burn, business tools, and taxes.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="mr-living">Target Monthly Take-Home Pay ($)</label><input id="mr-living" type="number" value="4500" min="0" oninput="calcMrrBridge()"></div>
+          <div class="field"><label for="mr-biz">Monthly Business Overhead ($)</label><input id="mr-biz" type="number" value="500" min="0" oninput="calcMrrBridge()"></div>
+          <div class="field"><label for="mr-tax">Effective Tax Rate (%)</label><input id="mr-tax" type="number" value="25" min="0" max="70" oninput="calcMrrBridge()"></div>
+          <div class="field"><label for="mr-retainer">Average Monthly Retainer Price ($/client)</label><input id="mr-retainer" type="number" value="1800" min="1" oninput="calcMrrBridge()"></div>
+        </div>
+        <div>
+          <div class="card" id="mr-summary">
+            <div class="metric-box"><div class="metric-label">Monthly Gross MRR Target</div><div class="metric-val" id="mr-gross">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Retainer Clients Needed</div><div class="metric-val" id="mr-clients" style="color:#38bdf8;">0</div></div>
+            <div class="metric-box"><div class="metric-label">Annualized Recurring Revenue</div><div class="metric-val" id="mr-arr">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('mr-summary', this)">Copy MRR Plan</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">PRO DOWNLOADABLE KIT · $15</span>
+      <h2 style="margin: 10px 0 6px;">Build Predictable Monthly Retainer Income</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Retainer Profit Kit:</strong> Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy Now — PayPal or Card ($15)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Gross MRR Needed = (Target Monthly Take-Home / (1 - Tax Rate)) + Business Overhead. Clients Needed = ceil(Gross MRR / Average Monthly Retainer).</p>
+        <div class="faq-item"><h3>How many retainer clients can one freelancer safely manage?</h3><p>Most solo operators stay comfortable with 3 to 6 retainer clients—fewer than 3 creates concentration risk, and more than 6 crowds your calendar.</p></div><div class="faq-item"><h3>What if my retainers are smaller than $1,500/month?</h3><p>Either bundle extra deliverables into a $1,500–$2,500 tier or keep small maintenance clients under 5 hours/month.</p></div><div class="faq-item"><h3>Why separate tax before counting take-home pay?</h3><p>Counting gross MRR as spendable salary leads to painful tax-season shortfalls.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="retainer-pricing-calculator.html">Monthly Retainer Calculator</a><a class="btn btn-secondary" href="agency-utilization-rate-calculator.html">Studio Utilization Calculator</a><a class="btn btn-secondary" href="freelance-tax-runway-calculator.html">Tax Reserve &amp; Runway Calculator</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;"><strong>Save this system in Excel:</strong> Retainer Profit Kit ($15)</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Copy Calculator Link</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Get Pro Kit ($15)</button>
+        <button class="sticky-close" type="button" aria-label="Close" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Pro Kit Checkout</h3>
+      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcMrrBridge() {
+      const liv = parseFloat(document.getElementById('mr-living').value) || 0;
+      const biz = parseFloat(document.getElementById('mr-biz').value) || 0;
+      const tax = Math.min(0.80, (parseFloat(document.getElementById('mr-tax').value) || 0) / 100);
+      const ret = Math.max(1, parseFloat(document.getElementById('mr-retainer').value) || 1);
+      const grossMrr = (liv / (1 - tax)) + biz;
+      const clients = Math.ceil(grossMrr / ret);
+      document.getElementById('mr-gross').textContent = fmtUSD(grossMrr) + '/mo';
+      document.getElementById('mr-clients').textContent = clients + ' clients';
+      document.getElementById('mr-arr').textContent = fmtUSD(grossMrr * 12) + '/yr';
+    }
+    calcMrrBridge();
+    </script>
+</body>
+</html>
