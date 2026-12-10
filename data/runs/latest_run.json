@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T02:51:48+00:00",
+  "run_at": "2026-12-10T03:14:37+00:00",
   "mode": "full",
   "overall_status": "ok",
   "agents": [
@@ -8,9 +8,9 @@
       "role": "Investigador de Oportunidades",
       "status": "ok",
       "summary": "8 herramientas activas validadas + 3 en backlog.",
-      "started_at": "2026-12-10T02:51:48+00:00",
-      "finished_at": "2026-12-10T02:51:48+00:00",
-      "duration_seconds": 0.003,
+      "started_at": "2026-12-10T03:14:37+00:00",
+      "finished_at": "2026-12-10T03:14:37+00:00",
+      "duration_seconds": 0.002,
       "artifacts": [
         "data\\opportunities.json"
       ],
@@ -26,9 +26,9 @@
       "role": "Constructor de Productos y Sitio Web",
       "status": "ok",
       "summary": "3 kits Pro (.zip + .xlsx) y 21 archivos web generados en dist/.",
-      "started_at": "2026-12-10T02:51:48+00:00",
-      "finished_at": "2026-12-10T02:51:48+00:00",
-      "duration_seconds": 0.277,
+      "started_at": "2026-12-10T03:14:37+00:00",
+      "finished_at": "2026-12-10T03:14:37+00:00",
+      "duration_seconds": 0.174,
       "artifacts": [
         "data\\products_catalog.json",
         "products\\covers\\freelance-pricing-os-cover.png",
@@ -64,9 +64,9 @@
       "role": "Agente de Copy, SEO y Distribución",
       "status": "ok",
       "summary": "5 artículos SEO, sitemap.xml, feed.xml, robots.txt y materiales de distribución generados.",
-      "started_at": "2026-12-10T02:51:48+00:00",
-      "finished_at": "2026-12-10T02:51:48+00:00",
-      "duration_seconds": 0.018,
+      "started_at": "2026-12-10T03:14:37+00:00",
+      "finished_at": "2026-12-10T03:14:37+00:00",
+      "duration_seconds": 0.012,
       "artifacts": [
         "dist\\blog\\index.html",
         "dist\\blog\\how-to-calculate-your-freelance-hourly-rate.html",
@@ -97,9 +97,9 @@
       "role": "Auditoría QA y Empaquetado",
       "status": "ok",
       "summary": "QA PASS: 17 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
-      "started_at": "2026-12-10T02:51:48+00:00",
-      "finished_at": "2026-12-10T02:51:48+00:00",
-      "duration_seconds": 0.095,
+      "started_at": "2026-12-10T03:14:37+00:00",
+      "finished_at": "2026-12-10T03:14:37+00:00",
+      "duration_seconds": 0.061,
       "artifacts": [
         "data\\qa_report.json"
       ],
@@ -117,9 +117,9 @@
       "role": "Tesorería y Reinversión",
       "status": "ok",
       "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
-      "started_at": "2026-12-10T02:51:48+00:00",
-      "finished_at": "2026-12-10T02:51:48+00:00",
-      "duration_seconds": 0.003,
+      "started_at": "2026-12-10T03:14:37+00:00",
+      "finished_at": "2026-12-10T03:14:37+00:00",
+      "duration_seconds": 0.001,
       "artifacts": [
         "data\\sales_ledger.json",
         "data\\reinvestment_plan.json"
@@ -137,9 +137,9 @@
       "role": "Distribuidor IndexNow y APIs Oficiales",
       "status": "ok",
       "summary": "[DRY-RUN] IndexNow: dry-run (16 URLs) · Dev.to: awaiting_api_key · Hashnode: awaiting_api_key.",
-      "started_at": "2026-12-10T02:51:48+00:00",
-      "finished_at": "2026-12-10T02:51:48+00:00",
-      "duration_seconds": 0.003,
+      "started_at": "2026-12-10T03:14:37+00:00",
+      "finished_at": "2026-12-10T03:14:37+00:00",
+      "duration_seconds": 0.002,
       "artifacts": [
         "data\\distribution_state.json"
       ],
@@ -157,9 +157,9 @@
       "role": "Sincronización y Despliegue Git",
       "status": "ok",
       "summary": "Git listo (git.exe). 0 archivos pendientes en solomargin.",
-      "started_at": "2026-12-10T02:51:48+00:00",
-      "finished_at": "2026-12-10T02:51:48+00:00",
-      "duration_seconds": 0.149,
+      "started_at": "2026-12-10T03:14:37+00:00",
+      "finished_at": "2026-12-10T03:14:37+00:00",
+      "duration_seconds": 0.144,
       "artifacts": [],
       "metrics": {
         "git_available": true,

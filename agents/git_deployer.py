@@ -31,9 +31,15 @@ class GitSyncAgent(BaseAgent):
     role = "Sincronización y Despliegue Git"
 
     def _run_git(self, git_exe: str, repo_dir: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
+        non_interactive_env = {
+            **os.environ,
+            "GIT_TERMINAL_PROMPT": "0",
+            "GCM_INTERACTIVE": "never",
+        }
         return subprocess.run(
             [git_exe, *args],
             cwd=str(repo_dir),
+            env=non_interactive_env,
             capture_output=True,
             text=True,
             encoding="utf-8",
