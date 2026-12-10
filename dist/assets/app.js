@@ -40,7 +40,7 @@ function openCheckout(slug, channel) {
   if (!modal) return;
   document.getElementById("modal-product-title").textContent = product.name + " ($" + product.price_usd + ")";
   document.getElementById("modal-channel-label").textContent =
-    channel === "crypto" ? "Cryptocurrency (USDT / BTC / ETH)" : "PayPal / Card (via Payhip or Gumroad)";
+    channel === "crypto" ? "Cryptocurrency (USDT / BTC / ETH)" : "PayPal / Card (via Payhip)";
   modal.classList.add("open");
 }
 

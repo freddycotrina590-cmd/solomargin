@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Studio Utilization &amp; Capacity Calculator (Free) | SoloMargin</title>
+  <meta name="description" content="Calculate your billable utilization rate, monthly delivery capacity, max retainer clients, and revenue ceiling." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/agency-utilization-rate-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Solo Studio Utilization &amp; Capacity Calculator (Free) | SoloMargin" />
+  <meta property="og:description" content="Calculate your billable utilization rate, monthly delivery capacity, max retainer clients, and revenue ceiling." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/agency-utilization-rate-calculator.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Solo Studio Utilization &amp; Capacity Calculator (Free) | SoloMargin" />
+  <meta name="twitter:description" content="Calculate your billable utilization rate, monthly delivery capacity, max retainer clients, and revenue ceiling." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solo Studio Utilization & Capacity Calculator (Free)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a healthy utilization rate for a solo consultant?", "acceptedAnswer": {"@type": "Answer", "text": "60% to 75% is optimal. Pushing above 85% leaves zero time for sales pipeline, learning, or unexpected scope revisions."}}, {"@type": "Question", "name": "How do I raise my monthly revenue ceiling if capacity is maxed out?", "acceptedAnswer": {"@type": "Answer", "text": "Either raise your blended rate, package standardized retainers, or delegate execution while retaining strategy."}}, {"@type": "Question", "name": "Why use 4.33 weeks per month?", "acceptedAnswer": {"@type": "Answer", "text": "52 weeks divided by 12 months equals 4.333 weeks on average, giving accurate monthly capacity."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">Free Tools</a>
+        <a href="../store/index.html">Pro Kits</a>
+        <a href="../blog/index.html">Guides</a>
+        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Solo Studio Utilization &amp; Capacity Calculator</h1>
+      <p class="lead" style="margin-left:0;">See how many active clients you can serve profitably without working evenings and weekends.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="ut-total">Total Working Hours per Week</label><input id="ut-total" type="number" value="40" min="1" max="90" oninput="calcUtil()"></div>
+          <div class="field"><label for="ut-admin">Admin, Sales &amp; Marketing Hours / Week</label><input id="ut-admin" type="number" value="12" min="0" oninput="calcUtil()"></div>
+          <div class="field"><label for="ut-client">Avg. Retainer Hours per Client / Month</label><input id="ut-client" type="number" value="20" min="1" oninput="calcUtil()"></div>
+          <div class="field"><label for="ut-rate">Effective Blended Hourly Rate ($)</label><input id="ut-rate" type="number" value="95" min="1" oninput="calcUtil()"></div>
+        </div>
+        <div>
+          <div class="card" id="ut-summary">
+            <div class="metric-box"><div class="metric-label">Billable Utilization Rate</div><div class="metric-val" id="ut-pct">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Monthly Billable Capacity</div><div class="metric-val" id="ut-hrs" style="color:#38bdf8;">0 hrs/mo</div></div>
+            <div class="metric-box"><div class="metric-label">Max Sustainable Retainer Clients</div><div class="metric-val" id="ut-clients">0</div></div>
+            <div class="metric-box"><div class="metric-label">Monthly Revenue Ceiling</div><div class="metric-val" id="ut-rev" style="font-size:1.3rem;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('ut-summary', this)">Copy Capacity Plan</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">PRO DOWNLOADABLE KIT · $15</span>
+      <h2 style="margin: 10px 0 6px;">Manage Retainer Capacity &amp; Client Margins</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Retainer Profit Kit:</strong> Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy Now — PayPal or Card ($15)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Utilization Rate = (Total Weekly Hours - Non-Billable Admin/Sales) / Total Weekly Hours. Monthly Capacity = Billable Hours/Week × 4.33.</p>
+        <div class="faq-item"><h3>What is a healthy utilization rate for a solo consultant?</h3><p>60% to 75% is optimal. Pushing above 85% leaves zero time for sales pipeline, learning, or unexpected scope revisions.</p></div><div class="faq-item"><h3>How do I raise my monthly revenue ceiling if capacity is maxed out?</h3><p>Either raise your blended rate, package standardized retainers, or delegate execution while retaining strategy.</p></div><div class="faq-item"><h3>Why use 4.33 weeks per month?</h3><p>52 weeks divided by 12 months equals 4.333 weeks on average, giving accurate monthly capacity.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="retainer-pricing-calculator.html">Monthly Retainer Calculator</a><a class="btn btn-secondary" href="project-quote-margin-calculator.html">Project Quote Calculator</a><a class="btn btn-secondary" href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a></div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Pro Kit Checkout</h3>
+      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcUtil() {
+      const total = Math.max(1, parseFloat(document.getElementById('ut-total').value) || 1);
+      const admin = parseFloat(document.getElementById('ut-admin').value) || 0;
+      const perClient = Math.max(1, parseFloat(document.getElementById('ut-client').value) || 1);
+      const rate = parseFloat(document.getElementById('ut-rate').value) || 0;
+      const billableWk = Math.max(0, total - admin);
+      const pct = (billableWk / total) * 100;
+      const moHrs = billableWk * 4.33;
+      const clients = moHrs / perClient;
+      const rev = moHrs * rate;
+      document.getElementById('ut-pct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('ut-hrs').textContent = moHrs.toFixed(0) + ' hrs/mo';
+      document.getElementById('ut-clients').textContent = clients.toFixed(1) + ' clients';
+      document.getElementById('ut-rev').textContent = fmtUSD(rev) + '/mo';
+    }
+    calcUtil();
+    </script>
+</body>
+</html>

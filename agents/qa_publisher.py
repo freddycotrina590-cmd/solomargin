@@ -43,10 +43,23 @@ class QAPublisherAgent(BaseAgent):
         tools_count = len(list((self.dist_dir / "tools").glob("*.html"))) if (self.dist_dir / "tools").exists() else 0
         blog_count = len([p for p in (self.dist_dir / "blog").glob("*.html") if p.name != "index.html"]) if (self.dist_dir / "blog").exists() else 0
 
-        if tools_count < 5:
-            errors.append(f"Expected 5 interactive tool pages in dist/tools/, found {tools_count}")
-        if blog_count < 3:
-            errors.append(f"Expected 3 blog articles in dist/blog/, found {blog_count}")
+        if tools_count < 8:
+            errors.append(f"Expected 8 interactive tool pages in dist/tools/, found {tools_count}")
+        if blog_count < 5:
+            errors.append(f"Expected 5 blog articles in dist/blog/, found {blog_count}")
+
+        required_images = [
+            self.dist_dir / "assets" / "og-cover.png",
+            self.products_dir / "covers" / "freelance-pricing-os-cover.png",
+            self.products_dir / "covers" / "retainer-profit-kit-cover.png",
+            self.products_dir / "covers" / "solopreneur-tax-runway-cover.png",
+            self.dist_dir / "assets" / "covers" / "freelance-pricing-os-cover.png",
+            self.dist_dir / "assets" / "covers" / "retainer-profit-kit-cover.png",
+            self.dist_dir / "assets" / "covers" / "solopreneur-tax-runway-cover.png",
+        ]
+        for img_path in required_images:
+            if not img_path.exists() or img_path.stat().st_size == 0:
+                errors.append(f"Missing or empty cover image: {img_path.relative_to(self.root_dir)}")
 
         broken_links: list[str] = []
         seo_issues: list[str] = []
@@ -61,6 +74,8 @@ class QAPublisherAgent(BaseAgent):
                 seo_issues.append(f"{rel_html}: missing meta description")
             if not H1_RE.search(content):
                 seo_issues.append(f"{rel_html}: missing <h1>")
+            if html_file.parent == self.dist_dir / "tools" and "application/ld+json" not in content:
+                seo_issues.append(f"{rel_html}: missing JSON-LD structured data")
 
             for target in LINK_RE.findall(content):
                 if target.startswith(("http://", "https://", "mailto:", "tel:", "#", "javascript:")):

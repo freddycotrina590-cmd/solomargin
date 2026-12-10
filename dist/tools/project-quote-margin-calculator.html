@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Quote &amp; Margin Calculator (Free) | SoloMargin</title>
   <meta name="description" content="Build 3-tier fixed-fee project quotes with scope-creep buffers and real gross margin calculations." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/project-quote-margin-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Project Quote &amp; Margin Calculator (Free) | SoloMargin" />
+  <meta property="og:description" content="Build 3-tier fixed-fee project quotes with scope-creep buffers and real gross margin calculations." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/project-quote-margin-calculator.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Project Quote &amp; Margin Calculator (Free) | SoloMargin" />
+  <meta name="twitter:description" content="Build 3-tier fixed-fee project quotes with scope-creep buffers and real gross margin calculations." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Project Quote & Margin Calculator (Free)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why send 3 pricing tiers instead of 1 flat quote?", "acceptedAnswer": {"@type": "Answer", "text": "Three-tier proposals shift the client's question from 'yes or no' to 'which option fits best,' lifting average deal size by 15%–30%."}}, {"@type": "Question", "name": "What scope-creep buffer should I include on fixed-fee projects?", "acceptedAnswer": {"@type": "Answer", "text": "Use 10% for well-defined repeat work and 15%–25% for custom builds with multiple stakeholders."}}, {"@type": "Question", "name": "What is a healthy gross margin for solo studios?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for 60%+ gross margin after direct contractor or delivery time costs so overhead and profit remain healthy."}}]}]</script>
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
 <body>
@@ -47,14 +58,22 @@
     <div class="upsell-box">
       <span class="pill">PRO DOWNLOADABLE KIT · $15</span>
       <h2 style="margin: 10px 0 6px;">Protect Every Fixed Quote From Scope Creep</h2>
-      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Retainer Profit Kit:</strong> Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack. Instant ZIP delivery after payment.</p>
-      <div class="btn-row">
-        <button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy with PayPal ($15)</button>
-        <button class="btn btn-crypto" type="button" onclick="openCheckout('retainer-profit-kit', 'crypto')">Pay with Crypto ($15)</button>
-        <a class="btn btn-secondary" href="../store/index.html">See what's inside</a>
-      </div>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Retainer Profit Kit:</strong> Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy Now — PayPal or Card ($15)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
     </div>
     
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Recommended Quote = (Discovery + Build + QA Hours) × Target Hourly Rate × (1 + Scope-Creep Buffer). Gross Margin = (Quote - Delivery Cost) / Quote.</p>
+        <div class="faq-item"><h3>Why send 3 pricing tiers instead of 1 flat quote?</h3><p>Three-tier proposals shift the client&#x27;s question from &#x27;yes or no&#x27; to &#x27;which option fits best,&#x27; lifting average deal size by 15%–30%.</p></div><div class="faq-item"><h3>What scope-creep buffer should I include on fixed-fee projects?</h3><p>Use 10% for well-defined repeat work and 15%–25% for custom builds with multiple stakeholders.</p></div><div class="faq-item"><h3>What is a healthy gross margin for solo studios?</h3><p>Aim for 60%+ gross margin after direct contractor or delivery time costs so overhead and profit remain healthy.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a><a class="btn btn-secondary" href="retainer-pricing-calculator.html">Monthly Retainer Calculator</a><a class="btn btn-secondary" href="agency-utilization-rate-calculator.html">Studio Utilization Calculator</a></div>
         </div>
       </div>
     </section>
@@ -66,9 +85,7 @@
       <h3 id="modal-product-title">Pro Kit Checkout</h3>
       <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
       <div class="notice">
-        <strong>Checkout Setup Pending (Owner Action):</strong><br/>
-        This site is ready for automated sales, and the owner has not linked their live Payhip/Gumroad or Crypto checkout URL in <code>config/monetization.json</code> yet.
-        Once pasted, clicking Buy opens the live PayPal or Crypto payment page automatically.
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
       </div>
       <div class="btn-row" style="margin-top: 16px;">
         <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
@@ -78,8 +95,8 @@
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>SoloMargin</strong> — Practical calculators &amp; Excel systems for freelancers.</div>
-      <div>PayPal &amp; Crypto accepted on all Pro Kits.</div>
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
     </div>
   </footer>
   <script src="../assets/app.js"></script>

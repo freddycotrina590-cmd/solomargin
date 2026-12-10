@@ -3,8 +3,8 @@
   "role": "Tesorería y Reinversión",
   "status": "ok",
   "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
-  "started_at": "2026-12-10T02:25:03+00:00",
-  "finished_at": "2026-12-10T02:25:03+00:00",
+  "started_at": "2026-12-10T02:33:18+00:00",
+  "finished_at": "2026-12-10T02:33:18+00:00",
   "duration_seconds": 0.001,
   "artifacts": [
     "data\\sales_ledger.json",

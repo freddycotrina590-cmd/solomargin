@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T02:25:03+00:00",
+  "run_at": "2026-12-10T02:33:18+00:00",
   "mode": "full",
   "overall_status": "ok",
   "agents": [
@@ -7,15 +7,15 @@
       "agent_name": "researcher",
       "role": "Investigador de Oportunidades",
       "status": "ok",
-      "summary": "5 herramientas activas validadas + 3 en backlog.",
-      "started_at": "2026-12-10T02:25:03+00:00",
-      "finished_at": "2026-12-10T02:25:03+00:00",
-      "duration_seconds": 0.003,
+      "summary": "8 herramientas activas validadas + 3 en backlog.",
+      "started_at": "2026-12-10T02:33:17+00:00",
+      "finished_at": "2026-12-10T02:33:17+00:00",
+      "duration_seconds": 0.001,
       "artifacts": [
         "data\\opportunities.json"
       ],
       "metrics": {
-        "active_opportunities": 5,
+        "active_opportunities": 8,
         "backlog_ideas": 3,
         "llm_mode": "deterministic"
       },
@@ -25,12 +25,19 @@
       "agent_name": "builder",
       "role": "Constructor de Productos y Sitio Web",
       "status": "ok",
-      "summary": "3 kits Pro (.zip + .xlsx) y 10 archivos web generados en dist/.",
-      "started_at": "2026-12-10T02:25:03+00:00",
-      "finished_at": "2026-12-10T02:25:03+00:00",
-      "duration_seconds": 0.073,
+      "summary": "3 kits Pro (.zip + .xlsx) y 20 archivos web generados en dist/.",
+      "started_at": "2026-12-10T02:33:17+00:00",
+      "finished_at": "2026-12-10T02:33:18+00:00",
+      "duration_seconds": 0.156,
       "artifacts": [
         "data\\products_catalog.json",
+        "products\\covers\\freelance-pricing-os-cover.png",
+        "dist\\assets\\covers\\freelance-pricing-os-cover.png",
+        "products\\covers\\retainer-profit-kit-cover.png",
+        "dist\\assets\\covers\\retainer-profit-kit-cover.png",
+        "products\\covers\\solopreneur-tax-runway-cover.png",
+        "dist\\assets\\covers\\solopreneur-tax-runway-cover.png",
+        "dist\\assets\\og-cover.png",
         "dist\\assets\\styles.css",
         "dist\\assets\\app.js",
         "dist\\index.html",
@@ -40,11 +47,14 @@
         "dist\\tools\\retainer-pricing-calculator.html",
         "dist\\tools\\freelance-tax-runway-calculator.html",
         "dist\\tools\\late-fee-invoice-calculator.html",
+        "dist\\tools\\day-rate-to-salary-converter.html",
+        "dist\\tools\\agency-utilization-rate-calculator.html",
+        "dist\\tools\\client-discount-break-even-calculator.html",
         "dist\\googlef3679bf3dcf3a86b.html"
       ],
       "metrics": {
         "products_built": 3,
-        "web_files_built": 10
+        "web_files_built": 20
       },
       "errors": []
     },
@@ -52,26 +62,31 @@
       "agent_name": "copywriter_seo",
       "role": "Agente de Copy, SEO y Distribución",
       "status": "ok",
-      "summary": "3 artículos SEO, sitemap.xml, robots.txt y materiales de distribución generados.",
-      "started_at": "2026-12-10T02:25:03+00:00",
-      "finished_at": "2026-12-10T02:25:03+00:00",
-      "duration_seconds": 0.008,
+      "summary": "5 artículos SEO, sitemap.xml, robots.txt y materiales de distribución generados.",
+      "started_at": "2026-12-10T02:33:18+00:00",
+      "finished_at": "2026-12-10T02:33:18+00:00",
+      "duration_seconds": 0.011,
       "artifacts": [
         "dist\\blog\\index.html",
         "dist\\blog\\how-to-calculate-your-freelance-hourly-rate.html",
         "dist\\blog\\how-to-price-monthly-retainers-without-scope-creep.html",
         "dist\\blog\\freelance-tax-reserve-and-runway-guide.html",
+        "dist\\blog\\consultant-day-rate-vs-full-time-salary-guide.html",
+        "dist\\blog\\why-client-discounts-destroy-freelance-profit-margins.html",
         "dist\\sitemap.xml",
         "dist\\robots.txt",
         "distribution\\gumroad_payhip_listings.md",
         "distribution\\organic_articles\\how-to-calculate-your-freelance-hourly-rate.md",
         "distribution\\organic_articles\\how-to-price-monthly-retainers-without-scope-creep.md",
         "distribution\\organic_articles\\freelance-tax-reserve-and-runway-guide.md",
-        "distribution\\social_threads.md"
+        "distribution\\organic_articles\\consultant-day-rate-vs-full-time-salary-guide.md",
+        "distribution\\organic_articles\\why-client-discounts-destroy-freelance-profit-margins.md",
+        "distribution\\social_threads.md",
+        "distribution\\launch_playbook.md"
       ],
       "metrics": {
-        "articles_published": 3,
-        "sitemap_urls": 11
+        "articles_published": 5,
+        "sitemap_urls": 16
       },
       "errors": []
     },
@@ -79,16 +94,16 @@
       "agent_name": "qa_publisher",
       "role": "Auditoría QA y Empaquetado",
       "status": "ok",
-      "summary": "QA PASS: 12 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
-      "started_at": "2026-12-10T02:25:03+00:00",
-      "finished_at": "2026-12-10T02:25:03+00:00",
-      "duration_seconds": 0.039,
+      "summary": "QA PASS: 17 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
+      "started_at": "2026-12-10T02:33:18+00:00",
+      "finished_at": "2026-12-10T02:33:18+00:00",
+      "duration_seconds": 0.054,
       "artifacts": [
         "data\\qa_report.json"
       ],
       "metrics": {
         "qa_status": "PASS",
-        "html_pages": 12,
+        "html_pages": 17,
         "verified_zips": 3,
         "excel_formulas": 87,
         "warnings": 0
@@ -100,8 +115,8 @@
       "role": "Tesorería y Reinversión",
       "status": "ok",
       "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
-      "started_at": "2026-12-10T02:25:03+00:00",
-      "finished_at": "2026-12-10T02:25:03+00:00",
+      "started_at": "2026-12-10T02:33:18+00:00",
+      "finished_at": "2026-12-10T02:33:18+00:00",
       "duration_seconds": 0.001,
       "artifacts": [
         "data\\sales_ledger.json",

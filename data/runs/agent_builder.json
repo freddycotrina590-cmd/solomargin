@@ -2,12 +2,19 @@
   "agent_name": "builder",
   "role": "Constructor de Productos y Sitio Web",
   "status": "ok",
-  "summary": "3 kits Pro (.zip + .xlsx) y 10 archivos web generados en dist/.",
-  "started_at": "2026-12-10T02:25:03+00:00",
-  "finished_at": "2026-12-10T02:25:03+00:00",
-  "duration_seconds": 0.073,
+  "summary": "3 kits Pro (.zip + .xlsx) y 20 archivos web generados en dist/.",
+  "started_at": "2026-12-10T02:33:17+00:00",
+  "finished_at": "2026-12-10T02:33:18+00:00",
+  "duration_seconds": 0.156,
   "artifacts": [
     "data\\products_catalog.json",
+    "products\\covers\\freelance-pricing-os-cover.png",
+    "dist\\assets\\covers\\freelance-pricing-os-cover.png",
+    "products\\covers\\retainer-profit-kit-cover.png",
+    "dist\\assets\\covers\\retainer-profit-kit-cover.png",
+    "products\\covers\\solopreneur-tax-runway-cover.png",
+    "dist\\assets\\covers\\solopreneur-tax-runway-cover.png",
+    "dist\\assets\\og-cover.png",
     "dist\\assets\\styles.css",
     "dist\\assets\\app.js",
     "dist\\index.html",
@@ -17,11 +24,14 @@
     "dist\\tools\\retainer-pricing-calculator.html",
     "dist\\tools\\freelance-tax-runway-calculator.html",
     "dist\\tools\\late-fee-invoice-calculator.html",
+    "dist\\tools\\day-rate-to-salary-converter.html",
+    "dist\\tools\\agency-utilization-rate-calculator.html",
+    "dist\\tools\\client-discount-break-even-calculator.html",
     "dist\\googlef3679bf3dcf3a86b.html"
   ],
   "metrics": {
     "products_built": 3,
-    "web_files_built": 10
+    "web_files_built": 20
   },
   "errors": []
 }

@@ -62,31 +62,64 @@ DEFAULT_OPPORTUNITIES = [
         "conversion_angle": "Stop chasing unpaid invoices manually—upgrade your full pricing, billing, and follow-up system.",
         "status": "published",
     },
-]
-
-DEFAULT_BACKLOG = [
     {
         "tool_slug": "day-rate-to-salary-converter",
         "title": "Consultant Day Rate to Full-Time Salary Converter",
         "primary_keyword": "day rate to salary calculator",
-        "opportunity_score": 85,
+        "search_intent": "high-commercial",
+        "estimated_monthly_searches": 11200,
+        "opportunity_score": 87,
         "target_product_slug": "freelance-pricing-os",
-        "status": "backlog",
+        "conversion_angle": "Compare independent day rates vs W-2/salaried offers after taxes, PTO, and benefits.",
+        "status": "published",
     },
     {
         "tool_slug": "agency-utilization-rate-calculator",
         "title": "Solo Studio Utilization & Capacity Calculator",
         "primary_keyword": "billable utilization rate calculator",
+        "search_intent": "problem-solving",
+        "estimated_monthly_searches": 5300,
+        "opportunity_score": 85,
+        "target_product_slug": "retainer-profit-kit",
+        "conversion_angle": "Discover your true monthly billable capacity before overbooking clients or burning out.",
+        "status": "published",
+    },
+    {
+        "tool_slug": "client-discount-break-even-calculator",
+        "title": "Client Discount vs Margin Break-Even Calculator",
+        "primary_keyword": "discount margin break-even calculator",
+        "search_intent": "high-commercial",
+        "estimated_monthly_searches": 4400,
+        "opportunity_score": 84,
+        "target_product_slug": "freelance-pricing-os",
+        "conversion_angle": "See how much extra work a 15% client discount forces you to deliver just to make the same profit.",
+        "status": "published",
+    },
+]
+
+DEFAULT_BACKLOG = [
+    {
+        "tool_slug": "contractor-vs-employee-cost-calculator",
+        "title": "Contractor vs Full-Time Employee Cost Calculator",
+        "primary_keyword": "contractor vs employee cost calculator",
         "opportunity_score": 83,
         "target_product_slug": "retainer-profit-kit",
         "status": "backlog",
     },
     {
-        "tool_slug": "client-discount-break-even-calculator",
-        "title": "Discount vs Margin Break-Even Calculator",
-        "primary_keyword": "discount margin calculator",
+        "tool_slug": "saas-mrr-freelance-bridge-calculator",
+        "title": "Freelance-to-Retainer MRR Stability Calculator",
+        "primary_keyword": "freelance recurring revenue calculator",
         "opportunity_score": 81,
-        "target_product_slug": "freelance-pricing-os",
+        "target_product_slug": "retainer-profit-kit",
+        "status": "backlog",
+    },
+    {
+        "tool_slug": "quarterly-estimated-tax-penalty-estimator",
+        "title": "Self-Employment Tax Safe-Harbor Estimator",
+        "primary_keyword": "quarterly tax safe harbor calculator",
+        "opportunity_score": 80,
+        "target_product_slug": "solopreneur-tax-runway",
         "status": "backlog",
     },
 ]
@@ -100,7 +133,13 @@ class ResearcherAgent(BaseAgent):
         out_path = self.data_dir / "opportunities.json"
         existing = read_json(out_path, {})
 
-        backlog = list(existing.get("backlog", DEFAULT_BACKLOG))
+        active_slugs = {o["tool_slug"] for o in DEFAULT_OPPORTUNITIES}
+        backlog = [
+            b for b in existing.get("backlog", DEFAULT_BACKLOG)
+            if isinstance(b, dict) and b.get("tool_slug") not in active_slugs
+        ]
+        if not backlog:
+            backlog = list(DEFAULT_BACKLOG)
         if self.llm.is_ai_enabled():
             prompt = (
                 "Return JSON with key 'ideas': array of 2 micro-calculator ideas for freelancers "

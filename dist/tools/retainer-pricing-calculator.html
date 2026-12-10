@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monthly Retainer Pricing Calculator (Free) | SoloMargin</title>
   <meta name="description" content="Calculate recurring monthly retainer pricing, client savings, and overage billing rates." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/retainer-pricing-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Monthly Retainer Pricing Calculator (Free) | SoloMargin" />
+  <meta property="og:description" content="Calculate recurring monthly retainer pricing, client savings, and overage billing rates." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/retainer-pricing-calculator.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Monthly Retainer Pricing Calculator (Free) | SoloMargin" />
+  <meta name="twitter:description" content="Calculate recurring monthly retainer pricing, client savings, and overage billing rates." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Monthly Retainer Pricing Calculator (Free)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should unused retainer hours roll over to the next month?", "acceptedAnswer": {"@type": "Answer", "text": "Usually no—or cap rollover at 10% for 30 days max—because you reserved capacity for that client."}}, {"@type": "Question", "name": "What discount makes sense for monthly retainers?", "acceptedAnswer": {"@type": "Answer", "text": "A 5% to 15% discount in exchange for a 3-to-6 month commitment rewards predictability without hurting your margin."}}, {"@type": "Question", "name": "How do I prevent unlimited work inside a retainer?", "acceptedAnswer": {"@type": "Answer", "text": "Always state a strict monthly hour cap and an explicit overage rate in writing before starting."}}]}]</script>
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
 <body>
@@ -45,14 +56,22 @@
     <div class="upsell-box">
       <span class="pill">PRO DOWNLOADABLE KIT · $15</span>
       <h2 style="margin: 10px 0 6px;">Package Monthly Retainers Without Burnout</h2>
-      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Retainer Profit Kit:</strong> Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack. Instant ZIP delivery after payment.</p>
-      <div class="btn-row">
-        <button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy with PayPal ($15)</button>
-        <button class="btn btn-crypto" type="button" onclick="openCheckout('retainer-profit-kit', 'crypto')">Pay with Crypto ($15)</button>
-        <a class="btn btn-secondary" href="../store/index.html">See what's inside</a>
-      </div>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Retainer Profit Kit:</strong> Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy Now — PayPal or Card ($15)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
     </div>
     
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Monthly Retainer Fee = Standard Hourly Rate × (1 - Commitment Discount) × Included Monthly Hours. Extra hours beyond the cap are billed at your full standard rate.</p>
+        <div class="faq-item"><h3>Should unused retainer hours roll over to the next month?</h3><p>Usually no—or cap rollover at 10% for 30 days max—because you reserved capacity for that client.</p></div><div class="faq-item"><h3>What discount makes sense for monthly retainers?</h3><p>A 5% to 15% discount in exchange for a 3-to-6 month commitment rewards predictability without hurting your margin.</p></div><div class="faq-item"><h3>How do I prevent unlimited work inside a retainer?</h3><p>Always state a strict monthly hour cap and an explicit overage rate in writing before starting.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="project-quote-margin-calculator.html">Project Quote Calculator</a><a class="btn btn-secondary" href="agency-utilization-rate-calculator.html">Studio Utilization Calculator</a><a class="btn btn-secondary" href="client-discount-break-even-calculator.html">Discount Break-Even Calculator</a></div>
         </div>
       </div>
     </section>
@@ -64,9 +83,7 @@
       <h3 id="modal-product-title">Pro Kit Checkout</h3>
       <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
       <div class="notice">
-        <strong>Checkout Setup Pending (Owner Action):</strong><br/>
-        This site is ready for automated sales, and the owner has not linked their live Payhip/Gumroad or Crypto checkout URL in <code>config/monetization.json</code> yet.
-        Once pasted, clicking Buy opens the live PayPal or Crypto payment page automatically.
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
       </div>
       <div class="btn-row" style="margin-top: 16px;">
         <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
@@ -76,8 +93,8 @@
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>SoloMargin</strong> — Practical calculators &amp; Excel systems for freelancers.</div>
-      <div>PayPal &amp; Crypto accepted on all Pro Kits.</div>
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
     </div>
   </footer>
   <script src="../assets/app.js"></script>

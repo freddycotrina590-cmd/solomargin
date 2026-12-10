@@ -28,8 +28,8 @@ class SoloMarginPipelineTests(unittest.TestCase):
         self.assertEqual(qa_report["status"], "PASS")
         self.assertEqual(qa_report["broken_links"], [])
         self.assertEqual(qa_report["seo_issues"], [])
-        self.assertEqual(qa_report["tools_count"], 5)
-        self.assertEqual(qa_report["blog_articles_count"], 3)
+        self.assertEqual(qa_report["tools_count"], 8)
+        self.assertEqual(qa_report["blog_articles_count"], 5)
         self.assertEqual(qa_report["verified_zips"], 3)
         self.assertGreater(qa_report["verified_excel_formulas"], 20)
 
@@ -39,8 +39,21 @@ class SoloMarginPipelineTests(unittest.TestCase):
             PROJECT_ROOT / "dist" / "blog" / "index.html",
             PROJECT_ROOT / "dist" / "sitemap.xml",
             PROJECT_ROOT / "dist" / "robots.txt",
+            PROJECT_ROOT / "dist" / "assets" / "og-cover.png",
+            PROJECT_ROOT / "products" / "covers" / "freelance-pricing-os-cover.png",
+            PROJECT_ROOT / "products" / "covers" / "retainer-profit-kit-cover.png",
+            PROJECT_ROOT / "products" / "covers" / "solopreneur-tax-runway-cover.png",
         ]:
             self.assertTrue(required.exists(), f"Missing {required}")
+
+        store_html = (PROJECT_ROOT / "dist" / "store" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Buy Now", store_html)
+        self.assertNotIn("Setup Pending", store_html)
+        self.assertNotIn("Buy with Crypto", store_html)
+
+        tool_html = (PROJECT_ROOT / "dist" / "tools" / "day-rate-to-salary-converter.html").read_text(encoding="utf-8")
+        self.assertIn("application/ld+json", tool_html)
+        self.assertIn("FAQPage", tool_html)
 
         for zip_name in [
             "freelance-pricing-os.zip",

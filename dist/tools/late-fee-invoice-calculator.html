@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Late Invoice Fee &amp; Email Follow-Up Calculator (Free) | SoloMargin</title>
   <meta name="description" content="Calculate overdue invoice late fees accurately and generate polite, firm, or final reminder emails." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/late-fee-invoice-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Late Invoice Fee &amp; Email Follow-Up Calculator (Free) | SoloMargin" />
+  <meta property="og:description" content="Calculate overdue invoice late fees accurately and generate polite, firm, or final reminder emails." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/late-fee-invoice-calculator.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Late Invoice Fee &amp; Email Follow-Up Calculator (Free) | SoloMargin" />
+  <meta name="twitter:description" content="Calculate overdue invoice late fees accurately and generate polite, firm, or final reminder emails." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Late Invoice Fee & Email Follow-Up Calculator (Free)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a standard monthly late fee on freelance invoices?", "acceptedAnswer": {"@type": "Answer", "text": "1.5% to 2.0% per month (pro-rated daily after a 3-to-5 day grace period) is widely used in B2B agreements, subject to local law."}}, {"@type": "Question", "name": "When should I send the first follow-up email?", "acceptedAnswer": {"@type": "Answer", "text": "Send a polite check-in 2 to 3 days past the due date—many late payments are simply missed in accounts payable."}}, {"@type": "Question", "name": "Should I pause work if an invoice is 30+ days overdue?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Including a clear work-pause clause in your proposal protects your cash flow and sets professional boundaries."}}]}]</script>
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
 <body>
@@ -55,14 +66,22 @@
     <div class="upsell-box">
       <span class="pill">PRO DOWNLOADABLE KIT · $19</span>
       <h2 style="margin: 10px 0 6px;">Upgrade Your Entire Pricing &amp; Billing System</h2>
-      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Freelance Pricing OS:</strong> Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts. Instant ZIP delivery after payment.</p>
-      <div class="btn-row">
-        <button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy with PayPal ($19)</button>
-        <button class="btn btn-crypto" type="button" onclick="openCheckout('freelance-pricing-os', 'crypto')">Pay with Crypto ($19)</button>
-        <a class="btn btn-secondary" href="../store/index.html">See what's inside</a>
-      </div>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Freelance Pricing OS:</strong> Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy Now — PayPal or Card ($19)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
     </div>
     
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Accrued Late Fee = Invoice Amount × Monthly Rate × (max(0, Days Overdue - Grace Period) / 30).</p>
+        <div class="faq-item"><h3>What is a standard monthly late fee on freelance invoices?</h3><p>1.5% to 2.0% per month (pro-rated daily after a 3-to-5 day grace period) is widely used in B2B agreements, subject to local law.</p></div><div class="faq-item"><h3>When should I send the first follow-up email?</h3><p>Send a polite check-in 2 to 3 days past the due date—many late payments are simply missed in accounts payable.</p></div><div class="faq-item"><h3>Should I pause work if an invoice is 30+ days overdue?</h3><p>Yes. Including a clear work-pause clause in your proposal protects your cash flow and sets professional boundaries.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="freelance-tax-runway-calculator.html">Tax Reserve &amp; Runway Calculator</a><a class="btn btn-secondary" href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a><a class="btn btn-secondary" href="project-quote-margin-calculator.html">Project Quote Calculator</a></div>
         </div>
       </div>
     </section>
@@ -74,9 +93,7 @@
       <h3 id="modal-product-title">Pro Kit Checkout</h3>
       <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
       <div class="notice">
-        <strong>Checkout Setup Pending (Owner Action):</strong><br/>
-        This site is ready for automated sales, and the owner has not linked their live Payhip/Gumroad or Crypto checkout URL in <code>config/monetization.json</code> yet.
-        Once pasted, clicking Buy opens the live PayPal or Crypto payment page automatically.
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
       </div>
       <div class="btn-row" style="margin-top: 16px;">
         <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
@@ -86,8 +103,8 @@
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>SoloMargin</strong> — Practical calculators &amp; Excel systems for freelancers.</div>
-      <div>PayPal &amp; Crypto accepted on all Pro Kits.</div>
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
     </div>
   </footer>
   <script src="../assets/app.js"></script>

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .base import BaseAgent, utc_now_iso
-from .web_assets import render_page_shell
+from .web_assets import render_checkout_buttons, render_page_shell
 
 ARTICLES = [
     {
@@ -76,6 +76,50 @@ ARTICLES = [
             ),
         ],
     },
+    {
+        "slug": "consultant-day-rate-vs-full-time-salary-guide",
+        "title": "Consultant Day Rate vs Full-Time Salary: How to Compare Offers Properly",
+        "description": "Learn why $750/day does not equal a $195,000 salary and how to factor PTO, health benefits, self-employment tax, and bench weeks.",
+        "tool_slug": "day-rate-to-salary-converter",
+        "tool_label": "Consultant Day Rate to Salary Converter",
+        "product_slug": "freelance-pricing-os",
+        "sections": [
+            (
+                "Why 260 Weekdays Is Never Your Real Billable Year",
+                "Even busy independent consultants rarely bill more than 190 to 210 days per year once holidays, sick days, client gaps, and business development are factored out.",
+            ),
+            (
+                "Add Back Hidden Employer Costs Before Comparing",
+                "A full-time employer pays paid time off, health insurance, equipment, and employer payroll taxes. Subtract those annual costs from gross consulting revenue for an apples-to-apples number.",
+            ),
+            (
+                "Use Day Rates as Anchors for Weekly or Project Tiers",
+                "Once you know your minimum viable day rate, package multi-day deliverables into clear 3-tier fixed proposals.",
+            ),
+        ],
+    },
+    {
+        "slug": "why-client-discounts-destroy-freelance-profit-margins",
+        "title": "Why a 15% Client Discount Costs Way More Than 15% of Your Profit",
+        "description": "See the math behind discount margin erosion and learn what to offer clients instead of cutting your hourly or project rate.",
+        "tool_slug": "client-discount-break-even-calculator",
+        "tool_label": "Client Discount vs Margin Calculator",
+        "product_slug": "freelance-pricing-os",
+        "sections": [
+            (
+                "Your Delivery Costs Stay Fixed When You Discount",
+                "If a $4,000 project costs you $1,600 in delivery time and overhead, a 15% discount ($600 off) drops your profit from $2,400 to $1,800—a 25% profit cut.",
+            ),
+            (
+                "Trade Price Cuts for Scope Adjustments Instead",
+                "When a client pushes back on price, never cut the rate for the same deliverable. Move them to a trimmed Tier 1 scope so your effective hourly margin stays untouched.",
+            ),
+            (
+                "When a Small Fast-Pay Credit Actually Works",
+                "Offering 5% off for 100% upfront payment improves cash runway without materially hurting annual margin.",
+            ),
+        ],
+    },
 ]
 
 
@@ -115,12 +159,15 @@ class CopywriterSEOAgent(BaseAgent):
         <section class="section"><div class="grid grid-3">{''.join(index_cards)}</div></section>
         """
         blog_index_path = blog_dir / "index.html"
+        og_img = f"{base_url}/assets/og-cover.png" if base_url else ""
         blog_index_path.write_text(
             render_page_shell(
                 "Freelance Pricing & Finance Guides | SoloMargin",
-                "Actionable guides on freelance hourly rates, retainer pricing, tax reserves, and cash runway.",
+                "Actionable guides on freelance hourly rates, day rates, discount margins, retainer pricing, tax reserves, and cash runway.",
                 "../",
                 blog_index_body,
+                canonical_url=f"{base_url}/blog/index.html",
+                og_image_url=og_img,
             ),
             encoding="utf-8",
         )
@@ -132,6 +179,10 @@ class CopywriterSEOAgent(BaseAgent):
             sections_html = "".join(
                 f"<h2>{html.escape(h)}</h2><p style='color:#cbd5e1;'>{html.escape(p)}</p>"
                 for h, p in art["sections"]
+            )
+            checkout_html = render_checkout_buttons(
+                prod,
+                extra_link_html='<a class="btn btn-secondary" href="../store/index.html">View Store</a>',
             )
             art_body = f"""
             <article class="section" style="max-width:780px; margin:0 auto;">
@@ -148,14 +199,19 @@ class CopywriterSEOAgent(BaseAgent):
                 <span class="pill">PRO TEMPLATE PACK · ${prod['price_usd']:.0f}</span>
                 <h2 style="margin:8px 0 6px;">{html.escape(prod['name'])}</h2>
                 <p style="color:var(--muted);">{html.escape(prod['short_desc'])}</p>
-                <div class="btn-row">
-                  <button class="btn btn-paypal" type="button" onclick="openCheckout('{html.escape(prod['slug'])}', 'paypal')">Buy with PayPal</button>
-                  <button class="btn btn-crypto" type="button" onclick="openCheckout('{html.escape(prod['slug'])}', 'crypto')">Buy with Crypto</button>
-                  <a class="btn btn-secondary" href="../store/index.html">View Store</a>
-                </div>
+                {checkout_html}
               </div>
             </article>
             """
+            art_canonical = f"{base_url}/blog/{art['slug']}.html"
+            art_schema = {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": art["title"],
+                "description": art["description"],
+                "mainEntityOfPage": art_canonical,
+                "author": {"@type": "Organization", "name": "SoloMargin"},
+            }
             art_path = blog_dir / f"{art['slug']}.html"
             art_path.write_text(
                 render_page_shell(
@@ -163,6 +219,9 @@ class CopywriterSEOAgent(BaseAgent):
                     art["description"],
                     "../",
                     art_body,
+                    canonical_url=art_canonical,
+                    og_image_url=og_img,
+                    json_ld=art_schema,
                 ),
                 encoding="utf-8",
             )
@@ -267,5 +326,36 @@ class CopywriterSEOAgent(BaseAgent):
         threads_path = self.distribution_dir / "social_threads.md"
         threads_path.write_text(threads.strip() + "\n", encoding="utf-8")
         written.append(threads_path)
+
+        # 4. Launch Playbook (ready-to-submit directory & community copy)
+        playbook = f"""# SoloMargin — Playbook de Lanzamiento Gratuito ($0) para Primeras Ventas
+
+URL pública real: {base_url}/
+Tienda Pro: {base_url}/store/index.html
+
+## 1. Directorios Gratuitos de Herramientas (Product Hunt / BetaList / SaaSHub / AlternativeTo)
+- **Name:** SoloMargin
+- **Tagline (60 chars):** 8 free financial & pricing calculators for freelancers
+- **URL:** {base_url}/
+- **Description:**
+  SoloMargin gives freelancers and solo consultants 8 free, zero-signup financial calculators (Hourly Rate, Day Rate vs Salary, 3-Tier Quote Margin, Monthly Retainer, Studio Utilization, Discount Break-Even, Tax Reserve & Runway, and Late Invoice Fee + Follow-Up Email Generator). Runs 100% in the browser, with optional $12–$19 formula-driven Excel kits for deeper workflows.
+- **Topics:** Freelancing, Finance, Productivity, Spreadsheets, Calculators
+
+## 2. Show HN / IndieHackers Post
+- **Title:** Show IH: 8 free client-side pricing & margin calculators for freelancers (no signup)
+- **Body:**
+  I kept seeing freelancers divide their target salary by 2,080 hours or give 15% discounts without realizing how fast their real profit margin collapses.
+  So I built SoloMargin ({base_url}/) — 8 completely free browser calculators covering hourly rates, day-rate-to-salary math, 3-tier quotes, retainers, utilization capacity, discount break-even, tax reserves, and overdue invoice follow-ups.
+  No login, no email gate. Feedback on the formulas or edge cases is very welcome!
+
+## 3. Publicación de los 5 artículos SEO (Dev.to / Hashnode / Medium)
+Sube cada archivo `.md` de `distribution/organic_articles/` respetando el campo `canonical_url` para que los backlinks fortalezcan tu dominio principal en Google.
+
+## 4. Comunidades de Valor (Reddit / LinkedIn / Grupos Freelance)
+Responde preguntas reales sobre tarifas, retainers o impuestos compartiendo el cálculo paso a paso y enlazando únicamente la calculadora específica que resuelve esa duda (sin spam).
+"""
+        playbook_path = self.distribution_dir / "launch_playbook.md"
+        playbook_path.write_text(playbook.strip() + "\n", encoding="utf-8")
+        written.append(playbook_path)
 
         return written

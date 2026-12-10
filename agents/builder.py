@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .base import BaseAgent, read_json, utc_now_iso, write_json
+from .cover_generator import generate_all_covers
 from .web_assets import (
     STYLES_CSS,
     build_app_js,
@@ -236,6 +237,10 @@ class BuilderAgent(BaseAgent):
             directory.mkdir(parents=True, exist_ok=True)
 
         written: list[Path] = []
+        settings = self.load_settings()
+        base_url = str(settings.get("site_base_url", "")).rstrip("/")
+
+        written.extend(generate_all_covers(self.products_dir / "covers", assets_dir))
 
         css_path = assets_dir / "styles.css"
         css_path.write_text(STYLES_CSS.strip() + "\n", encoding="utf-8")
@@ -246,20 +251,20 @@ class BuilderAgent(BaseAgent):
         written.append(js_path)
 
         home_path = self.dist_dir / "index.html"
-        home_path.write_text(render_home_page(opportunities, products_cfg), encoding="utf-8")
+        home_path.write_text(render_home_page(opportunities, products_cfg, base_url=base_url), encoding="utf-8")
         written.append(home_path)
 
         store_path = store_dir / "index.html"
-        store_path.write_text(render_store_page(products_cfg, catalog_items), encoding="utf-8")
+        store_path.write_text(render_store_page(products_cfg, catalog_items, base_url=base_url), encoding="utf-8")
         written.append(store_path)
 
         products_by_slug = {p["slug"]: p for p in products_cfg}
-        for tool_slug, html_text in render_tool_pages(products_by_slug).items():
+        for tool_slug, html_text in render_tool_pages(products_by_slug, base_url=base_url).items():
             t_path = tools_dir / f"{tool_slug}.html"
             t_path.write_text(html_text, encoding="utf-8")
             written.append(t_path)
 
-        verif_file = str(self.load_settings().get("google_site_verification_file", "")).strip()
+        verif_file = str(settings.get("google_site_verification_file", "")).strip()
         if verif_file:
             verif_path = self.dist_dir / verif_file
             verif_path.write_text(f"google-site-verification: {verif_file}\n", encoding="utf-8")

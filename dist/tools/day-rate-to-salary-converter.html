@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultant Day Rate to Full-Time Salary Converter (Free) | SoloMargin</title>
+  <meta name="description" content="Convert a freelance or consultant day rate into an equivalent full-time salary accounting for PTO, benefits, overhead, and taxes." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/day-rate-to-salary-converter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Consultant Day Rate to Full-Time Salary Converter (Free) | SoloMargin" />
+  <meta property="og:description" content="Convert a freelance or consultant day rate into an equivalent full-time salary accounting for PTO, benefits, overhead, and taxes." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/day-rate-to-salary-converter.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Consultant Day Rate to Full-Time Salary Converter (Free) | SoloMargin" />
+  <meta name="twitter:description" content="Convert a freelance or consultant day rate into an equivalent full-time salary accounting for PTO, benefits, overhead, and taxes." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Consultant Day Rate to Full-Time Salary Converter (Free)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many billable days per year do full-time consultants average?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 190 to 215 days per year after accounting for weekends, holidays, sick days, and unpaid gap weeks between contracts."}}, {"@type": "Question", "name": "Why must a day rate be higher than a salaried daily rate?", "acceptedAnswer": {"@type": "Answer", "text": "Employers pay paid time off, health insurance, employer payroll taxes, and idle bench time—as a consultant, your day rate covers all of them."}}, {"@type": "Question", "name": "Should I quote day rates or weekly rates?", "acceptedAnswer": {"@type": "Answer", "text": "Day rates work well for advisory workshops; weekly or project-tier quotes keep clients focused on outcomes rather than hours."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">Free Tools</a>
+        <a href="../store/index.html">Pro Kits</a>
+        <a href="../blog/index.html">Guides</a>
+        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">FREE CONVERTER</span>
+      <h1>Consultant Day Rate to Full-Time Salary Converter</h1>
+      <p class="lead" style="margin-left:0;">Compare a freelance day rate against a full-time W-2 salary after PTO, self-employment taxes, benefits, and downtime.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="dr-day">Consultant Day Rate ($/day)</label><input id="dr-day" type="number" value="750" min="0" oninput="calcDayRate()"></div>
+          <div class="field"><label for="dr-days">Billable Days per Year</label><input id="dr-days" type="number" value="200" min="1" max="260" oninput="calcDayRate()"></div>
+          <div class="field"><label for="dr-benefits">Annual Health &amp; Benefits Cost ($)</label><input id="dr-benefits" type="number" value="7200" min="0" oninput="calcDayRate()"></div>
+          <div class="field"><label for="dr-overhead">Annual Business Overhead ($)</label><input id="dr-overhead" type="number" value="4800" min="0" oninput="calcDayRate()"></div>
+          <div class="field"><label for="dr-setax">Extra Self-Employment Tax Penalty (%)</label><input id="dr-setax" type="number" value="7.5" min="0" max="25" step="0.5" oninput="calcDayRate()"></div>
+        </div>
+        <div>
+          <div class="card" id="dr-summary">
+            <div class="metric-box"><div class="metric-label">Annual Gross Freelance Revenue</div><div class="metric-val" id="dr-gross">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Equivalent Full-Time Base Salary</div><div class="metric-val" id="dr-salary" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Effective Hourly Equivalent (8h Day)</div><div class="metric-val" id="dr-hr">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('dr-summary', this)">Copy Comparison</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">PRO DOWNLOADABLE KIT · $19</span>
+      <h2 style="margin: 10px 0 6px;">Price Day Rates &amp; Proposals With Confidence</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Freelance Pricing OS:</strong> Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy Now — PayPal or Card ($19)</button><a class="btn btn-secondary" href="../store/index.html">See what's inside</a></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <p style="color:#cbd5e1;">Equivalent Salary = (Day Rate × Billable Days) × (1 - Extra Self-Employment Tax) - Benefits Cost - Business Overhead.</p>
+        <div class="faq-item"><h3>How many billable days per year do full-time consultants average?</h3><p>Usually 190 to 215 days per year after accounting for weekends, holidays, sick days, and unpaid gap weeks between contracts.</p></div><div class="faq-item"><h3>Why must a day rate be higher than a salaried daily rate?</h3><p>Employers pay paid time off, health insurance, employer payroll taxes, and idle bench time—as a consultant, your day rate covers all of them.</p></div><div class="faq-item"><h3>Should I quote day rates or weekly rates?</h3><p>Day rates work well for advisory workshops; weekly or project-tier quotes keep clients focused on outcomes rather than hours.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a><a class="btn btn-secondary" href="freelance-tax-runway-calculator.html">Tax Reserve &amp; Runway Calculator</a><a class="btn btn-secondary" href="client-discount-break-even-calculator.html">Discount Break-Even Calculator</a></div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Pro Kit Checkout</h3>
+      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
+      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcDayRate() {
+      const day = parseFloat(document.getElementById('dr-day').value) || 0;
+      const days = parseFloat(document.getElementById('dr-days').value) || 0;
+      const ben = parseFloat(document.getElementById('dr-benefits').value) || 0;
+      const over = parseFloat(document.getElementById('dr-overhead').value) || 0;
+      const setax = (parseFloat(document.getElementById('dr-setax').value) || 0) / 100;
+      const gross = day * days;
+      const equivSalary = Math.max(0, gross * (1 - setax) - ben - over);
+      document.getElementById('dr-gross').textContent = fmtUSD(gross);
+      document.getElementById('dr-salary').textContent = fmtUSD(equivSalary) + '/yr';
+      document.getElementById('dr-hr').textContent = fmtUSD(day / 8) + '/hr';
+    }
+    calcDayRate();
+    </script>
+</body>
+</html>

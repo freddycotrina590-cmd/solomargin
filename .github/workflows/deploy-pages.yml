@@ -29,8 +29,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install openpyxl
-        run: pip install openpyxl
+      - name: Install Python dependencies
+        run: pip install openpyxl pillow
 
       - name: Build products, site & run QA
         run: python orchestrator.py --mode build

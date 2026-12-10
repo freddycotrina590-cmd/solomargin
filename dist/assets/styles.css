@@ -24,7 +24,7 @@ a:hover { text-decoration: underline; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 header.site-header {
   border-bottom: 1px solid rgba(148,163,184,0.18);
-  background: rgba(11,17,32,0.85);
+  background: rgba(11,17,32,0.88);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
@@ -48,7 +48,7 @@ nav.nav-links a:hover { color: var(--text); text-decoration: none; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 11px 18px;
   border-radius: 10px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -61,7 +61,8 @@ nav.nav-links a:hover { color: var(--text); text-decoration: none; }
 .btn-primary:hover { background: var(--primary-hover); color: #fff; }
 .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
 .btn-crypto { background: #1e1b4b; color: #c7d2fe; border-color: #4f46e5; }
-.btn-paypal { background: #0c4a6e; color: #e0f2fe; border-color: #0284c7; }
+.btn-paypal { background: #0284c7; color: #ffffff; border-color: #38bdf8; }
+.btn-paypal:hover { background: #0369a1; }
 .hero { padding: 56px 0 36px; text-align: center; }
 .hero-badge {
   display: inline-block;
@@ -86,6 +87,14 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
   padding: 22px;
 }
 .card h3, .card h2 { margin-top: 0; }
+.cover-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,0.2);
+  margin-bottom: 14px;
+  display: block;
+}
 .pill {
   display: inline-block;
   padding: 3px 10px;
@@ -95,6 +104,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
   background: rgba(56,189,248,0.14);
   color: #7dd3fc;
 }
+.trust-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
 .section { padding: 36px 0; }
 .calc-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: start; }
 @media (max-width: 860px) { .calc-layout { grid-template-columns: 1fr; } }
@@ -125,6 +135,13 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
   border-radius: var(--radius);
   padding: 22px;
 }
+.faq-item {
+  border-top: 1px solid rgba(148,163,184,0.16);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.faq-item h3 { margin: 0 0 6px; font-size: 1.05rem; color: #f8fafc; }
+.faq-item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .price-tag { font-size: 1.9rem; font-weight: 800; color: #fff; }
 .modal-backdrop {
@@ -155,7 +172,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
   font-size: 0.9rem;
 }
 .table-list { width: 100%; border-collapse: collapse; margin-top: 10px; }
-.table-list th, .table-list td { text-align: left; padding: 8px; border-bottom: 1px solid rgba(148,163,184,0.15); }
+.table-list th, .table-list td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148,163,184,0.15); }
 .code-box {
   background: var(--bg);
   border: 1px solid var(--border);

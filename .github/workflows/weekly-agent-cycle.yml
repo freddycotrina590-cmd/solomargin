@@ -20,8 +20,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install openpyxl
-        run: pip install openpyxl
+      - name: Install Python dependencies
+        run: pip install openpyxl pillow
 
       - name: Run full 5-agent cycle
         env:
