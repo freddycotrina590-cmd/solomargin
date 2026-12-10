@@ -3,9 +3,9 @@
   "role": "Agente de Copy, SEO y Distribución",
   "status": "ok",
   "summary": "5 artículos SEO, sitemap.xml, feed.xml, robots.txt y materiales de distribución generados.",
-  "started_at": "2026-12-10T02:51:46+00:00",
-  "finished_at": "2026-12-10T02:51:46+00:00",
-  "duration_seconds": 0.032,
+  "started_at": "2026-12-10T02:51:47+00:00",
+  "finished_at": "2026-12-10T02:51:47+00:00",
+  "duration_seconds": 0.013,
   "artifacts": [
     "dist\\blog\\index.html",
     "dist\\blog\\how-to-calculate-your-freelance-hourly-rate.html",
