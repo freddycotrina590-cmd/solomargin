@@ -26,6 +26,7 @@ class QAPublisherAgent(BaseAgent):
         errors: list[str] = []
         warnings: list[str] = []
 
+        settings = self.load_settings()
         required_files = [
             self.dist_dir / "index.html",
             self.dist_dir / "assets" / "styles.css",
@@ -34,7 +35,11 @@ class QAPublisherAgent(BaseAgent):
             self.dist_dir / "blog" / "index.html",
             self.dist_dir / "sitemap.xml",
             self.dist_dir / "robots.txt",
+            self.dist_dir / "feed.xml",
         ]
+        indexnow_key = str(settings.get("indexnow_key", "")).strip()
+        if indexnow_key:
+            required_files.append(self.dist_dir / f"{indexnow_key}.txt")
         for req in required_files:
             if not req.exists() or req.stat().st_size == 0:
                 errors.append(f"Missing or empty required web asset: {req.relative_to(self.root_dir)}")

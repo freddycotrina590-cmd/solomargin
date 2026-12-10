@@ -48,6 +48,7 @@ class SoloMarginHandler(http.server.SimpleHTTPRequestHandler):
                 "products_catalog": read_json(data_dir / "products_catalog.json", {}),
                 "reinvestment_plan": read_json(data_dir / "reinvestment_plan.json", {}),
                 "opportunities": read_json(data_dir / "opportunities.json", {}),
+                "distribution_state": read_json(data_dir / "distribution_state.json", {}),
             }
             self._send_json(200, payload)
             return
@@ -64,6 +65,10 @@ class SoloMarginHandler(http.server.SimpleHTTPRequestHandler):
 
         if route == "/api/run":
             summary = run_pipeline("full", ROOT_DIR)
+            self._send_json(200, summary)
+            return
+        if route == "/api/autopilot":
+            summary = run_pipeline("autopilot", ROOT_DIR)
             self._send_json(200, summary)
             return
         if route == "/api/simulate-sale":

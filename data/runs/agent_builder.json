@@ -2,10 +2,10 @@
   "agent_name": "builder",
   "role": "Constructor de Productos y Sitio Web",
   "status": "ok",
-  "summary": "3 kits Pro (.zip + .xlsx) y 20 archivos web generados en dist/.",
-  "started_at": "2026-12-10T02:33:17+00:00",
-  "finished_at": "2026-12-10T02:33:18+00:00",
-  "duration_seconds": 0.156,
+  "summary": "3 kits Pro (.zip + .xlsx) y 21 archivos web generados en dist/.",
+  "started_at": "2026-12-10T02:45:56+00:00",
+  "finished_at": "2026-12-10T02:45:56+00:00",
+  "duration_seconds": 0.17,
   "artifacts": [
     "data\\products_catalog.json",
     "products\\covers\\freelance-pricing-os-cover.png",
@@ -27,11 +27,12 @@
     "dist\\tools\\day-rate-to-salary-converter.html",
     "dist\\tools\\agency-utilization-rate-calculator.html",
     "dist\\tools\\client-discount-break-even-calculator.html",
-    "dist\\googlef3679bf3dcf3a86b.html"
+    "dist\\googlef3679bf3dcf3a86b.html",
+    "dist\\8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt"
   ],
   "metrics": {
     "products_built": 3,
-    "web_files_built": 20
+    "web_files_built": 21
   },
   "errors": []
 }

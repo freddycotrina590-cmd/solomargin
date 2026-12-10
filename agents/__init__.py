@@ -3,6 +3,8 @@
 from .base import AgentReport, BaseAgent
 from .builder import BuilderAgent
 from .copywriter_seo import CopywriterSEOAgent
+from .distributor import DistributorAgent
+from .git_deployer import GitSyncAgent
 from .qa_publisher import QAPublisherAgent
 from .researcher import ResearcherAgent
 from .treasury import TreasuryAgent
@@ -15,4 +17,6 @@ __all__ = [
     "CopywriterSEOAgent",
     "QAPublisherAgent",
     "TreasuryAgent",
+    "DistributorAgent",
+    "GitSyncAgent",
 ]

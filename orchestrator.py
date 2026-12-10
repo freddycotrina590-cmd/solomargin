@@ -1,4 +1,4 @@
-"""Master CLI orchestrator for the SoloMargin 5-agent automated system."""
+"""Master CLI orchestrator for the SoloMargin 7-agent autonomous system."""
 
 from __future__ import annotations
 
@@ -10,6 +10,8 @@ from typing import Any
 from agents import (
     BuilderAgent,
     CopywriterSEOAgent,
+    DistributorAgent,
+    GitSyncAgent,
     QAPublisherAgent,
     ResearcherAgent,
     TreasuryAgent,
@@ -26,12 +28,16 @@ def run_pipeline(mode: str, root_dir: Path = ROOT_DIR) -> dict[str, Any]:
     context: dict[str, Any] = {}
 
     if mode == "full":
+        context["live_distribute"] = False
+        context["auto_push"] = False
         pipeline = [
             ResearcherAgent(root_dir, llm=llm),
             BuilderAgent(root_dir, llm=llm),
             CopywriterSEOAgent(root_dir, llm=llm),
             QAPublisherAgent(root_dir, llm=llm),
             TreasuryAgent(root_dir, llm=llm),
+            DistributorAgent(root_dir, llm=llm),
+            GitSyncAgent(root_dir, llm=llm),
         ]
     elif mode == "build":
         pipeline = [
@@ -42,6 +48,31 @@ def run_pipeline(mode: str, root_dir: Path = ROOT_DIR) -> dict[str, Any]:
     elif mode == "treasury":
         pipeline = [
             TreasuryAgent(root_dir, llm=llm),
+        ]
+    elif mode == "distribute":
+        context["live_distribute"] = True
+        pipeline = [
+            DistributorAgent(root_dir, llm=llm),
+        ]
+    elif mode == "deploy":
+        context["auto_push"] = True
+        pipeline = [
+            BuilderAgent(root_dir, llm=llm),
+            CopywriterSEOAgent(root_dir, llm=llm),
+            QAPublisherAgent(root_dir, llm=llm),
+            GitSyncAgent(root_dir, llm=llm),
+        ]
+    elif mode == "autopilot":
+        context["auto_push"] = True
+        context["live_distribute"] = True
+        pipeline = [
+            ResearcherAgent(root_dir, llm=llm),
+            BuilderAgent(root_dir, llm=llm),
+            CopywriterSEOAgent(root_dir, llm=llm),
+            QAPublisherAgent(root_dir, llm=llm),
+            TreasuryAgent(root_dir, llm=llm),
+            GitSyncAgent(root_dir, llm=llm),
+            DistributorAgent(root_dir, llm=llm),
         ]
     else:
         raise ValueError(f"Unsupported mode: {mode}")
@@ -68,10 +99,10 @@ def run_pipeline(mode: str, root_dir: Path = ROOT_DIR) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="SoloMargin Multi-Agent Orchestrator")
+    parser = argparse.ArgumentParser(description="SoloMargin 7-Agent Orchestrator")
     parser.add_argument(
         "--mode",
-        choices=["full", "build", "treasury"],
+        choices=["full", "build", "treasury", "distribute", "deploy", "autopilot"],
         default="full",
         help="Pipeline mode to execute.",
     )

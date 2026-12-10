@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import html
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
 
@@ -256,12 +258,41 @@ class CopywriterSEOAgent(BaseAgent):
         )
         artifacts.append(robots_path)
 
+        # RSS 2.0 feed.xml for search engines, aggregators, and automatic syndication
+        pub_rfc2822 = format_datetime(datetime.now(timezone.utc))
+        rss_items: list[str] = []
+        for art in ARTICLES:
+            link = f"{base_url}/blog/{art['slug']}.html"
+            rss_items.append(
+                "  <item>\n"
+                f"    <title>{html.escape(art['title'])}</title>\n"
+                f"    <link>{html.escape(link)}</link>\n"
+                f"    <guid isPermaLink=\"true\">{html.escape(link)}</guid>\n"
+                f"    <pubDate>{pub_rfc2822}</pubDate>\n"
+                f"    <description>{html.escape(art['description'])}</description>\n"
+                "  </item>"
+            )
+        feed_path = self.dist_dir / "feed.xml"
+        feed_path.write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0">\n'
+            "<channel>\n"
+            "  <title>SoloMargin — Freelance Pricing &amp; Finance Guides</title>\n"
+            f"  <link>{html.escape(base_url)}/</link>\n"
+            "  <description>Free financial calculators and practical pricing guides for freelancers.</description>\n"
+            "  <language>en-us</language>\n"
+            + "\n".join(rss_items)
+            + "\n</channel>\n</rss>\n",
+            encoding="utf-8",
+        )
+        artifacts.append(feed_path)
+
         # Distribution assets
         artifacts.extend(self._write_distribution_kits(monetization.get("products", []), base_url))
 
         return {
             "status": "ok",
-            "summary": f"{len(ARTICLES)} artículos SEO, sitemap.xml, robots.txt y materiales de distribución generados.",
+            "summary": f"{len(ARTICLES)} artículos SEO, sitemap.xml, feed.xml, robots.txt y materiales de distribución generados.",
             "artifacts": [str(p.relative_to(self.root_dir)) for p in artifacts],
             "metrics": {
                 "articles_published": len(ARTICLES),

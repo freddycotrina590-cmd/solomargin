@@ -270,4 +270,10 @@ class BuilderAgent(BaseAgent):
             verif_path.write_text(f"google-site-verification: {verif_file}\n", encoding="utf-8")
             written.append(verif_path)
 
+        indexnow_key = str(settings.get("indexnow_key", "")).strip()
+        if indexnow_key:
+            key_path = self.dist_dir / f"{indexnow_key}.txt"
+            key_path.write_text(f"{indexnow_key}\n", encoding="utf-8")
+            written.append(key_path)
+
         return [str(p.relative_to(self.root_dir)) for p in written]

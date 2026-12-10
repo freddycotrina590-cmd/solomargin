@@ -13,6 +13,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 from agents import TreasuryAgent
+from agents.git_deployer import find_git_executable
 from orchestrator import run_pipeline
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +23,7 @@ class SoloMarginPipelineTests(unittest.TestCase):
     def test_full_pipeline_generates_valid_web_and_excel_products(self) -> None:
         summary = run_pipeline("full", PROJECT_ROOT)
         self.assertEqual(summary["overall_status"], "ok")
-        self.assertEqual(len(summary["agents"]), 5)
+        self.assertEqual(len(summary["agents"]), 7)
 
         qa_report = json.loads((PROJECT_ROOT / "data" / "qa_report.json").read_text(encoding="utf-8"))
         self.assertEqual(qa_report["status"], "PASS")
@@ -39,12 +40,23 @@ class SoloMarginPipelineTests(unittest.TestCase):
             PROJECT_ROOT / "dist" / "blog" / "index.html",
             PROJECT_ROOT / "dist" / "sitemap.xml",
             PROJECT_ROOT / "dist" / "robots.txt",
+            PROJECT_ROOT / "dist" / "feed.xml",
+            PROJECT_ROOT / "dist" / "8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt",
             PROJECT_ROOT / "dist" / "assets" / "og-cover.png",
             PROJECT_ROOT / "products" / "covers" / "freelance-pricing-os-cover.png",
             PROJECT_ROOT / "products" / "covers" / "retainer-profit-kit-cover.png",
             PROJECT_ROOT / "products" / "covers" / "solopreneur-tax-runway-cover.png",
+            PROJECT_ROOT / "data" / "distribution_state.json",
         ]:
             self.assertTrue(required.exists(), f"Missing {required}")
+
+        feed_xml = (PROJECT_ROOT / "dist" / "feed.xml").read_text(encoding="utf-8")
+        self.assertIn("<rss", feed_xml)
+        self.assertIn("<item>", feed_xml)
+
+        dist_state = json.loads((PROJECT_ROOT / "data" / "distribution_state.json").read_text(encoding="utf-8"))
+        self.assertEqual(dist_state["indexnow"]["status"], "dry-run")
+        self.assertIsNotNone(find_git_executable())
 
         store_html = (PROJECT_ROOT / "dist" / "store" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Buy Now", store_html)

@@ -1,0 +1,20 @@
+{
+  "agent_name": "distributor",
+  "role": "Distribuidor IndexNow y APIs Oficiales",
+  "status": "ok",
+  "summary": "[DRY-RUN] IndexNow: dry-run (16 URLs) · Dev.to: awaiting_api_key · Hashnode: awaiting_api_key.",
+  "started_at": "2026-12-10T02:45:40+00:00",
+  "finished_at": "2026-12-10T02:45:40+00:00",
+  "duration_seconds": 0.001,
+  "artifacts": [
+    "data\\distribution_state.json"
+  ],
+  "metrics": {
+    "live": false,
+    "sitemap_urls": 16,
+    "indexnow_status": "dry-run",
+    "devto_status": "awaiting_api_key",
+    "hashnode_status": "awaiting_api_key"
+  },
+  "errors": []
+}

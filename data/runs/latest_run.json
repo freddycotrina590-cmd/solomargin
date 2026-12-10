@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T02:33:18+00:00",
+  "run_at": "2026-12-10T02:45:40+00:00",
   "mode": "full",
   "overall_status": "ok",
   "agents": [
@@ -8,8 +8,8 @@
       "role": "Investigador de Oportunidades",
       "status": "ok",
       "summary": "8 herramientas activas validadas + 3 en backlog.",
-      "started_at": "2026-12-10T02:33:17+00:00",
-      "finished_at": "2026-12-10T02:33:17+00:00",
+      "started_at": "2026-12-10T02:45:40+00:00",
+      "finished_at": "2026-12-10T02:45:40+00:00",
       "duration_seconds": 0.001,
       "artifacts": [
         "data\\opportunities.json"
@@ -25,10 +25,10 @@
       "agent_name": "builder",
       "role": "Constructor de Productos y Sitio Web",
       "status": "ok",
-      "summary": "3 kits Pro (.zip + .xlsx) y 20 archivos web generados en dist/.",
-      "started_at": "2026-12-10T02:33:17+00:00",
-      "finished_at": "2026-12-10T02:33:18+00:00",
-      "duration_seconds": 0.156,
+      "summary": "3 kits Pro (.zip + .xlsx) y 21 archivos web generados en dist/.",
+      "started_at": "2026-12-10T02:45:40+00:00",
+      "finished_at": "2026-12-10T02:45:40+00:00",
+      "duration_seconds": 0.175,
       "artifacts": [
         "data\\products_catalog.json",
         "products\\covers\\freelance-pricing-os-cover.png",
@@ -50,11 +50,12 @@
         "dist\\tools\\day-rate-to-salary-converter.html",
         "dist\\tools\\agency-utilization-rate-calculator.html",
         "dist\\tools\\client-discount-break-even-calculator.html",
-        "dist\\googlef3679bf3dcf3a86b.html"
+        "dist\\googlef3679bf3dcf3a86b.html",
+        "dist\\8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt"
       ],
       "metrics": {
         "products_built": 3,
-        "web_files_built": 20
+        "web_files_built": 21
       },
       "errors": []
     },
@@ -62,10 +63,10 @@
       "agent_name": "copywriter_seo",
       "role": "Agente de Copy, SEO y Distribución",
       "status": "ok",
-      "summary": "5 artículos SEO, sitemap.xml, robots.txt y materiales de distribución generados.",
-      "started_at": "2026-12-10T02:33:18+00:00",
-      "finished_at": "2026-12-10T02:33:18+00:00",
-      "duration_seconds": 0.011,
+      "summary": "5 artículos SEO, sitemap.xml, feed.xml, robots.txt y materiales de distribución generados.",
+      "started_at": "2026-12-10T02:45:40+00:00",
+      "finished_at": "2026-12-10T02:45:40+00:00",
+      "duration_seconds": 0.012,
       "artifacts": [
         "dist\\blog\\index.html",
         "dist\\blog\\how-to-calculate-your-freelance-hourly-rate.html",
@@ -75,6 +76,7 @@
         "dist\\blog\\why-client-discounts-destroy-freelance-profit-margins.html",
         "dist\\sitemap.xml",
         "dist\\robots.txt",
+        "dist\\feed.xml",
         "distribution\\gumroad_payhip_listings.md",
         "distribution\\organic_articles\\how-to-calculate-your-freelance-hourly-rate.md",
         "distribution\\organic_articles\\how-to-price-monthly-retainers-without-scope-creep.md",
@@ -95,9 +97,9 @@
       "role": "Auditoría QA y Empaquetado",
       "status": "ok",
       "summary": "QA PASS: 17 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
-      "started_at": "2026-12-10T02:33:18+00:00",
-      "finished_at": "2026-12-10T02:33:18+00:00",
-      "duration_seconds": 0.054,
+      "started_at": "2026-12-10T02:45:40+00:00",
+      "finished_at": "2026-12-10T02:45:40+00:00",
+      "duration_seconds": 0.055,
       "artifacts": [
         "data\\qa_report.json"
       ],
@@ -115,8 +117,8 @@
       "role": "Tesorería y Reinversión",
       "status": "ok",
       "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
-      "started_at": "2026-12-10T02:33:18+00:00",
-      "finished_at": "2026-12-10T02:33:18+00:00",
+      "started_at": "2026-12-10T02:45:40+00:00",
+      "finished_at": "2026-12-10T02:45:40+00:00",
       "duration_seconds": 0.001,
       "artifacts": [
         "data\\sales_ledger.json",
@@ -127,6 +129,42 @@
         "real_reinvestment_fund_usd": 0.0,
         "real_level": 0,
         "simulated_net_usd": 0
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "distributor",
+      "role": "Distribuidor IndexNow y APIs Oficiales",
+      "status": "ok",
+      "summary": "[DRY-RUN] IndexNow: dry-run (16 URLs) · Dev.to: awaiting_api_key · Hashnode: awaiting_api_key.",
+      "started_at": "2026-12-10T02:45:40+00:00",
+      "finished_at": "2026-12-10T02:45:40+00:00",
+      "duration_seconds": 0.001,
+      "artifacts": [
+        "data\\distribution_state.json"
+      ],
+      "metrics": {
+        "live": false,
+        "sitemap_urls": 16,
+        "indexnow_status": "dry-run",
+        "devto_status": "awaiting_api_key",
+        "hashnode_status": "awaiting_api_key"
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "git_sync",
+      "role": "Sincronización y Despliegue Git",
+      "status": "ok",
+      "summary": "Git listo (git.exe). 0 archivos pendientes en solomargin.",
+      "started_at": "2026-12-10T02:45:40+00:00",
+      "finished_at": "2026-12-10T02:45:40+00:00",
+      "duration_seconds": 0.147,
+      "artifacts": [],
+      "metrics": {
+        "git_available": true,
+        "pending_changes": 0,
+        "pushed": false
       },
       "errors": []
     }

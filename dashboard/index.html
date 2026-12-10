@@ -36,11 +36,12 @@
     <div class="topbar">
       <div>
         <h1 style="margin:0;">SoloMargin · Panel Multi-Agente ($0 Bootstrapping)</h1>
-        <div class="muted">Control de los 5 agentes autónomos, catálogo PayPal/Cripto y escalera de reinversión</div>
+        <div class="muted">Control de los 7 agentes autónomos, distribución IndexNow/RSS, catálogo y tesorería</div>
       </div>
       <div class="row-actions">
         <a class="btn" href="/" target="_blank">Abrir Sitio Web Público &rarr;</a>
-        <button class="btn btn-green" onclick="runCycle()">Ejecutar Ciclo Completo</button>
+        <button class="btn" onclick="runCycle()">Probar Ciclo Local</button>
+        <button class="btn btn-green" onclick="runAutopilot()">Ejecutar Autopilot (Build + Push + IndexNow)</button>
       </div>
     </div>
 
@@ -83,7 +84,7 @@
 
     <div class="grid" style="grid-template-columns: 1fr 1fr;">
       <div class="card">
-        <h2 style="margin-top:0;">Estado de los 5 Agentes</h2>
+        <h2 style="margin-top:0;">Estado de los 7 Agentes</h2>
         <table>
           <thead><tr><th>Agente</th><th>Estado</th><th>Resumen</th></tr></thead>
           <tbody id="agents-tbody"></tbody>
@@ -95,6 +96,8 @@
           <thead><tr><th>Producto</th><th>Precio</th><th>Cobro Configurado</th></tr></thead>
           <tbody id="products-tbody"></tbody>
         </table>
+        <h3 style="margin-top:18px; margin-bottom:8px;">Canales de Distribución Automática</h3>
+        <div id="dist-summary" class="muted">Cargando canales...</div>
       </div>
     </div>
   </div>
@@ -154,10 +157,24 @@
           : '<span class="pill warn">Falta pegar link PayPal/Cripto</span>';
         prodTbody.innerHTML += `<tr><td><strong>${p.name}</strong><br><span class="muted">${p.zip_filename}</span></td><td>$${p.price_usd}</td><td>${badge}</td></tr>`;
       }
+
+      const dist = (data.distribution_state || {}).channels_summary || {};
+      const ix = dist.indexnow || {};
+      const dv = dist.devto || {};
+      const hn = dist.hashnode || {};
+      document.getElementById('dist-summary').innerHTML =
+        `IndexNow: <strong>${ix.status || 'pendiente'}</strong> (${ix.url_count || 0} URLs) · ` +
+        `RSS: <strong>activo</strong> · ` +
+        `Dev.to: <strong>${dv.status || 'sin API key'}</strong> · ` +
+        `Hashnode: <strong>${hn.status || 'sin API key'}</strong>`;
     }
 
     async function runCycle() {
       await fetch('/api/run', { method: 'POST' });
+      await loadStatus();
+    }
+    async function runAutopilot() {
+      await fetch('/api/autopilot', { method: 'POST' });
       await loadStatus();
     }
     async function simulateSale(channel, amount) {
