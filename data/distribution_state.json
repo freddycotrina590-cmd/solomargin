@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-10T03:45:11+00:00",
+  "updated_at": "2026-12-10T03:56:56+00:00",
   "indexnow": {
     "status": "warning",
     "http_status": 403,
     "reason": "Forbidden",
     "url_count": 16,
-    "checked_at": "2026-12-10T03:45:10+00:00"
+    "checked_at": "2026-12-10T03:55:52+00:00"
   },
   "devto": {
     "consultant-day-rate-vs-full-time-salary-guide": {
@@ -17,6 +17,16 @@
       "url": "https://dev.to/freddy_cotrinajusto_e4d0/how-to-price-monthly-retainers-without-burning-out-on-scope-creep-8bj",
       "id": 5227718,
       "published_at": "2026-12-10T03:45:11+00:00"
+    },
+    "freelance-tax-reserve-and-runway-guide": {
+      "url": "https://dev.to/freddy_cotrinajusto_e4d0/the-freelance-tax-reserve-6-month-cash-runway-system-4dj2",
+      "id": 5227764,
+      "published_at": "2026-12-10T03:55:52+00:00"
+    },
+    "how-to-calculate-your-freelance-hourly-rate": {
+      "url": "https://dev.to/freddy_cotrinajusto_e4d0/how-to-calculate-your-freelance-hourly-rate-without-undercharging-4he3",
+      "id": 5227765,
+      "published_at": "2026-12-10T03:56:24+00:00"
     }
   },
   "hashnode": {},
@@ -31,13 +41,11 @@
     "devto": {
       "status": "warning",
       "newly_published": [
-        "consultant-day-rate-vs-full-time-salary-guide",
-        "how-to-price-monthly-retainers-without-scope-creep"
+        "freelance-tax-reserve-and-runway-guide",
+        "how-to-calculate-your-freelance-hourly-rate"
       ],
-      "total_published": 2,
+      "total_published": 4,
       "errors": [
-        "freelance-tax-reserve-and-runway-guide: HTTP Error 429: Too Many Requests",
-        "how-to-calculate-your-freelance-hourly-rate: HTTP Error 429: Too Many Requests",
         "why-client-discounts-destroy-freelance-profit-margins: HTTP Error 429: Too Many Requests"
       ]
     },
