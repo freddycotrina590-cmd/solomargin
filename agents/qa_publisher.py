@@ -51,6 +51,8 @@ class QAPublisherAgent(BaseAgent):
         broken_links: list[str] = []
         seo_issues: list[str] = []
         for html_file in html_files:
+            if html_file.parent == self.dist_dir and html_file.name.startswith("google"):
+                continue
             content = html_file.read_text(encoding="utf-8")
             rel_html = str(html_file.relative_to(self.root_dir))
             if not TITLE_RE.search(content):

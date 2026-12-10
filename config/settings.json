@@ -5,6 +5,7 @@
   "public_language": "en",
   "admin_language": "es",
   "site_base_url": "https://freddycotrina590-cmd.github.io/solomargin",
+  "google_site_verification_file": "googlef3679bf3dcf3a86b.html",
   "default_llm_provider": "deterministic",
   "contact_email": "support@solomargin.example",
   "version": "1.0.0"

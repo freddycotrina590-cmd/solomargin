@@ -2,16 +2,16 @@
   "agent_name": "qa_publisher",
   "role": "Auditoría QA y Empaquetado",
   "status": "ok",
-  "summary": "QA PASS: 11 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
-  "started_at": "2026-12-10T02:13:58+00:00",
-  "finished_at": "2026-12-10T02:13:58+00:00",
-  "duration_seconds": 0.038,
+  "summary": "QA PASS: 12 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
+  "started_at": "2026-12-10T02:25:03+00:00",
+  "finished_at": "2026-12-10T02:25:03+00:00",
+  "duration_seconds": 0.039,
   "artifacts": [
     "data\\qa_report.json"
   ],
   "metrics": {
     "qa_status": "PASS",
-    "html_pages": 11,
+    "html_pages": 12,
     "verified_zips": 3,
     "excel_formulas": 87,
     "warnings": 0

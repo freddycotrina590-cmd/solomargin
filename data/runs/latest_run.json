@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T02:13:58+00:00",
+  "run_at": "2026-12-10T02:25:03+00:00",
   "mode": "full",
   "overall_status": "ok",
   "agents": [
@@ -8,8 +8,8 @@
       "role": "Investigador de Oportunidades",
       "status": "ok",
       "summary": "5 herramientas activas validadas + 3 en backlog.",
-      "started_at": "2026-12-10T02:13:58+00:00",
-      "finished_at": "2026-12-10T02:13:58+00:00",
+      "started_at": "2026-12-10T02:25:03+00:00",
+      "finished_at": "2026-12-10T02:25:03+00:00",
       "duration_seconds": 0.003,
       "artifacts": [
         "data\\opportunities.json"
@@ -25,10 +25,10 @@
       "agent_name": "builder",
       "role": "Constructor de Productos y Sitio Web",
       "status": "ok",
-      "summary": "3 kits Pro (.zip + .xlsx) y 9 archivos web generados en dist/.",
-      "started_at": "2026-12-10T02:13:58+00:00",
-      "finished_at": "2026-12-10T02:13:58+00:00",
-      "duration_seconds": 0.079,
+      "summary": "3 kits Pro (.zip + .xlsx) y 10 archivos web generados en dist/.",
+      "started_at": "2026-12-10T02:25:03+00:00",
+      "finished_at": "2026-12-10T02:25:03+00:00",
+      "duration_seconds": 0.073,
       "artifacts": [
         "data\\products_catalog.json",
         "dist\\assets\\styles.css",
@@ -39,11 +39,12 @@
         "dist\\tools\\project-quote-margin-calculator.html",
         "dist\\tools\\retainer-pricing-calculator.html",
         "dist\\tools\\freelance-tax-runway-calculator.html",
-        "dist\\tools\\late-fee-invoice-calculator.html"
+        "dist\\tools\\late-fee-invoice-calculator.html",
+        "dist\\googlef3679bf3dcf3a86b.html"
       ],
       "metrics": {
         "products_built": 3,
-        "web_files_built": 9
+        "web_files_built": 10
       },
       "errors": []
     },
@@ -52,8 +53,8 @@
       "role": "Agente de Copy, SEO y Distribución",
       "status": "ok",
       "summary": "3 artículos SEO, sitemap.xml, robots.txt y materiales de distribución generados.",
-      "started_at": "2026-12-10T02:13:58+00:00",
-      "finished_at": "2026-12-10T02:13:58+00:00",
+      "started_at": "2026-12-10T02:25:03+00:00",
+      "finished_at": "2026-12-10T02:25:03+00:00",
       "duration_seconds": 0.008,
       "artifacts": [
         "dist\\blog\\index.html",
@@ -78,16 +79,16 @@
       "agent_name": "qa_publisher",
       "role": "Auditoría QA y Empaquetado",
       "status": "ok",
-      "summary": "QA PASS: 11 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
-      "started_at": "2026-12-10T02:13:58+00:00",
-      "finished_at": "2026-12-10T02:13:58+00:00",
-      "duration_seconds": 0.038,
+      "summary": "QA PASS: 12 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
+      "started_at": "2026-12-10T02:25:03+00:00",
+      "finished_at": "2026-12-10T02:25:03+00:00",
+      "duration_seconds": 0.039,
       "artifacts": [
         "data\\qa_report.json"
       ],
       "metrics": {
         "qa_status": "PASS",
-        "html_pages": 11,
+        "html_pages": 12,
         "verified_zips": 3,
         "excel_formulas": 87,
         "warnings": 0
@@ -99,8 +100,8 @@
       "role": "Tesorería y Reinversión",
       "status": "ok",
       "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
-      "started_at": "2026-12-10T02:13:58+00:00",
-      "finished_at": "2026-12-10T02:13:58+00:00",
+      "started_at": "2026-12-10T02:25:03+00:00",
+      "finished_at": "2026-12-10T02:25:03+00:00",
       "duration_seconds": 0.001,
       "artifacts": [
         "data\\sales_ledger.json",

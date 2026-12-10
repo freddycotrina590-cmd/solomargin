@@ -259,4 +259,10 @@ class BuilderAgent(BaseAgent):
             t_path.write_text(html_text, encoding="utf-8")
             written.append(t_path)
 
+        verif_file = str(self.load_settings().get("google_site_verification_file", "")).strip()
+        if verif_file:
+            verif_path = self.dist_dir / verif_file
+            verif_path.write_text(f"google-site-verification: {verif_file}\n", encoding="utf-8")
+            written.append(verif_path)
+
         return [str(p.relative_to(self.root_dir)) for p in written]
