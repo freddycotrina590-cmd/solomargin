@@ -1,19 +1,21 @@
 {
-  "updated_at": "2026-12-10T02:51:40+00:00",
+  "updated_at": "2026-12-10T02:51:48+00:00",
   "indexnow": {
-    "status": "submitted",
-    "http_status": 202,
+    "status": "dry-run",
     "url_count": 16,
-    "checked_at": "2026-12-10T02:51:40+00:00"
+    "host": "freddycotrina590-cmd.github.io",
+    "key_location": "https://freddycotrina590-cmd.github.io/solomargin/8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt",
+    "checked_at": "2026-12-10T02:51:48+00:00"
   },
   "devto": {},
   "hashnode": {},
   "channels_summary": {
     "rss_feed": "https://freddycotrina590-cmd.github.io/solomargin/feed.xml",
     "indexnow": {
-      "status": "submitted",
-      "http_status": 202,
-      "url_count": 16
+      "status": "dry-run",
+      "url_count": 16,
+      "host": "freddycotrina590-cmd.github.io",
+      "key_location": "https://freddycotrina590-cmd.github.io/solomargin/8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt"
     },
     "devto": {
       "status": "awaiting_api_key",

@@ -2,17 +2,15 @@
   "agent_name": "git_sync",
   "role": "Sincronización y Despliegue Git",
   "status": "ok",
-  "summary": "Commit 10552f0 subido a GitHub (16 cambios). Despliegue en https://freddycotrina590-cmd.github.io/solomargin/",
-  "started_at": "2026-12-10T02:51:08+00:00",
-  "finished_at": "2026-12-10T02:51:38+00:00",
-  "duration_seconds": 30.276,
+  "summary": "Git listo (git.exe). 0 archivos pendientes en solomargin.",
+  "started_at": "2026-12-10T02:51:48+00:00",
+  "finished_at": "2026-12-10T02:51:48+00:00",
+  "duration_seconds": 0.149,
   "artifacts": [],
   "metrics": {
     "git_available": true,
-    "committed": true,
-    "pushed": true,
-    "commit_hash": "10552f0",
-    "files_changed": 16
+    "pending_changes": 0,
+    "pushed": false
   },
   "errors": []
 }
