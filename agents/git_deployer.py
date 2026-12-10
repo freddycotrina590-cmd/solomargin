@@ -103,6 +103,20 @@ class GitSyncAgent(BaseAgent):
                 "metrics": {"git_available": True, "pending_changes": changed, "pushed": False},
             }
 
+        pull_res = self._run_git(git_exe, repo_dir, ["pull", "--rebase", "origin", "main"])
+        if pull_res.returncode != 0:
+            return {
+                "status": "error",
+                "summary": f"Error en git pull --rebase: {pull_res.stderr.strip() or pull_res.stdout.strip()}",
+                "errors": [pull_res.stderr.strip() or pull_res.stdout.strip()],
+            }
+
+        cloud_dist_state = repo_dir / "data" / "distribution_state.json"
+        local_dist_state = self.data_dir / "distribution_state.json"
+        if repo_dir.resolve() != self.root_dir.resolve() and cloud_dist_state.exists():
+            local_dist_state.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(cloud_dist_state, local_dist_state)
+
         self._sync_to_repo(repo_dir)
         st = self._run_git(git_exe, repo_dir, ["status", "--porcelain"])
         changed_lines = [ln for ln in st.stdout.splitlines() if ln.strip()]

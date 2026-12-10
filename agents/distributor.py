@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -101,10 +102,15 @@ class DistributorAgent(BaseAgent):
         newly_published: list[str] = []
         errors: list[str] = []
 
-        for md_file in sorted(articles_dir.glob("*.md")):
-            art = _parse_markdown_article(md_file)
-            if art["slug"] in devto_state:
-                continue
+        pending = [
+            _parse_markdown_article(md_file)
+            for md_file in sorted(articles_dir.glob("*.md"))
+        ]
+        pending = [art for art in pending if art["slug"] not in devto_state]
+
+        for idx, art in enumerate(pending):
+            if idx > 0:
+                time.sleep(32)
             payload = {
                 "article": {
                     "title": art["title"],

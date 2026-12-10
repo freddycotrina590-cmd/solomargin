@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T03:45:09+00:00",
+  "updated_at": "2026-12-10T03:47:17+00:00",
   "safety_policy": "Los agentes calculan y proponen reinversiones automáticamente, pero nunca gastan dinero real sin confirmación humana.",
   "reinvestment_ratio": 0.7,
   "real_totals": {
