@@ -1,0 +1,88 @@
+{
+  "updated_at": "2026-12-10T02:13:58+00:00",
+  "niche": "freelancers-solopreneurs",
+  "llm_mode": "deterministic",
+  "active_opportunities": [
+    {
+      "tool_slug": "freelance-hourly-rate-calculator",
+      "title": "Freelance Hourly Rate Calculator",
+      "primary_keyword": "freelance hourly rate calculator",
+      "search_intent": "high-commercial",
+      "estimated_monthly_searches": 14800,
+      "opportunity_score": 94,
+      "target_product_slug": "freelance-pricing-os",
+      "conversion_angle": "Turn your target hourly rate into winning 3-tier proposals and annual profit plans.",
+      "status": "published"
+    },
+    {
+      "tool_slug": "project-quote-margin-calculator",
+      "title": "Project Quote & Margin Calculator",
+      "primary_keyword": "freelance project quote calculator",
+      "search_intent": "high-commercial",
+      "estimated_monthly_searches": 6400,
+      "opportunity_score": 91,
+      "target_product_slug": "retainer-profit-kit",
+      "conversion_angle": "Protect project margins from scope creep with pre-built Excel quote and change-order templates.",
+      "status": "published"
+    },
+    {
+      "tool_slug": "retainer-pricing-calculator",
+      "title": "Monthly Retainer Pricing Calculator",
+      "primary_keyword": "retainer pricing calculator",
+      "search_intent": "high-commercial",
+      "estimated_monthly_searches": 4900,
+      "opportunity_score": 89,
+      "target_product_slug": "retainer-profit-kit",
+      "conversion_angle": "Package recurring client retainers with clear hour caps and automatic overage pricing.",
+      "status": "published"
+    },
+    {
+      "tool_slug": "freelance-tax-runway-calculator",
+      "title": "Freelance Tax Reserve & Runway Calculator",
+      "primary_keyword": "freelance tax and runway calculator",
+      "search_intent": "problem-solving",
+      "estimated_monthly_searches": 8100,
+      "opportunity_score": 88,
+      "target_product_slug": "solopreneur-tax-runway",
+      "conversion_angle": "Track every invoice, quarterly tax reserve, and 12-month cash runway in one automated workbook.",
+      "status": "published"
+    },
+    {
+      "tool_slug": "late-fee-invoice-calculator",
+      "title": "Late Invoice Fee & Follow-Up Calculator",
+      "primary_keyword": "late invoice fee calculator",
+      "search_intent": "urgent-problem",
+      "estimated_monthly_searches": 9200,
+      "opportunity_score": 90,
+      "target_product_slug": "freelance-pricing-os",
+      "conversion_angle": "Stop chasing unpaid invoices manually—upgrade your full pricing, billing, and follow-up system.",
+      "status": "published"
+    }
+  ],
+  "backlog": [
+    {
+      "tool_slug": "day-rate-to-salary-converter",
+      "title": "Consultant Day Rate to Full-Time Salary Converter",
+      "primary_keyword": "day rate to salary calculator",
+      "opportunity_score": 85,
+      "target_product_slug": "freelance-pricing-os",
+      "status": "backlog"
+    },
+    {
+      "tool_slug": "agency-utilization-rate-calculator",
+      "title": "Solo Studio Utilization & Capacity Calculator",
+      "primary_keyword": "billable utilization rate calculator",
+      "opportunity_score": 83,
+      "target_product_slug": "retainer-profit-kit",
+      "status": "backlog"
+    },
+    {
+      "tool_slug": "client-discount-break-even-calculator",
+      "title": "Discount vs Margin Break-Even Calculator",
+      "primary_keyword": "discount margin calculator",
+      "opportunity_score": 81,
+      "target_product_slug": "freelance-pricing-os",
+      "status": "backlog"
+    }
+  ]
+}

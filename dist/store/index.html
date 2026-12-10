@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Freelance Excel Kits &amp; Templates | SoloMargin Store</title>
+  <meta name="description" content="Download formula-driven freelance pricing, retainer profit, and tax runway Excel kits. Instant checkout with PayPal or Cryptocurrency." />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">Free Tools</a>
+        <a href="../store/index.html">Pro Kits</a>
+        <a href="../blog/index.html">Guides</a>
+        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="hero" style="padding-bottom:16px;">
+      <div class="hero-badge">Instant Digital Download · PayPal &amp; Crypto Accepted</div>
+      <h1>SoloMargin Pro Business Kits</h1>
+      <p class="lead">Formula-driven Excel workbooks, client proposal templates, and email scripts built to pay for themselves on your very next client quote.</p>
+    </section>
+    <section class="section">
+      <div class="grid grid-3">
+            <div class="card">
+              <span class="pill">Most Popular</span>
+              <h2 style="margin:10px 0 4px;">Freelance Pricing OS</h2>
+              <div class="price-tag">$19 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">one-time · lifetime updates</span></div>
+              <p style="color:var(--muted);">Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts.</p>
+              <strong style="font-size:0.9rem;">Included inside <code>freelance-pricing-os.zip</code>:</strong>
+              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Freelance_Pricing_OS.xlsx</code></li><li><code>Proposal_Template.md</code></li><li><code>Rate_Increase_Email_Scripts.md</code></li><li><code>QuickStart_Guide.md</code></li></ul>
+              <div class="btn-row">
+                <button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy with PayPal ($19)</button>
+                <button class="btn btn-crypto" type="button" onclick="openCheckout('freelance-pricing-os', 'crypto')">Buy with Crypto ($19)</button>
+              </div>
+            </div>
+            
+            <div class="card">
+              <span class="pill">Best for Agencies</span>
+              <h2 style="margin:10px 0 4px;">Retainer Profit Kit</h2>
+              <div class="price-tag">$15 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">one-time · lifetime updates</span></div>
+              <p style="color:var(--muted);">Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack.</p>
+              <strong style="font-size:0.9rem;">Included inside <code>retainer-profit-kit.zip</code>:</strong>
+              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Retainer_Profit_Workbook.xlsx</code></li><li><code>Retainer_Agreement_Checklist.md</code></li><li><code>Change_Order_Template.md</code></li></ul>
+              <div class="btn-row">
+                <button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy with PayPal ($15)</button>
+                <button class="btn btn-crypto" type="button" onclick="openCheckout('retainer-profit-kit', 'crypto')">Buy with Crypto ($15)</button>
+              </div>
+            </div>
+            
+            <div class="card">
+              <span class="pill">Starter Essential</span>
+              <h2 style="margin:10px 0 4px;">Solopreneur Tax &amp; Runway Tracker</h2>
+              <div class="price-tag">$12 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">one-time · lifetime updates</span></div>
+              <p style="color:var(--muted);">12-Month Runway &amp; Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.</p>
+              <strong style="font-size:0.9rem;">Included inside <code>solopreneur-tax-runway.zip</code>:</strong>
+              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Tax_Runway_Tracker.xlsx</code></li><li><code>Quarterly_Tax_Checklist.md</code></li><li><code>Invoice_Followup_Scripts.md</code></li></ul>
+              <div class="btn-row">
+                <button class="btn btn-paypal" type="button" onclick="openCheckout('solopreneur-tax-runway', 'paypal')">Buy with PayPal ($12)</button>
+                <button class="btn btn-crypto" type="button" onclick="openCheckout('solopreneur-tax-runway', 'crypto')">Buy with Crypto ($12)</button>
+              </div>
+            </div>
+            </div>
+    </section>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Pro Kit Checkout</h3>
+      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        <strong>Checkout Setup Pending (Owner Action):</strong><br/>
+        This site is ready for automated sales, and the owner has not linked their live Payhip/Gumroad or Crypto checkout URL in <code>config/monetization.json</code> yet.
+        Once pasted, clicking Buy opens the live PayPal or Crypto payment page automatically.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>SoloMargin</strong> — Practical calculators &amp; Excel systems for freelancers.</div>
+      <div>PayPal &amp; Crypto accepted on all Pro Kits.</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "currency": "USD",
+  "reinvestment_ratio": 0.70,
+  "owner_payout_ratio": 0.30,
+  "estimated_fees": {
+    "paypal": {
+      "percent": 0.05,
+      "fixed_usd": 0.30,
+      "label": "Payhip / Gumroad + PayPal (~5% + $0.30)"
+    },
+    "crypto": {
+      "percent": 0.01,
+      "fixed_usd": 0.00,
+      "label": "NOWPayments / Cryptomus (~1%)"
+    }
+  },
+  "products": [
+    {
+      "slug": "freelance-pricing-os",
+      "name": "Freelance Pricing OS",
+      "short_desc": "Excel Rate & Profit Planner + 3-Tier Quote Builder + Client Proposal & Rate Increase Scripts.",
+      "price_usd": 19.0,
+      "badge": "Most Popular",
+      "zip_filename": "freelance-pricing-os.zip",
+      "paypal_checkout_url": "https://payhip.com/b/KJnE1",
+      "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
+      "configured": true
+    },
+    {
+      "slug": "retainer-profit-kit",
+      "name": "Retainer Profit Kit",
+      "short_desc": "Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist & Change Order Pack.",
+      "price_usd": 15.0,
+      "badge": "Best for Agencies",
+      "zip_filename": "retainer-profit-kit.zip",
+      "paypal_checkout_url": "https://payhip.com/b/RFXfk",
+      "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
+      "configured": true
+    },
+    {
+      "slug": "solopreneur-tax-runway",
+      "name": "Solopreneur Tax & Runway Tracker",
+      "short_desc": "12-Month Runway & Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.",
+      "price_usd": 12.0,
+      "badge": "Starter Essential",
+      "zip_filename": "solopreneur-tax-runway.zip",
+      "paypal_checkout_url": "https://payhip.com/b/mpGRx",
+      "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
+      "configured": true
+    }
+  ],
+  "reinvestment_ladder": [
+    {
+      "level": 0,
+      "threshold_usd": 0.0,
+      "title": "Nivel 0 ($0): Infraestructura Gratuita",
+      "action": "Publicar en GitHub Pages / Cloudflare Pages ($0), cobrar por Payhip/Gumroad + Crypto y activar ciclos semanales gratuitos.",
+      "auto_ready": true
+    },
+    {
+      "level": 1,
+      "threshold_usd": 15.0,
+      "title": "Nivel 1 ($15): Dominio .com propio + Cloudflare Analytics",
+      "action": "Registrar dominio .com (~$10-$12/ano) en Cloudflare Registrar o Porkbun y actualizar SITE_BASE_URL para mejorar confianza y SEO.",
+      "auto_ready": false
+    },
+    {
+      "level": 2,
+      "threshold_usd": 50.0,
+      "title": "Nivel 2 ($50): API LLM + Automatizacion Avanzada",
+      "action": "Asignar presupuesto de API (Gemini/OpenAI) o micro-VPS para generar nuevas herramientas y articulos SEO cada semana sin limites.",
+      "auto_ready": false
+    },
+    {
+      "level": 3,
+      "threshold_usd": 200.0,
+      "title": "Nivel 3 ($200): Micro-SaaS con Suscripcion y Trafico Validado",
+      "action": "Evolucionar las 2 herramientas con mayor conversion a suscripcion mensual y probar campanas pequenas sobre el producto ganador.",
+      "auto_ready": false
+    }
+  ]
+}

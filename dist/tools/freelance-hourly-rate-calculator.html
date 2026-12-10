@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Hourly Rate Calculator (Free) | SoloMargin</title>
+  <meta name="description" content="Calculate your break-even and recommended freelance hourly and day rate after taxes, business expenses, and vacation weeks." />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">Free Tools</a>
+        <a href="../store/index.html">Pro Kits</a>
+        <a href="../blog/index.html">Guides</a>
+        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">FREE CALCULATOR</span>
+      <h1>Freelance Hourly Rate Calculator</h1>
+      <p class="lead" style="margin-left:0;">Calculate your true minimum break-even rate and recommended rate after taxes, expenses, and non-billable time.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="hr-income">Target Annual Take-Home Income ($)</label><input id="hr-income" type="number" value="85000" min="0" oninput="calcHourly()"></div>
+          <div class="field"><label for="hr-exp">Monthly Business Expenses ($)</label><input id="hr-exp" type="number" value="650" min="0" oninput="calcHourly()"></div>
+          <div class="field"><label for="hr-tax">Estimated Tax Rate (%)</label><input id="hr-tax" type="number" value="25" min="0" max="70" oninput="calcHourly()"></div>
+          <div class="field"><label for="hr-weeks">Working Weeks per Year</label><input id="hr-weeks" type="number" value="48" min="1" max="52" oninput="calcHourly()"></div>
+          <div class="field"><label for="hr-hours">Billable Hours per Week</label><input id="hr-hours" type="number" value="25" min="1" max="80" oninput="calcHourly()"></div>
+          <div class="field"><label for="hr-margin">Profit &amp; Risk Buffer (%)</label><input id="hr-margin" type="number" value="15" min="0" max="100" oninput="calcHourly()"></div>
+        </div>
+        <div>
+          <div class="card" id="hr-summary">
+            <div class="metric-box"><div class="metric-label">Recommended Hourly Rate</div><div class="metric-val" id="out-rec-hr">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Minimum Break-Even Floor</div><div class="metric-val" id="out-min-hr" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Recommended Day Rate (8h)</div><div class="metric-val" id="out-day">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Annual Gross Revenue Target</div><div class="metric-val" id="out-gross" style="font-size:1.3rem;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('hr-summary', this)">Copy Rate Breakdown</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">PRO DOWNLOADABLE KIT · $19</span>
+      <h2 style="margin: 10px 0 6px;">Turn This Rate Into Winning Client Proposals</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Freelance Pricing OS:</strong> Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts. Instant ZIP delivery after payment.</p>
+      <div class="btn-row">
+        <button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy with PayPal ($19)</button>
+        <button class="btn btn-crypto" type="button" onclick="openCheckout('freelance-pricing-os', 'crypto')">Pay with Crypto ($19)</button>
+        <a class="btn btn-secondary" href="../store/index.html">See what's inside</a>
+      </div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Pro Kit Checkout</h3>
+      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        <strong>Checkout Setup Pending (Owner Action):</strong><br/>
+        This site is ready for automated sales, and the owner has not linked their live Payhip/Gumroad or Crypto checkout URL in <code>config/monetization.json</code> yet.
+        Once pasted, clicking Buy opens the live PayPal or Crypto payment page automatically.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>SoloMargin</strong> — Practical calculators &amp; Excel systems for freelancers.</div>
+      <div>PayPal &amp; Crypto accepted on all Pro Kits.</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcHourly() {
+      const net = parseFloat(document.getElementById('hr-income').value) || 0;
+      const exp = parseFloat(document.getElementById('hr-exp').value) || 0;
+      const tax = Math.min(0.85, (parseFloat(document.getElementById('hr-tax').value) || 0) / 100);
+      const weeks = Math.max(1, parseFloat(document.getElementById('hr-weeks').value) || 1);
+      const hrs = Math.max(1, parseFloat(document.getElementById('hr-hours').value) || 1);
+      const margin = (parseFloat(document.getElementById('hr-margin').value) || 0) / 100;
+      const gross = (net + exp * 12) / (1 - tax);
+      const billableHours = weeks * hrs;
+      const minHr = gross / billableHours;
+      const recHr = minHr * (1 + margin);
+      document.getElementById('out-min-hr').textContent = fmtUSD(minHr) + '/hr';
+      document.getElementById('out-rec-hr').textContent = fmtUSD(recHr) + '/hr';
+      document.getElementById('out-day').textContent = fmtUSD(recHr * 8);
+      document.getElementById('out-gross').textContent = fmtUSD(gross);
+    }
+    calcHourly();
+    </script>
+</body>
+</html>

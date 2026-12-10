@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://freddycotrina590-cmd.github.io/solomargin/sitemap.xml

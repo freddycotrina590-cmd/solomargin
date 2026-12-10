@@ -1,0 +1,18 @@
+{
+  "cycles": {
+    "research_and_seo": {
+      "frequency": "weekly",
+      "cron": "0 9 * * 1",
+      "mode": "full"
+    },
+    "treasury_sync": {
+      "frequency": "daily",
+      "cron": "0 20 * * *",
+      "mode": "treasury"
+    },
+    "site_build": {
+      "frequency": "on_demand",
+      "mode": "build"
+    }
+  }
+}

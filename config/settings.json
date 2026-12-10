@@ -1,0 +1,11 @@
+{
+  "brand_name": "SoloMargin",
+  "tagline": "Free Financial & Pricing Calculators + Pro Business Kits for Freelancers",
+  "niche": "freelancers-solopreneurs",
+  "public_language": "en",
+  "admin_language": "es",
+  "site_base_url": "https://freddycotrina590-cmd.github.io/solomargin",
+  "default_llm_provider": "deterministic",
+  "contact_email": "support@solomargin.example",
+  "version": "1.0.0"
+}

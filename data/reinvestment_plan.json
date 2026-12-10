@@ -1,0 +1,76 @@
+{
+  "updated_at": "2026-12-10T02:13:58+00:00",
+  "safety_policy": "Los agentes calculan y proponen reinversiones automáticamente, pero nunca gastan dinero real sin confirmación humana.",
+  "reinvestment_ratio": 0.7,
+  "real_totals": {
+    "count": 0,
+    "gross_usd": 0,
+    "fees_usd": 0,
+    "net_usd": 0,
+    "paypal_net_usd": 0,
+    "crypto_net_usd": 0,
+    "reinvestment_fund_usd": 0.0,
+    "owner_payout_usd": 0.0
+  },
+  "simulated_totals": {
+    "count": 0,
+    "gross_usd": 0,
+    "fees_usd": 0,
+    "net_usd": 0,
+    "paypal_net_usd": 0,
+    "crypto_net_usd": 0,
+    "reinvestment_fund_usd": 0.0,
+    "owner_payout_usd": 0.0
+  },
+  "combined_preview_totals": {
+    "count": 0,
+    "gross_usd": 0,
+    "fees_usd": 0,
+    "net_usd": 0,
+    "paypal_net_usd": 0,
+    "crypto_net_usd": 0,
+    "reinvestment_fund_usd": 0.0,
+    "owner_payout_usd": 0.0
+  },
+  "real_ladder": {
+    "current_level": 0,
+    "unlocked_steps": [
+      {
+        "level": 0,
+        "threshold_usd": 0.0,
+        "title": "Nivel 0 ($0): Infraestructura Gratuita",
+        "action": "Publicar en GitHub Pages / Cloudflare Pages ($0), cobrar por Payhip/Gumroad + Crypto y activar ciclos semanales gratuitos.",
+        "auto_ready": true
+      }
+    ],
+    "next_milestone": {
+      "level": 1,
+      "threshold_usd": 15.0,
+      "title": "Nivel 1 ($15): Dominio .com propio + Cloudflare Analytics",
+      "action": "Registrar dominio .com (~$10-$12/ano) en Cloudflare Registrar o Porkbun y actualizar SITE_BASE_URL para mejorar confianza y SEO.",
+      "auto_ready": false,
+      "remaining_usd": 15.0
+    }
+  },
+  "preview_ladder_with_simulation": {
+    "current_level": 0,
+    "unlocked_steps": [
+      {
+        "level": 0,
+        "threshold_usd": 0.0,
+        "title": "Nivel 0 ($0): Infraestructura Gratuita",
+        "action": "Publicar en GitHub Pages / Cloudflare Pages ($0), cobrar por Payhip/Gumroad + Crypto y activar ciclos semanales gratuitos.",
+        "auto_ready": true
+      }
+    ],
+    "next_milestone": {
+      "level": 1,
+      "threshold_usd": 15.0,
+      "title": "Nivel 1 ($15): Dominio .com propio + Cloudflare Analytics",
+      "action": "Registrar dominio .com (~$10-$12/ano) en Cloudflare Registrar o Porkbun y actualizar SITE_BASE_URL para mejorar confianza y SEO.",
+      "auto_ready": false,
+      "remaining_usd": 15.0
+    }
+  },
+  "sync_notes": []
+}

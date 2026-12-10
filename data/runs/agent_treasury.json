@@ -1,0 +1,20 @@
+{
+  "agent_name": "treasury",
+  "role": "Tesorería y Reinversión",
+  "status": "ok",
+  "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
+  "started_at": "2026-12-10T02:13:58+00:00",
+  "finished_at": "2026-12-10T02:13:58+00:00",
+  "duration_seconds": 0.001,
+  "artifacts": [
+    "data\\sales_ledger.json",
+    "data\\reinvestment_plan.json"
+  ],
+  "metrics": {
+    "real_net_usd": 0,
+    "real_reinvestment_fund_usd": 0.0,
+    "real_level": 0,
+    "simulated_net_usd": 0
+  },
+  "errors": []
+}

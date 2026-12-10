@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoloMargin | Panel de Control Multi-Agente y Tesorería</title>
+  <style>
+    :root {
+      --bg: #090d16; --card: #111827; --border: #293548; --text: #f1f5f9;
+      --muted: #94a3b8; --green: #10b981; --blue: #38bdf8; --amber: #f59e0b; --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Segoe UI, system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: #1e293b; color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-green { background: var(--green); color: #052e16; border-color: transparent; }
+    .btn-amber { background: #451a03; color: #fde68a; border-color: #b45309; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .big { font-size: 1.7rem; font-weight: 800; margin-top: 4px; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .ok { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .warn { background: rgba(245,158,11,0.16); color: #fde68a; }
+    .err { background: rgba(239,68,68,0.16); color: #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    .progress-bg { width: 100%; height: 12px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); width: 0%; transition: width 0.3s; }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1 style="margin:0;">SoloMargin · Panel Multi-Agente ($0 Bootstrapping)</h1>
+        <div class="muted">Control de los 5 agentes autónomos, catálogo PayPal/Cripto y escalera de reinversión</div>
+      </div>
+      <div class="row-actions">
+        <a class="btn" href="/" target="_blank">Abrir Sitio Web Público &rarr;</a>
+        <button class="btn btn-green" onclick="runCycle()">Ejecutar Ciclo Completo</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="muted">Ingresos Reales Netos</div>
+        <div class="big" id="real-net" style="color:var(--green);">$0.00</div>
+        <div class="muted" id="real-split">PayPal: $0.00 · Cripto: $0.00</div>
+      </div>
+      <div class="card">
+        <div class="muted">Fondo de Reinversión Real (70%)</div>
+        <div class="big" id="reinvest-fund" style="color:var(--blue);">$0.00</div>
+        <div class="muted" id="ladder-level">Nivel 0 ($0)</div>
+      </div>
+      <div class="card">
+        <div class="muted">Simulación / Pruebas Netas</div>
+        <div class="big" id="sim-net" style="color:var(--amber);">$0.00</div>
+        <div class="muted" id="sim-level">Vista previa separada de datos reales</div>
+      </div>
+      <div class="card">
+        <div class="muted">Último QA Automático</div>
+        <div class="big" id="qa-status">—</div>
+        <div class="muted" id="qa-detail">Cargando...</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">Escalera de Reinversión Automática (Con Aprobación Humana)</h2>
+        <div class="row-actions">
+          <button class="btn" onclick="simulateSale('paypal', 19)">+ Simular Venta PayPal ($19)</button>
+          <button class="btn" onclick="simulateSale('crypto', 15)">+ Simular Venta Cripto ($15)</button>
+          <button class="btn btn-amber" onclick="resetSim()">Limpiar Simulación</button>
+        </div>
+      </div>
+      <p class="muted" id="next-milestone-text">Calculando próximo hito...</p>
+      <div class="progress-bg"><div class="progress-fill" id="ladder-bar"></div></div>
+      <div class="muted" id="ladder-note"></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <h2 style="margin-top:0;">Estado de los 5 Agentes</h2>
+        <table>
+          <thead><tr><th>Agente</th><th>Estado</th><th>Resumen</th></tr></thead>
+          <tbody id="agents-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0;">Productos Digitales Listos (.zip)</h2>
+        <table>
+          <thead><tr><th>Producto</th><th>Precio</th><th>Cobro Configurado</th></tr></thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadStatus() {
+      const res = await fetch('/api/status');
+      const data = await res.json();
+
+      const plan = data.reinvestment_plan || {};
+      const real = plan.real_totals || {};
+      const sim = plan.simulated_totals || {};
+      const realLadder = plan.real_ladder || {};
+      const simLadder = plan.preview_ladder_with_simulation || {};
+
+      document.getElementById('real-net').textContent = '$' + (real.net_usd || 0).toFixed(2);
+      document.getElementById('real-split').textContent =
+        `PayPal: $${(real.paypal_net_usd || 0).toFixed(2)} · Cripto: $${(real.crypto_net_usd || 0).toFixed(2)}`;
+      document.getElementById('reinvest-fund').textContent = '$' + (real.reinvestment_fund_usd || 0).toFixed(2);
+      document.getElementById('ladder-level').textContent = `Nivel actual real: ${realLadder.current_level ?? 0}`;
+
+      document.getElementById('sim-net').textContent = '$' + (sim.net_usd || 0).toFixed(2);
+      document.getElementById('sim-level').textContent = `Con simulación alcanzaría Nivel ${simLadder.current_level ?? 0}`;
+
+      const qa = data.qa_report || {};
+      const qaEl = document.getElementById('qa-status');
+      qaEl.textContent = qa.status || 'N/A';
+      qaEl.style.color = qa.status === 'PASS' ? 'var(--green)' : 'var(--red)';
+      document.getElementById('qa-detail').textContent =
+        `${qa.html_pages_checked || 0} HTML · ${qa.verified_zips || 0} ZIPs · ${qa.verified_excel_formulas || 0} fórmulas Excel`;
+
+      const nextM = (real.net_usd > 0 ? realLadder.next_milestone : simLadder.next_milestone) || realLadder.next_milestone;
+      const previewFund = (plan.combined_preview_totals || {}).reinvestment_fund_usd || 0;
+      if (nextM) {
+        const pct = Math.min(100, Math.round((previewFund / nextM.threshold_usd) * 100));
+        document.getElementById('ladder-bar').style.width = pct + '%';
+        document.getElementById('next-milestone-text').textContent =
+          `Próximo hito: ${nextM.title} — Faltan $${nextM.remaining_usd.toFixed(2)} (${pct}% considerando vista previa).`;
+        document.getElementById('ladder-note').textContent = nextM.action;
+      } else {
+        document.getElementById('ladder-bar').style.width = '100%';
+        document.getElementById('next-milestone-text').textContent = 'Todos los hitos iniciales ($15, $50, $200) alcanzados.';
+      }
+
+      const agentsTbody = document.getElementById('agents-tbody');
+      agentsTbody.innerHTML = '';
+      for (const ag of (data.latest_run?.agents || [])) {
+        const cls = ag.status === 'ok' ? 'ok' : (ag.status === 'warning' ? 'warn' : 'err');
+        agentsTbody.innerHTML += `<tr><td><strong>${ag.role}</strong></td><td><span class="pill ${cls}">${ag.status.toUpperCase()}</span></td><td class="muted">${ag.summary}</td></tr>`;
+      }
+
+      const prodTbody = document.getElementById('products-tbody');
+      prodTbody.innerHTML = '';
+      for (const p of (data.products_catalog?.products || [])) {
+        const badge = p.configured
+          ? '<span class="pill ok">Enlaces activos</span>'
+          : '<span class="pill warn">Falta pegar link PayPal/Cripto</span>';
+        prodTbody.innerHTML += `<tr><td><strong>${p.name}</strong><br><span class="muted">${p.zip_filename}</span></td><td>$${p.price_usd}</td><td>${badge}</td></tr>`;
+      }
+    }
+
+    async function runCycle() {
+      await fetch('/api/run', { method: 'POST' });
+      await loadStatus();
+    }
+    async function simulateSale(channel, amount) {
+      await fetch('/api/simulate-sale', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ channel, amount, product_slug: 'freelance-pricing-os' })
+      });
+      await loadStatus();
+    }
+    async function resetSim() {
+      await fetch('/api/reset-simulation', { method: 'POST' });
+      await loadStatus();
+    }
+
+    loadStatus();
+  </script>
+</body>
+</html>

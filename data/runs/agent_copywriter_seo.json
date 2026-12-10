@@ -1,0 +1,27 @@
+{
+  "agent_name": "copywriter_seo",
+  "role": "Agente de Copy, SEO y Distribución",
+  "status": "ok",
+  "summary": "3 artículos SEO, sitemap.xml, robots.txt y materiales de distribución generados.",
+  "started_at": "2026-12-10T02:13:58+00:00",
+  "finished_at": "2026-12-10T02:13:58+00:00",
+  "duration_seconds": 0.008,
+  "artifacts": [
+    "dist\\blog\\index.html",
+    "dist\\blog\\how-to-calculate-your-freelance-hourly-rate.html",
+    "dist\\blog\\how-to-price-monthly-retainers-without-scope-creep.html",
+    "dist\\blog\\freelance-tax-reserve-and-runway-guide.html",
+    "dist\\sitemap.xml",
+    "dist\\robots.txt",
+    "distribution\\gumroad_payhip_listings.md",
+    "distribution\\organic_articles\\how-to-calculate-your-freelance-hourly-rate.md",
+    "distribution\\organic_articles\\how-to-price-monthly-retainers-without-scope-creep.md",
+    "distribution\\organic_articles\\freelance-tax-reserve-and-runway-guide.md",
+    "distribution\\social_threads.md"
+  ],
+  "metrics": {
+    "articles_published": 3,
+    "sitemap_urls": 11
+  },
+  "errors": []
+}

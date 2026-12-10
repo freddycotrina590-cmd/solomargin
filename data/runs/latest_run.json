@@ -1,0 +1,118 @@
+{
+  "run_at": "2026-12-10T02:13:58+00:00",
+  "mode": "full",
+  "overall_status": "ok",
+  "agents": [
+    {
+      "agent_name": "researcher",
+      "role": "Investigador de Oportunidades",
+      "status": "ok",
+      "summary": "5 herramientas activas validadas + 3 en backlog.",
+      "started_at": "2026-12-10T02:13:58+00:00",
+      "finished_at": "2026-12-10T02:13:58+00:00",
+      "duration_seconds": 0.003,
+      "artifacts": [
+        "data\\opportunities.json"
+      ],
+      "metrics": {
+        "active_opportunities": 5,
+        "backlog_ideas": 3,
+        "llm_mode": "deterministic"
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "builder",
+      "role": "Constructor de Productos y Sitio Web",
+      "status": "ok",
+      "summary": "3 kits Pro (.zip + .xlsx) y 9 archivos web generados en dist/.",
+      "started_at": "2026-12-10T02:13:58+00:00",
+      "finished_at": "2026-12-10T02:13:58+00:00",
+      "duration_seconds": 0.079,
+      "artifacts": [
+        "data\\products_catalog.json",
+        "dist\\assets\\styles.css",
+        "dist\\assets\\app.js",
+        "dist\\index.html",
+        "dist\\store\\index.html",
+        "dist\\tools\\freelance-hourly-rate-calculator.html",
+        "dist\\tools\\project-quote-margin-calculator.html",
+        "dist\\tools\\retainer-pricing-calculator.html",
+        "dist\\tools\\freelance-tax-runway-calculator.html",
+        "dist\\tools\\late-fee-invoice-calculator.html"
+      ],
+      "metrics": {
+        "products_built": 3,
+        "web_files_built": 9
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "copywriter_seo",
+      "role": "Agente de Copy, SEO y Distribución",
+      "status": "ok",
+      "summary": "3 artículos SEO, sitemap.xml, robots.txt y materiales de distribución generados.",
+      "started_at": "2026-12-10T02:13:58+00:00",
+      "finished_at": "2026-12-10T02:13:58+00:00",
+      "duration_seconds": 0.008,
+      "artifacts": [
+        "dist\\blog\\index.html",
+        "dist\\blog\\how-to-calculate-your-freelance-hourly-rate.html",
+        "dist\\blog\\how-to-price-monthly-retainers-without-scope-creep.html",
+        "dist\\blog\\freelance-tax-reserve-and-runway-guide.html",
+        "dist\\sitemap.xml",
+        "dist\\robots.txt",
+        "distribution\\gumroad_payhip_listings.md",
+        "distribution\\organic_articles\\how-to-calculate-your-freelance-hourly-rate.md",
+        "distribution\\organic_articles\\how-to-price-monthly-retainers-without-scope-creep.md",
+        "distribution\\organic_articles\\freelance-tax-reserve-and-runway-guide.md",
+        "distribution\\social_threads.md"
+      ],
+      "metrics": {
+        "articles_published": 3,
+        "sitemap_urls": 11
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "qa_publisher",
+      "role": "Auditoría QA y Empaquetado",
+      "status": "ok",
+      "summary": "QA PASS: 11 HTML sin enlaces rotos, 3 ZIPs y 87 fórmulas Excel verificadas.",
+      "started_at": "2026-12-10T02:13:58+00:00",
+      "finished_at": "2026-12-10T02:13:58+00:00",
+      "duration_seconds": 0.038,
+      "artifacts": [
+        "data\\qa_report.json"
+      ],
+      "metrics": {
+        "qa_status": "PASS",
+        "html_pages": 11,
+        "verified_zips": 3,
+        "excel_formulas": 87,
+        "warnings": 0
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "treasury",
+      "role": "Tesorería y Reinversión",
+      "status": "ok",
+      "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
+      "started_at": "2026-12-10T02:13:58+00:00",
+      "finished_at": "2026-12-10T02:13:58+00:00",
+      "duration_seconds": 0.001,
+      "artifacts": [
+        "data\\sales_ledger.json",
+        "data\\reinvestment_plan.json"
+      ],
+      "metrics": {
+        "real_net_usd": 0,
+        "real_reinvestment_fund_usd": 0.0,
+        "real_level": 0,
+        "simulated_net_usd": 0
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+"""End-to-end verification tests for the SoloMargin 5-agent pipeline."""
+
+from __future__ import annotations
+
+import io
+import json
+import shutil
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+from agents import TreasuryAgent
+from orchestrator import run_pipeline
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+class SoloMarginPipelineTests(unittest.TestCase):
+    def test_full_pipeline_generates_valid_web_and_excel_products(self) -> None:
+        summary = run_pipeline("full", PROJECT_ROOT)
+        self.assertEqual(summary["overall_status"], "ok")
+        self.assertEqual(len(summary["agents"]), 5)
+
+        qa_report = json.loads((PROJECT_ROOT / "data" / "qa_report.json").read_text(encoding="utf-8"))
+        self.assertEqual(qa_report["status"], "PASS")
+        self.assertEqual(qa_report["broken_links"], [])
+        self.assertEqual(qa_report["seo_issues"], [])
+        self.assertEqual(qa_report["tools_count"], 5)
+        self.assertEqual(qa_report["blog_articles_count"], 3)
+        self.assertEqual(qa_report["verified_zips"], 3)
+        self.assertGreater(qa_report["verified_excel_formulas"], 20)
+
+        for required in [
+            PROJECT_ROOT / "dist" / "index.html",
+            PROJECT_ROOT / "dist" / "store" / "index.html",
+            PROJECT_ROOT / "dist" / "blog" / "index.html",
+            PROJECT_ROOT / "dist" / "sitemap.xml",
+            PROJECT_ROOT / "dist" / "robots.txt",
+        ]:
+            self.assertTrue(required.exists(), f"Missing {required}")
+
+        for zip_name in [
+            "freelance-pricing-os.zip",
+            "retainer-profit-kit.zip",
+            "solopreneur-tax-runway.zip",
+        ]:
+            zpath = PROJECT_ROOT / "products" / zip_name
+            self.assertTrue(zpath.exists(), f"Missing {zpath}")
+            with zipfile.ZipFile(zpath, "r") as zf:
+                xlsx_names = [n for n in zf.namelist() if n.endswith(".xlsx")]
+                self.assertEqual(len(xlsx_names), 1)
+                wb = load_workbook(io.BytesIO(zf.read(xlsx_names[0])), data_only=False)
+                self.assertGreaterEqual(len(wb.worksheets), 3)
+                formulas = [
+                    val
+                    for ws in wb.worksheets
+                    for row in ws.iter_rows(values_only=True)
+                    for val in row
+                    if isinstance(val, str) and val.startswith("=")
+                ]
+                self.assertGreater(len(formulas), 5)
+
+    def test_treasury_ladder_and_simulation_isolation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            shutil.copytree(PROJECT_ROOT / "config", tmp_root / "config")
+            (tmp_root / "data" / "runs").mkdir(parents=True, exist_ok=True)
+
+            agent = TreasuryAgent(tmp_root)
+            agent.record_sale("freelance-pricing-os", "paypal", 25.0, simulated=True)
+            rep_sim = agent.run({})
+            self.assertEqual(rep_sim.metrics["real_net_usd"], 0.0)
+            self.assertGreater(rep_sim.metrics["simulated_net_usd"], 20.0)
+
+            plan = json.loads((tmp_root / "data" / "reinvestment_plan.json").read_text(encoding="utf-8"))
+            self.assertEqual(plan["real_ladder"]["current_level"], 0)
+            self.assertEqual(plan["preview_ladder_with_simulation"]["current_level"], 1)
+
+            agent.reset_simulation()
+            rep_clean = agent.run({})
+            self.assertEqual(rep_clean.metrics["simulated_net_usd"], 0.0)
+
+            # Real sales unlocking $15, $50, and $200 levels
+            agent.record_sale("freelance-pricing-os", "crypto", 30.0, simulated=False)
+            rep_l1 = agent.run({})
+            self.assertEqual(rep_l1.metrics["real_level"], 1)
+
+            agent.record_sale("retainer-profit-kit", "crypto", 60.0, simulated=False)
+            rep_l2 = agent.run({})
+            self.assertEqual(rep_l2.metrics["real_level"], 2)
+
+            agent.record_sale("freelance-pricing-os", "crypto", 220.0, simulated=False)
+            rep_l3 = agent.run({})
+            self.assertEqual(rep_l3.metrics["real_level"], 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
