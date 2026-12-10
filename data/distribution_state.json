@@ -1,25 +1,45 @@
 {
-  "updated_at": "2026-12-10T03:14:37+00:00",
+  "updated_at": "2026-12-10T03:45:11+00:00",
   "indexnow": {
-    "status": "dry-run",
+    "status": "warning",
+    "http_status": 403,
+    "reason": "Forbidden",
     "url_count": 16,
-    "host": "freddycotrina590-cmd.github.io",
-    "key_location": "https://freddycotrina590-cmd.github.io/solomargin/8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt",
-    "checked_at": "2026-12-10T03:14:37+00:00"
+    "checked_at": "2026-12-10T03:45:10+00:00"
   },
-  "devto": {},
+  "devto": {
+    "consultant-day-rate-vs-full-time-salary-guide": {
+      "url": "https://dev.to/freddy_cotrinajusto_e4d0/consultant-day-rate-vs-full-time-salary-how-to-compare-offers-properly-25mi",
+      "id": 5227717,
+      "published_at": "2026-12-10T03:45:10+00:00"
+    },
+    "how-to-price-monthly-retainers-without-scope-creep": {
+      "url": "https://dev.to/freddy_cotrinajusto_e4d0/how-to-price-monthly-retainers-without-burning-out-on-scope-creep-8bj",
+      "id": 5227718,
+      "published_at": "2026-12-10T03:45:11+00:00"
+    }
+  },
   "hashnode": {},
   "channels_summary": {
     "rss_feed": "https://freddycotrina590-cmd.github.io/solomargin/feed.xml",
     "indexnow": {
-      "status": "dry-run",
-      "url_count": 16,
-      "host": "freddycotrina590-cmd.github.io",
-      "key_location": "https://freddycotrina590-cmd.github.io/solomargin/8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt"
+      "status": "warning",
+      "http_status": 403,
+      "reason": "Forbidden",
+      "url_count": 16
     },
     "devto": {
-      "status": "awaiting_api_key",
-      "published_count": 0
+      "status": "warning",
+      "newly_published": [
+        "consultant-day-rate-vs-full-time-salary-guide",
+        "how-to-price-monthly-retainers-without-scope-creep"
+      ],
+      "total_published": 2,
+      "errors": [
+        "freelance-tax-reserve-and-runway-guide: HTTP Error 429: Too Many Requests",
+        "how-to-calculate-your-freelance-hourly-rate: HTTP Error 429: Too Many Requests",
+        "why-client-discounts-destroy-freelance-profit-margins: HTTP Error 429: Too Many Requests"
+      ]
     },
     "hashnode": {
       "status": "awaiting_api_key",
