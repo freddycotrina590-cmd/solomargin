@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-10T04:52:18+00:00",
+  "updated_at": "2026-12-11T16:14:30+00:00",
   "products": [
     {
       "slug": "freelance-pricing-os",
       "name": "Freelance Pricing OS",
       "price_usd": 19.0,
       "zip_filename": "freelance-pricing-os.zip",
-      "zip_path": "products\\freelance-pricing-os.zip",
-      "size_bytes": 9289,
-      "sha256": "098f0e79249bef8b9c75a7c4312a3382f6f0d8059859e2fb70d48354991a48f8",
+      "zip_path": "products/freelance-pricing-os.zip",
+      "size_bytes": 9273,
+      "sha256": "e98f61574c9bc623cb46467fb10d79761bff30b4e87533146d56fe464123b959",
       "files": [
         "Freelance_Pricing_OS.xlsx",
         "Proposal_Template.md",
@@ -22,9 +22,9 @@
       "name": "Retainer Profit Kit",
       "price_usd": 15.0,
       "zip_filename": "retainer-profit-kit.zip",
-      "zip_path": "products\\retainer-profit-kit.zip",
-      "size_bytes": 7883,
-      "sha256": "a3982c1077597dbc661556936cc2fd3b7cfab8dcb337b0721a25c82397b29571",
+      "zip_path": "products/retainer-profit-kit.zip",
+      "size_bytes": 7874,
+      "sha256": "8579df51d9533206f5cabfe3acfdf26f4bd1204120a5d2dcda0a1e67d9a0a8e3",
       "files": [
         "Retainer_Profit_Workbook.xlsx",
         "Retainer_Agreement_Checklist.md",
@@ -37,9 +37,9 @@
       "name": "Solopreneur Tax & Runway Tracker",
       "price_usd": 12.0,
       "zip_filename": "solopreneur-tax-runway.zip",
-      "zip_path": "products\\solopreneur-tax-runway.zip",
-      "size_bytes": 8147,
-      "sha256": "b89a1ae92d71177d4918311b5a2bab4db78f3ae37e4f572e4dc33b36651c5009",
+      "zip_path": "products/solopreneur-tax-runway.zip",
+      "size_bytes": 8136,
+      "sha256": "2d425ec4e6506b3432663733b22341a20e343a86c2193953b288850da0347d53",
       "files": [
         "Tax_Runway_Tracker.xlsx",
         "Quarterly_Tax_Checklist.md",
