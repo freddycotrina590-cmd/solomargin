@@ -1,8 +1,9 @@
-"""Agent 2: Builder Agent — builds Pro .zip digital products and the public static website."""
+"""Agent 2: Builder Agent — construye los 3 kits Excel Pro (.zip) y el sitio estático MargenChef en dist/."""
 
 from __future__ import annotations
 
 import hashlib
+import shutil
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -17,103 +18,63 @@ from .web_assets import (
     render_tool_pages,
 )
 from .xlsx_builder import (
-    build_freelance_pricing_os,
-    build_retainer_profit_kit,
-    build_tax_runway_tracker,
+    build_control_financiero_restaurante,
+    build_kit_rentabilidad_reposteria,
+    build_sistema_costeo_recetas_pro,
 )
 
-PROPOSAL_TEMPLATE_MD = """# Winning 3-Tier Client Proposal Template
+GUIA_ESCANDALLO_MD = """# Guía Rápida — Sistema de Costeo de Recetas PRO
 
-## 1. Executive Summary
-Hi **[Client Name]**,
-Based on our discussion, your primary goal is to **[state measurable business outcome]** within **[timeframe]** without **[key risk or bottleneck]**.
-
-## 2. Choose Your Engagement Tier
-| Option | Scope Included | Timeline | Investment |
-| :--- | :--- | :--- | :--- |
-| **Tier 1: Essentials** | Core deliverable only | 2 weeks | **$[Tier 1]** |
-| **Tier 2: Recommended** | Core deliverable + QA + Documentation | 3 weeks | **$[Tier 2]** |
-| **Tier 3: VIP Priority** | Full scope + expedited delivery + 30-day support | 2 weeks | **$[Tier 3]** |
-
-## 3. Payment & Scope Protection Terms
-- **Payment Schedule:** 50% deposit upon kickoff, 50% upon final delivery (or Net-7).
-- **Revisions:** Up to 2 consolidated rounds included within original scope.
-- **Out-of-Scope Requests:** Quoted separately via a 1-page Change Order before work begins.
+1. Abre `Sistema_Costeo_Recetas_PRO.xlsx`.
+2. Empieza en **`Base_Insumos`**: edita las **celdas azules** (Precio Compra, Cantidad, Unidad, Merma %). Las **celdas verdes** calculan automáticamente el costo real por gramo/ml/unidad útil.
+3. Pasa a **`Escandallo_Recetas`**: selecciona el insumo principal desde la lista desplegable y ajusta gramos y empaque. El semáforo marca automáticamente **RENTABLE (<=30%)**, **REVISAR (31%–35%)** o **ALERTA (>35%)**.
+4. Revisa **`Precios_Delivery_Apps`**: ajusta tu comisión de Rappi, PedidosYa o Uber Eats + IVA/IGV y copia el precio mínimo exacto para no perder dinero en apps.
+5. Usa **`Ingenieria_Menu`** para detectar tus platos **ESTRELLA** y **CABALLITO DE BATALLA**.
 """
 
-RATE_INCREASE_SCRIPTS_MD = """# Rate Increase Email Scripts (Ready to Copy)
+CONTROL_PROVEEDORES_MD = """# Checklist Semanal de Compras y Control de Merma
 
-## Script A: Loyal Retainer Client (30-Day Notice)
-Subject: Quick update on [Company Name] support & Q[X] rates
-
-Hi [Client Name],
-Thank you for trusting me with [project/area] over the past [months/years].
-Starting [Effective Date], my standard rate for new and renewing engagements will move from $[Old] to $[New].
-Because you are a current partner, I am honoring your current rate through [Grace Date]. Let me know if you want to lock in a 3-month or 6-month block before then.
-Best,
-[Your Name]
-
-## Script B: Returning Project Client
-Subject: Availability & updated 2026 project rates
-
-Hi [Client Name],
-Great to hear from you! I would love to help with [Project].
-Since our last project, I have expanded my delivery toolkit and my current project rate starts at $[New]. Attached is a 3-tier quote so you can pick the option that fits your timeline best.
-Best,
-[Your Name]
+- [ ] **Verificar pesos reales al recibir mercadería:** pesa carnes, pescados y frutas antes de firmar la guía.
+- [ ] **Registrar variaciones > 5% en `Base_Insumos`:** cuando suba un insumo clave, todo tu escandallo y precios de delivery se actualizan solos.
+- [ ] **Auditar porcionamiento en cocina:** usa balanza digital y cucharas medidoras en proteínas y quesos.
+- [ ] **Revisar los platos en ALERTA (> 35% Food Cost):** sube precio 5%–10%, ajusta gramaje de guarnición cara o negocia nuevo proveedor.
 """
 
-QUICKSTART_PRICING_MD = """# Freelance Pricing OS — QuickStart Guide
+GUIA_REPOSTERIA_MD = """# Guía Rápida — Kit de Rentabilidad para Repostería
 
-1. Open `Freelance_Pricing_OS.xlsx`.
-2. On **Rate Calculator**, edit ONLY the blue cells (Target Income, Expenses, Tax Rate, Working Weeks, Billable Hours, Margin Buffer).
-3. Green cells automatically compute your **Break-Even Floor**, **Recommended Hourly Rate**, and **Day Rate**.
-4. Switch to **3-Tier Quote Builder** to enter deliverable hours and risk buffer; send the resulting Tier 1 / Tier 2 / Tier 3 numbers using `Proposal_Template.md`.
+1. Abre `Rentabilidad_Reposteria_PRO.xlsx`.
+2. En **`Insumos_Reposteria`** actualiza el precio de tu harina, mantequilla, huevos, chocolate, cajas y cintas (celdas azules).
+3. En **`Cotizador_Tortas_Postres`**, coloca tu tarifa deseada por hora de trabajo en la celda `B11`, las horas reales de horneado/decoración y el margen del negocio (ej. 45%).
+4. Usa **`Agenda_Pedidos_Cobros`** para registrar fecha de entrega, anticipo del 50% y saldo pendiente.
 """
 
-RETAINER_CHECKLIST_MD = """# Retainer Agreement & Boundary Checklist
+PLANTILLAS_WHATSAPP_REP_MD = """# Mensajes Listos para WhatsApp (Repostería y Pastelería)
 
-- [ ] **Fixed Monthly Hours Cap:** Define exact hours included per billing cycle.
-- [ ] **Use-It-Or-Lose-It / Max Rollover:** Cap unused hour rollover (recommended: 0% or max 10% for 30 days).
-- [ ] **Response SLA:** Specify business hours and turnaround time (e.g., 24-48 business hours).
-- [ ] **Overage Rate:** State exact hourly rate for work beyond the monthly cap (always standard rate, never discounted).
-- [ ] **30-Day Cancellation Notice:** Protects cash flow predictability for both parties.
+## 1. Respuesta Cotización + Anticipo
+¡Hola [Nombre]! Gracias por escribirnos. Para la fecha que consultas aún tenemos espacio en agenda.
+- Producto: [Nombre / Porciones]
+- Precio total: [Precio] (incluye caja de presentación y dedicatoria)
+- Reserva: Se agenda con el 50% de anticipo ([Anticipo]) y el 50% restante al entregar.
+¿Te paso los datos para reservar tu cupo?
+
+## 2. Recordatorio 24h Antes de Entrega
+¡Hola [Nombre]! Tu pedido ya está en preparación para mañana a las [Hora]. El saldo pendiente es de [Saldo]. ¡Avísame si coordinas recojo o envío!
 """
 
-CHANGE_ORDER_MD = """# 1-Page Scope Change Order Template
+GUIA_CONTROL_GASTRO_MD = """# Guía Rápida — Control Financiero Gastronómico PRO
 
-**Project:** [Project Name]
-**Original Scope Reference:** Proposal dated [Date]
-**Requested Addition:** [Describe new feature / deliverable]
-
-- **Additional Hours Estimated:** [X] hours
-- **Additional Investment:** $[Amount]
-- **Schedule Impact:** +[Y] business days
-
-Reply **"Approved"** to confirm and add this item to the next invoice milestone.
+1. Abre `Control_Financiero_Gastro_PRO.xlsx`.
+2. En **`Punto_Equilibrio`**, escribe tu alquiler, servicios, nómina fija y ticket promedio para conocer exactamente **cuántos pedidos diarios** necesitas para cubrir costos.
+3. Registra tus compras del mes en **`Registro_Compras`**: la hoja **`Flujo_Caja_12M`** suma todo automáticamente por mes usando `SUMIF`.
+4. Vigila en **`Dashboard_Financiero`** que tu **Prime Cost** (Alimentos + Nómina) se mantenga debajo del **60%**.
 """
 
-TAX_CHECKLIST_MD = """# Quarterly Tax & Cash Runway Checklist
+CHECKLIST_CIERRE_MENSUAL_MD = """# Checklist de Cierre Mensual Gastronómico (15 Minutos)
 
-- [ ] Transfer **[Tax Rate %]** of every client payment immediately into a separate Tax Savings account.
-- [ ] Log every deductible software, hardware, and contractor receipt in `Tax_Runway_Tracker.xlsx` -> `Monthly Ledger`.
-- [ ] Review **6-Month Emergency Fund Target** on the `12-Month Runway` tab before lowering rates or taking on low-margin work.
-- [ ] Keep at least 3–6 months of minimum personal + business burn liquid.
-"""
-
-INVOICE_SCRIPTS_MD = """# Overdue Invoice Follow-Up Scripts
-
-## Day +3 (Friendly)
-Subject: Quick check-in on Invoice #[Num]
-Hi [Name], just making sure Invoice #[Num] for $[Amount] landed safely in accounts payable. Let me know if you need a copy!
-
-## Day +14 (Firm)
-Subject: Overdue Notice: Invoice #[Num] ($[Amount])
-Hi [Name], Invoice #[Num] is now 14 days past due. Per our terms, a late fee applies after [Grace] days. Please confirm the payment date within 48 hours.
-
-## Day +30 (Pause Notice)
-Subject: Action Required — Work Pause on [Project]
-Hi [Name], Invoice #[Num] remains unpaid after 30 days. Ongoing work is paused until the updated balance of $[Total] is cleared.
+- [ ] Cerrar ventas totales de Salón vs Delivery en `Flujo_Caja_12M`.
+- [ ] Verificar que todas las facturas/boletas de insumos estén en `Registro_Compras`.
+- [ ] Revisar Food Cost Real (%) y Prime Cost (%) en `Dashboard_Financiero`.
+- [ ] Comparar ventas promedio diarias contra la meta mínima de `Punto_Equilibrio`.
 """
 
 
@@ -154,7 +115,7 @@ class BuilderAgent(BaseAgent):
         context["catalog"] = catalog_items
         return {
             "status": "ok",
-            "summary": f"{len(catalog_items)} kits Pro (.zip + .xlsx) y {len(built_files)} archivos web generados en dist/.",
+            "summary": f"{len(catalog_items)} kits Pro (.zip + .xlsx con gráficos) y {len(built_files)} archivos web en dist/.",
             "artifacts": [str(catalog_path.relative_to(self.root_dir)), *built_files],
             "metrics": {
                 "products_built": len(catalog_items),
@@ -164,27 +125,36 @@ class BuilderAgent(BaseAgent):
 
     def _build_all_products(self, products_cfg: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         self.products_dir.mkdir(parents=True, exist_ok=True)
+        active_slugs = {p["slug"] for p in products_cfg}
+        active_zips = {p["zip_filename"] for p in products_cfg}
+
+        # Limpiar carpetas o ZIPs obsoletos de pivotes anteriores
+        for child in self.products_dir.iterdir():
+            if child.is_dir() and child.name != "covers" and child.name not in active_slugs:
+                shutil.rmtree(child, ignore_errors=True)
+            elif child.is_file() and child.suffix == ".zip" and child.name not in active_zips:
+                child.unlink()
+
         specs = {
-            "freelance-pricing-os": {
-                "xlsx": ("Freelance_Pricing_OS.xlsx", build_freelance_pricing_os),
+            "sistema-costeo-recetas-pro": {
+                "xlsx": ("Sistema_Costeo_Recetas_PRO.xlsx", build_sistema_costeo_recetas_pro),
                 "docs": {
-                    "Proposal_Template.md": PROPOSAL_TEMPLATE_MD,
-                    "Rate_Increase_Email_Scripts.md": RATE_INCREASE_SCRIPTS_MD,
-                    "QuickStart_Guide.md": QUICKSTART_PRICING_MD,
+                    "Guia_Rapida_Escandallo.md": GUIA_ESCANDALLO_MD,
+                    "Checklist_Compras_y_Merma.md": CONTROL_PROVEEDORES_MD,
                 },
             },
-            "retainer-profit-kit": {
-                "xlsx": ("Retainer_Profit_Workbook.xlsx", build_retainer_profit_kit),
+            "kit-rentabilidad-reposteria": {
+                "xlsx": ("Rentabilidad_Reposteria_PRO.xlsx", build_kit_rentabilidad_reposteria),
                 "docs": {
-                    "Retainer_Agreement_Checklist.md": RETAINER_CHECKLIST_MD,
-                    "Change_Order_Template.md": CHANGE_ORDER_MD,
+                    "Guia_Rapida_Reposteria.md": GUIA_REPOSTERIA_MD,
+                    "Plantillas_WhatsApp_Pedidos.md": PLANTILLAS_WHATSAPP_REP_MD,
                 },
             },
-            "solopreneur-tax-runway": {
-                "xlsx": ("Tax_Runway_Tracker.xlsx", build_tax_runway_tracker),
+            "control-financiero-restaurante": {
+                "xlsx": ("Control_Financiero_Gastro_PRO.xlsx", build_control_financiero_restaurante),
                 "docs": {
-                    "Quarterly_Tax_Checklist.md": TAX_CHECKLIST_MD,
-                    "Invoice_Followup_Scripts.md": INVOICE_SCRIPTS_MD,
+                    "Guia_Control_Financiero.md": GUIA_CONTROL_GASTRO_MD,
+                    "Checklist_Cierre_Mensual.md": CHECKLIST_CIERRE_MENSUAL_MD,
                 },
             },
         }
@@ -235,6 +205,10 @@ class BuilderAgent(BaseAgent):
         store_dir = self.dist_dir / "store"
         for directory in (self.dist_dir, assets_dir, tools_dir, store_dir):
             directory.mkdir(parents=True, exist_ok=True)
+
+        # Limpiar herramientas HTML obsoletas antes de generar las nuevas
+        for old_tool in tools_dir.glob("*.html"):
+            old_tool.unlink()
 
         written: list[Path] = []
         settings = self.load_settings()

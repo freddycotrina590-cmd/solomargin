@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Costo y Margen para Café y Bebidas | MargenChef</title>
+  <meta name="description" content="Calcula el costo por taza o vaso en tu cafetería incluyendo grano, leche, jarabes y descartables, y obtén tu margen bruto." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-margen-ganancia-bebidas-cafe.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Calculadora de Costo y Margen para Café y Bebidas | MargenChef" />
+  <meta property="og:description" content="Calcula el costo por taza o vaso en tu cafetería incluyendo grano, leche, jarabes y descartables, y obtén tu margen bruto." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-margen-ganancia-bebidas-cafe.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Costo y Margen para Café y Bebidas | MargenChef" />
+  <meta name="twitter:description" content="Calcula el costo por taza o vaso en tu cafetería incluyendo grano, leche, jarabes y descartables, y obtén tu margen bruto." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Costo y Margen para Café y Bebidas", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el porcentaje de costo ideal para café y bebidas?", "acceptedAnswer": {"@type": "Answer", "text": "En café espresso y bebidas frías el costo ideal está entre 18% y 25%, lo que deja 75%–82% de margen bruto para cubrir local y baristas."}}, {"@type": "Question", "name": "¿Tanto pesa el vaso descartable en la utilidad?", "acceptedAnswer": {"@type": "Answer", "text": "En bebidas para llevar, el vaso, tapa y fajilla pueden representar hasta el 25%–35% de todo el costo directo."}}, {"@type": "Question", "name": "¿Cómo subo el ticket en cafetería fácilmente?", "acceptedAnswer": {"@type": "Answer", "text": "Agrupa café + croissant o brownie con un combo que eleve la venta promedio sin duplicar el trabajo de barra."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>MargenChef</a>
+      <nav class="nav-links">
+        <a href="../index.html#herramientas">Calculadoras Gratis</a>
+        <a href="../store/index.html">Plantillas Excel Pro</a>
+        <a href="../blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="../store/index.html">Ver Sistemas Excel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">CAFETERÍAS Y BARES</span>
+      <h1>Calculadora de Costo y Margen para Café y Bebidas</h1>
+      <p class="lead" style="margin-left:0;">Calcula el costo exacto por vaso (café, leche, jarabes, hielo, vaso, tapa y sorbete) y descubre tu margen real.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="cf-grano">Costo Café / Té / Base por Vaso (<span class="currency-sym">$</span>)</label><input id="cf-grano" type="number" value="0.34" min="0" step="0.02" oninput="calcCafe()"></div>
+          <div class="field"><label for="cf-leche">Leche, Jarabe y Toppings (<span class="currency-sym">$</span>)</label><input id="cf-leche" type="number" value="0.38" min="0" step="0.02" oninput="calcCafe()"></div>
+          <div class="field"><label for="cf-vaso">Vaso, Tapa, Fajilla y Sorbete (<span class="currency-sym">$</span>)</label><input id="cf-vaso" type="number" value="0.22" min="0" step="0.02" oninput="calcCafe()"></div>
+          <div class="field"><label for="cf-pvp">Precio de Venta al Público (<span class="currency-sym">$</span>)</label><input id="cf-pvp" type="number" value="3.80" min="0.1" step="0.1" oninput="calcCafe()"></div>
+        </div>
+        <div>
+          <div class="card" id="cf-summary">
+            <div class="metric-box"><div class="metric-label">Costo Total por Bebida</div><div class="metric-val" id="cf-cost" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Utilidad Bruta por Vaso</div><div class="metric-val" id="cf-util">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Porcentaje de Costo (Beverage Cost)</div><div class="metric-val" id="cf-pct" style="color:#f59e0b;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Margen Bruto Real</div><div class="metric-val" id="cf-marg">0%</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('cf-summary', this)">Copiar Costeo Bebida</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">SISTEMA EXCEL PRO · $17 USD</span>
+      <h2 style="margin: 10px 0 6px;">Controla Ventas, Compras y Rentabilidad de tu Cafetería en Excel</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Control Financiero Gastronómico PRO:</strong> Excel gerencial (Dashboard Prime Cost, Punto de Equilibrio diario, Flujo de Caja 12 meses Salón vs Delivery y Registro de Compras con SUMIF).</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('control-financiero-restaurante', 'paypal')">Comprar ahora — PayPal o Tarjeta ($17 USD)</button><a class="btn btn-secondary" href="../store/index.html">Ver qué incluye</a></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>Cómo funciona la fórmula y preguntas frecuentes</h2>
+        <p style="color:#cbd5e1;">Costo Bebida = Base + Leche/Jarabes + Vaso/Tapa/Sorbete. Margen Bruto (%) = ((Precio Venta - Costo Bebida) / Precio Venta) × 100.</p>
+        <div class="faq-item"><h3>¿Cuál es el porcentaje de costo ideal para café y bebidas?</h3><p>En café espresso y bebidas frías el costo ideal está entre 18% y 25%, lo que deja 75%–82% de margen bruto para cubrir local y baristas.</p></div><div class="faq-item"><h3>¿Tanto pesa el vaso descartable en la utilidad?</h3><p>En bebidas para llevar, el vaso, tapa y fajilla pueden representar hasta el 25%–35% de todo el costo directo.</p></div><div class="faq-item"><h3>¿Cómo subo el ticket en cafetería fácilmente?</h3><p>Agrupa café + croissant o brownie con un combo que eleve la venta promedio sin duplicar el trabajo de barra.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Otras calculadoras gratuitas:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="calculadora-punto-equilibrio-restaurante.html">Punto de Equilibrio Restaurante</a><a class="btn btn-secondary" href="calculadora-precios-pasteleria-reposteria.html">Calculadora de Repostería</a><a class="btn btn-secondary" href="calculadora-comisiones-rappi-pedidosya-ubereats.html">Precios Rappi / PedidosYa</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;">
+        <strong>Lleva esto a Excel automático:</strong> Control Financiero Gastronómico PRO ($17 USD)
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Compartir calculadora</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('control-financiero-restaurante', 'paypal')">Descargar Excel ($17)</button>
+        <button class="sticky-close" type="button" aria-label="Cerrar" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcCafe() {
+      const c = (parseFloat(document.getElementById('cf-grano').value) || 0)
+              + (parseFloat(document.getElementById('cf-leche').value) || 0)
+              + (parseFloat(document.getElementById('cf-vaso').value) || 0);
+      const pvp = Math.max(0.01, parseFloat(document.getElementById('cf-pvp').value) || 0.01);
+      const util = pvp - c;
+      const pct = (c / pvp) * 100;
+      const marg = 100 - pct;
+      document.getElementById('cf-cost').textContent = fmtMoney(c);
+      document.getElementById('cf-util').textContent = fmtMoney(util);
+      document.getElementById('cf-pct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('cf-marg').textContent = marg.toFixed(1) + '%';
+    }
+    window.recalcActiveTool = calcCafe;
+    calcCafe();
+    </script>
+</body>
+</html>

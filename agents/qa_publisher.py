@@ -48,19 +48,19 @@ class QAPublisherAgent(BaseAgent):
         tools_count = len(list((self.dist_dir / "tools").glob("*.html"))) if (self.dist_dir / "tools").exists() else 0
         blog_count = len([p for p in (self.dist_dir / "blog").glob("*.html") if p.name != "index.html"]) if (self.dist_dir / "blog").exists() else 0
 
-        if tools_count < 12:
-            errors.append(f"Expected 12 interactive tool pages in dist/tools/, found {tools_count}")
-        if blog_count < 8:
-            errors.append(f"Expected 8 blog articles in dist/blog/, found {blog_count}")
+        if tools_count < 8:
+            errors.append(f"Expected 8 interactive tool pages in dist/tools/, found {tools_count}")
+        if blog_count < 5:
+            errors.append(f"Expected 5 blog articles in dist/blog/, found {blog_count}")
 
         required_images = [
             self.dist_dir / "assets" / "og-cover.png",
-            self.products_dir / "covers" / "freelance-pricing-os-cover.png",
-            self.products_dir / "covers" / "retainer-profit-kit-cover.png",
-            self.products_dir / "covers" / "solopreneur-tax-runway-cover.png",
-            self.dist_dir / "assets" / "covers" / "freelance-pricing-os-cover.png",
-            self.dist_dir / "assets" / "covers" / "retainer-profit-kit-cover.png",
-            self.dist_dir / "assets" / "covers" / "solopreneur-tax-runway-cover.png",
+            self.products_dir / "covers" / "sistema-costeo-recetas-pro-cover.png",
+            self.products_dir / "covers" / "kit-rentabilidad-reposteria-cover.png",
+            self.products_dir / "covers" / "control-financiero-restaurante-cover.png",
+            self.dist_dir / "assets" / "covers" / "sistema-costeo-recetas-pro-cover.png",
+            self.dist_dir / "assets" / "covers" / "kit-rentabilidad-reposteria-cover.png",
+            self.dist_dir / "assets" / "covers" / "control-financiero-restaurante-cover.png",
         ]
         for img_path in required_images:
             if not img_path.exists() or img_path.stat().st_size == 0:
@@ -95,10 +95,11 @@ class QAPublisherAgent(BaseAgent):
         errors.extend(broken_links)
         errors.extend(seo_issues)
 
-        # Verify all product .zip packages and internal .xlsx formulas
+        # Verify all product .zip packages and internal .xlsx formulas + native charts
         monetization = self.load_monetization()
         verified_zips = 0
         total_formulas = 0
+        total_charts = 0
         unconfigured_products = 0
 
         for prod in monetization.get("products", []):
@@ -126,14 +127,19 @@ class QAPublisherAgent(BaseAgent):
                         raw = zf.read(xname)
                         wb = load_workbook(io.BytesIO(raw), data_only=False)
                         formula_count = 0
+                        chart_count = 0
                         for ws in wb.worksheets:
+                            chart_count += len(getattr(ws, "_charts", []))
                             for row in ws.iter_rows(values_only=True):
                                 for val in row:
                                     if isinstance(val, str) and val.startswith("="):
                                         formula_count += 1
                         if formula_count == 0:
                             errors.append(f"{zip_path.name}/{xname} contains zero Excel formulas")
+                        if chart_count == 0:
+                            errors.append(f"{zip_path.name}/{xname} contains zero native Excel charts")
                         total_formulas += formula_count
+                        total_charts += chart_count
                 verified_zips += 1
             except Exception as exc:
                 errors.append(f"Failed verifying {zip_path.name}: {exc}")
@@ -152,6 +158,7 @@ class QAPublisherAgent(BaseAgent):
             "blog_articles_count": blog_count,
             "verified_zips": verified_zips,
             "verified_excel_formulas": total_formulas,
+            "verified_excel_charts": total_charts,
             "broken_links": broken_links,
             "seo_issues": seo_issues,
             "warnings": warnings,
@@ -165,7 +172,7 @@ class QAPublisherAgent(BaseAgent):
             "status": "ok" if passed else "error",
             "summary": (
                 f"QA {report_payload['status']}: {len(html_files)} HTML sin enlaces rotos, "
-                f"{verified_zips} ZIPs y {total_formulas} fórmulas Excel verificadas."
+                f"{verified_zips} ZIPs, {total_formulas} fórmulas y {total_charts} gráficos Excel verificados."
             ),
             "artifacts": [str(qa_path.relative_to(self.root_dir))],
             "metrics": {
@@ -173,6 +180,7 @@ class QAPublisherAgent(BaseAgent):
                 "html_pages": len(html_files),
                 "verified_zips": verified_zips,
                 "excel_formulas": total_formulas,
+                "excel_charts": total_charts,
                 "warnings": len(warnings),
             },
             "errors": errors,

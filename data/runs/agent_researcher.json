@@ -2,15 +2,15 @@
   "agent_name": "researcher",
   "role": "Investigador de Oportunidades",
   "status": "ok",
-  "summary": "12 herramientas activas validadas + 3 en backlog.",
-  "started_at": "2026-12-11T16:14:30+00:00",
-  "finished_at": "2026-12-11T16:14:30+00:00",
-  "duration_seconds": 0.001,
+  "summary": "8 calculadoras gastronómicas activas + 3 en backlog.",
+  "started_at": "2026-12-11T16:25:24+00:00",
+  "finished_at": "2026-12-11T16:25:24+00:00",
+  "duration_seconds": 0.003,
   "artifacts": [
-    "data/opportunities.json"
+    "data\\opportunities.json"
   ],
   "metrics": {
-    "active_opportunities": 12,
+    "active_opportunities": 8,
     "backlog_ideas": 3,
     "llm_mode": "deterministic"
   },

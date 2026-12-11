@@ -16,34 +16,34 @@
   },
   "products": [
     {
-      "slug": "freelance-pricing-os",
-      "name": "Freelance Pricing OS",
-      "short_desc": "Excel Rate & Profit Planner + 3-Tier Quote Builder + Client Proposal & Rate Increase Scripts.",
-      "price_usd": 19.0,
-      "badge": "Most Popular",
-      "zip_filename": "freelance-pricing-os.zip",
+      "slug": "sistema-costeo-recetas-pro",
+      "name": "Sistema de Costeo de Recetas PRO",
+      "short_desc": "Excel con 5 pestañas conectadas (Dashboard, Base de Insumos con merma, Escandallo INDEX/MATCH, Precios Rappi/PedidosYa/UberEats e Ingeniería de Menú) + Plantillas de Proveedores.",
+      "price_usd": 15.0,
+      "badge": "Más Vendido · Restaurantes y Dark Kitchens",
+      "zip_filename": "sistema-costeo-recetas-pro.zip",
       "paypal_checkout_url": "https://payhip.com/b/KJnE1",
       "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
       "configured": true
     },
     {
-      "slug": "retainer-profit-kit",
-      "name": "Retainer Profit Kit",
-      "short_desc": "Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist & Change Order Pack.",
-      "price_usd": 15.0,
-      "badge": "Best for Agencies",
-      "zip_filename": "retainer-profit-kit.zip",
+      "slug": "kit-rentabilidad-reposteria",
+      "name": "Kit de Rentabilidad para Repostería",
+      "short_desc": "Excel para pastelería y postres desde casa (Dashboard, Insumos por gramo, Cotizador de Tortas con gas/empaque/mano de obra y Agenda de Pedidos con anticipos).",
+      "price_usd": 12.0,
+      "badge": "Ideal Pastelería y Emprendimientos",
+      "zip_filename": "kit-rentabilidad-reposteria.zip",
       "paypal_checkout_url": "https://payhip.com/b/RFXfk",
       "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
       "configured": true
     },
     {
-      "slug": "solopreneur-tax-runway",
-      "name": "Solopreneur Tax & Runway Tracker",
-      "short_desc": "12-Month Runway & Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.",
-      "price_usd": 12.0,
-      "badge": "Starter Essential",
-      "zip_filename": "solopreneur-tax-runway.zip",
+      "slug": "control-financiero-restaurante",
+      "name": "Control Financiero Gastronómico PRO",
+      "short_desc": "Excel gerencial (Dashboard Prime Cost, Punto de Equilibrio diario, Flujo de Caja 12 meses Salón vs Delivery y Registro de Compras con SUMIF).",
+      "price_usd": 17.0,
+      "badge": "Control Total · Cafés y Restaurantes",
+      "zip_filename": "control-financiero-restaurante.zip",
       "paypal_checkout_url": "https://payhip.com/b/mpGRx",
       "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
       "configured": true
@@ -54,28 +54,28 @@
       "level": 0,
       "threshold_usd": 0.0,
       "title": "Nivel 0 ($0): Infraestructura Gratuita",
-      "action": "Publicar en GitHub Pages / Cloudflare Pages ($0), cobrar por Payhip/Gumroad + Crypto y activar ciclos semanales gratuitos.",
+      "action": "Publicar en GitHub Pages ($0), cobrar vía Payhip + Gumroad Discover y activar ciclos automáticos semanales.",
       "auto_ready": true
     },
     {
       "level": 1,
       "threshold_usd": 15.0,
-      "title": "Nivel 1 ($15): Dominio .com propio + Cloudflare Analytics",
-      "action": "Registrar dominio .com (~$10-$12/ano) en Cloudflare Registrar o Porkbun y actualizar SITE_BASE_URL para mejorar confianza y SEO.",
+      "title": "Nivel 1 ($15): Dominio .com propio (margenchef.com) + IndexNow",
+      "action": "Registrar dominio .com (~$10-$12/año) para multiplicar confianza y activar indexación instantánea IndexNow en raíz.",
       "auto_ready": false
     },
     {
       "level": 2,
       "threshold_usd": 50.0,
-      "title": "Nivel 2 ($50): API LLM + Automatizacion Avanzada",
-      "action": "Asignar presupuesto de API (Gemini/OpenAI) o micro-VPS para generar nuevas herramientas y articulos SEO cada semana sin limites.",
+      "title": "Nivel 2 ($50): API IA + Micro-campaña de validación",
+      "action": "Invertir en créditos de API LLM para expandir nuevas calculadoras y probar tráfico segmentado al kit más vendido.",
       "auto_ready": false
     },
     {
       "level": 3,
       "threshold_usd": 200.0,
-      "title": "Nivel 3 ($200): Micro-SaaS con Suscripcion y Trafico Validado",
-      "action": "Evolucionar las 2 herramientas con mayor conversion a suscripcion mensual y probar campanas pequenas sobre el producto ganador.",
+      "title": "Nivel 3 ($200): Expansión SaaS Gastronómico",
+      "action": "Lanzar versión web con cuentas guardadas en la nube para restaurantes y pastelerías recurrentes.",
       "auto_ready": false
     }
   ]

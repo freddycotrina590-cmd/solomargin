@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SoloMargin | Panel de Control Multi-Agente y Tesorería</title>
+  <title>MargenChef | Panel de Control Multi-Agente y Tesorería</title>
   <style>
     :root {
       --bg: #090d16; --card: #111827; --border: #293548; --text: #f1f5f9;
@@ -35,7 +35,7 @@
   <div class="wrap">
     <div class="topbar">
       <div>
-        <h1 style="margin:0;">SoloMargin · Panel Multi-Agente ($0 Bootstrapping)</h1>
+        <h1 style="margin:0;">MargenChef · Panel Multi-Agente ($0 Bootstrapping)</h1>
         <div class="muted">Control de los 7 agentes autónomos, distribución IndexNow/RSS, catálogo y tesorería</div>
       </div>
       <div class="row-actions">
@@ -72,8 +72,8 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h2 style="margin:0;">Escalera de Reinversión Automática (Con Aprobación Humana)</h2>
         <div class="row-actions">
-          <button class="btn" onclick="simulateSale('paypal', 19)">+ Simular Venta PayPal ($19)</button>
-          <button class="btn" onclick="simulateSale('crypto', 15)">+ Simular Venta Cripto ($15)</button>
+          <button class="btn" onclick="simulateSale('paypal', 15)">+ Simular Venta PayPal ($15)</button>
+          <button class="btn" onclick="simulateSale('crypto', 12)">+ Simular Venta Cripto ($12)</button>
           <button class="btn btn-amber" onclick="resetSim()">Limpiar Simulación</button>
         </div>
       </div>
@@ -181,7 +181,7 @@
       await fetch('/api/simulate-sale', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ channel, amount, product_slug: 'freelance-pricing-os' })
+        body: JSON.stringify({ channel, amount, product_slug: 'sistema-costeo-recetas-pro' })
       });
       await loadStatus();
     }

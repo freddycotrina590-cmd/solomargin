@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Ingeniería de Menú (Matriz de Platos) | MargenChef</title>
+  <meta name="description" content="Clasifica los platos de tu restaurante en Estrella, Caballito, Rompecabezas o Perro para saber qué precios subir y qué platos destacar." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-rentabilidad-menu-platos.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Calculadora de Ingeniería de Menú (Matriz de Platos) | MargenChef" />
+  <meta property="og:description" content="Clasifica los platos de tu restaurante en Estrella, Caballito, Rompecabezas o Perro para saber qué precios subir y qué platos destacar." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-rentabilidad-menu-platos.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Ingeniería de Menú (Matriz de Platos) | MargenChef" />
+  <meta name="twitter:description" content="Clasifica los platos de tu restaurante en Estrella, Caballito, Rompecabezas o Perro para saber qué precios subir y qué platos destacar." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Ingeniería de Menú (Matriz de Platos)", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué hago con un plato Caballito de Batalla (se vende mucho pero deja poco)?", "acceptedAnswer": {"@type": "Answer", "text": "Sube su precio un 5%–8% o ajusta la porción de guarnición cara; al ser muy pedido genera mucha utilidad extra al instante."}}, {"@type": "Question", "name": "¿Debo borrar todos los platos Perro?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si no cumplen una función clave (por ejemplo, opción infantil o vegetariana imprescindible)."}}, {"@type": "Question", "name": "¿Sirve para carta de postres o bebidas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, aplica exactamente igual para cafeterías, pastelerías y bares."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>MargenChef</a>
+      <nav class="nav-links">
+        <a href="../index.html#herramientas">Calculadoras Gratis</a>
+        <a href="../store/index.html">Plantillas Excel Pro</a>
+        <a href="../blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="../store/index.html">Ver Sistemas Excel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">MATRIZ ESTRATÉGICA</span>
+      <h1>Calculadora de Ingeniería de Menú (Matriz de Platos)</h1>
+      <p class="lead" style="margin-left:0;">Evalúa cualquier plato de tu carta para saber si es Estrella, Caballito de Batalla, Rompecabezas o Perro según su margen y ventas.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="im-pvp">Precio de Venta del Plato (<span class="currency-sym">$</span>)</label><input id="im-pvp" type="number" value="13.50" min="0" step="0.1" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-cost">Costo Directo del Plato (<span class="currency-sym">$</span>)</label><input id="im-cost" type="number" value="3.90" min="0" step="0.1" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-uds">Unidades Vendidas al Mes</label><input id="im-uds" type="number" value="210" min="0" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-avgm">Margen Promedio de tu Menú (<span class="currency-sym">$</span>)</label><input id="im-avgm" type="number" value="6.80" min="0" step="0.1" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-avgu">Unidades Promedio por Plato (70% regla menú)</label><input id="im-avgu" type="number" value="150" min="0" oninput="calcMenu()"></div>
+        </div>
+        <div>
+          <div class="card" id="im-summary">
+            <div class="metric-box"><div class="metric-label">Margen Unitario del Plato</div><div class="metric-val" id="im-marg">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Ganancia Total Mensual de este Plato</div><div class="metric-val" id="im-tot" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Clasificación en Ingeniería de Menú</div><div class="metric-val" id="im-cls">—</div></div>
+            <div class="metric-box"><div class="metric-label">Acción Recomendada</div><div class="metric-val" id="im-act" style="font-size:1.05rem; color:#e2e8f0;">—</div></div>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">SISTEMA EXCEL PRO · $15 USD</span>
+      <h2 style="margin: 10px 0 6px;">Clasifica Automáticamente Toda tu Carta en Excel</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Sistema de Costeo de Recetas PRO:</strong> Excel con 5 pestañas conectadas (Dashboard, Base de Insumos con merma, Escandallo INDEX/MATCH, Precios Rappi/PedidosYa/UberEats e Ingeniería de Menú) + Plantillas de Proveedores.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Comprar ahora — PayPal o Tarjeta ($15 USD)</button><a class="btn btn-secondary" href="../store/index.html">Ver qué incluye</a></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>Cómo funciona la fórmula y preguntas frecuentes</h2>
+        <p style="color:#cbd5e1;">Se compara el Margen Unitario (Precio - Costo) contra el margen promedio del menú, y las Ventas Mensuales contra el promedio de popularidad (regla del 70%).</p>
+        <div class="faq-item"><h3>¿Qué hago con un plato Caballito de Batalla (se vende mucho pero deja poco)?</h3><p>Sube su precio un 5%–8% o ajusta la porción de guarnición cara; al ser muy pedido genera mucha utilidad extra al instante.</p></div><div class="faq-item"><h3>¿Debo borrar todos los platos Perro?</h3><p>Solo si no cumplen una función clave (por ejemplo, opción infantil o vegetariana imprescindible).</p></div><div class="faq-item"><h3>¿Sirve para carta de postres o bebidas?</h3><p>Sí, aplica exactamente igual para cafeterías, pastelerías y bares.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Otras calculadoras gratuitas:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="calculadora-costo-receta-precio-venta.html">Costo de Receta y Precio de Venta</a><a class="btn btn-secondary" href="calculadora-comisiones-rappi-pedidosya-ubereats.html">Precios Rappi / PedidosYa</a><a class="btn btn-secondary" href="calculadora-prime-cost-restaurante.html">Prime Cost Restaurante</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;">
+        <strong>Lleva esto a Excel automático:</strong> Sistema de Costeo de Recetas PRO ($15 USD)
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Compartir calculadora</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Descargar Excel ($15)</button>
+        <button class="sticky-close" type="button" aria-label="Cerrar" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcMenu() {
+      const pvp = parseFloat(document.getElementById('im-pvp').value) || 0;
+      const cost = parseFloat(document.getElementById('im-cost').value) || 0;
+      const uds = parseFloat(document.getElementById('im-uds').value) || 0;
+      const avgM = parseFloat(document.getElementById('im-avgm').value) || 0;
+      const avgU = parseFloat(document.getElementById('im-avgu').value) || 0;
+      const marg = pvp - cost;
+      const tot = marg * uds;
+      const hiM = marg >= avgM;
+      const hiU = uds >= avgU;
+      let cls = 'PERRO', act = 'Evalúa eliminarlo de la carta o reformularlo por completo.';
+      if (hiM && hiU) { cls = 'ESTRELLA'; act = 'Mantén calidad y destácalo visualmente en el menú y combos.'; }
+      else if (!hiM && hiU) { cls = 'CABALLITO DE BATALLA'; act = 'Sube ligeramente el precio o reduce 5%–10% el costo sin bajar calidad.'; }
+      else if (hiM && !hiU) { cls = 'ROMPECABEZAS'; act = 'Mejora su foto, descripción o recomiéndalo con meseros para vender más.'; }
+      document.getElementById('im-marg').textContent = fmtMoney(marg);
+      document.getElementById('im-tot').textContent = fmtMoney(tot);
+      document.getElementById('im-cls').textContent = cls;
+      document.getElementById('im-act').textContent = act;
+    }
+    window.recalcActiveTool = calcMenu;
+    calcMenu();
+    </script>
+</body>
+</html>

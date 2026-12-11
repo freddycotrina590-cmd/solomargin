@@ -1,4 +1,4 @@
-"""Generates high-resolution product cover images (1200x800) and Open Graph preview (1200x630)."""
+"""Genera portadas PNG en alta resolución (1200x800) y Open Graph (1200x630) para MargenChef."""
 
 from __future__ import annotations
 
@@ -10,42 +10,42 @@ from PIL import Image, ImageDraw, ImageFont
 
 COVER_SPECS = [
     {
-        "slug": "freelance-pricing-os",
-        "title": "Freelance Pricing OS",
-        "subtitle": "Rate Calculator + 3-Tier Quote Builder + Proposal Pack",
-        "price": "$19",
-        "badge": "MOST POPULAR · EXCEL + GOOGLE SHEETS",
+        "slug": "sistema-costeo-recetas-pro",
+        "title": "Costeo de Recetas PRO",
+        "subtitle": "Escandallo Automático + Rappi / PedidosYa / UberEats + Menú",
+        "price": "$15",
+        "badge": "MÁS VENDIDO · EXCEL + GOOGLE SHEETS",
         "accent": (16, 185, 129),
         "bullets": [
-            "3-Tab Formula-Driven Excel Workbook",
-            "Break-Even & Recommended Hourly Rate Engine",
-            "3-Tier Client Proposal & Rate Increase Scripts",
+            "5 Hojas Conectadas + 2 Gráficos de Rentabilidad",
+            "Base de Insumos con Merma y Semáforo Food Cost",
+            "Precios Exactos para Delivery sin Perder Utilidad",
         ],
     },
     {
-        "slug": "retainer-profit-kit",
-        "title": "Retainer Profit Kit",
-        "subtitle": "Tier Designer + Scope-Creep Tracker + Change Orders",
-        "price": "$15",
-        "badge": "RECURRING REVENUE SYSTEM",
+        "slug": "kit-rentabilidad-reposteria",
+        "title": "Rentabilidad Repostería",
+        "subtitle": "Cotizador de Tortas, Cupcakes, Horno, Mano de Obra y Pedidos",
+        "price": "$12",
+        "badge": "IDEAL PASTELERÍA Y EMPRENDIMIENTOS",
         "accent": (56, 189, 248),
         "bullets": [
-            "10h / 20h / 35h Retainer Margin Workbook",
-            "Scope-Creep Effective Hourly Rate Auditor",
-            "Agreement Boundary Checklist & Change Order",
+            "Costo Real por Gramo (Insumos + Cajas + Gas)",
+            "Cotizador con Margen y Precio Mayorista Automático",
+            "Agenda de Pedidos con Anticipos 50% y Saldos",
         ],
     },
     {
-        "slug": "solopreneur-tax-runway",
-        "title": "Tax & Runway Tracker",
-        "subtitle": "Quarterly Tax Reserve + 12-Month Emergency Runway",
-        "price": "$12",
-        "badge": "FINANCIAL SAFETY ESSENTIAL",
+        "slug": "control-financiero-restaurante",
+        "title": "Control Gastro PRO",
+        "subtitle": "Prime Cost + Punto de Equilibrio + Flujo de Caja 12 Meses",
+        "price": "$17",
+        "badge": "CONTROL TOTAL · RESTAURANTES Y CAFÉS",
         "accent": (245, 158, 11),
         "bullets": [
-            "Monthly Income & Deductible Expense Ledger",
-            "Auto Quarterly Tax Reserve Estimator",
-            "6-Month Runway & Overdue Invoice Scripts",
+            "Dashboard Anual con Alerta Prime Cost <= 60%",
+            "Punto de Equilibrio Mensual y Tickets por Día",
+            "Flujo de Caja Salón vs Delivery + Compras SUMIF",
         ],
     },
 ]
@@ -80,46 +80,39 @@ def _draw_cover(spec: dict[str, Any], out_path: Path) -> None:
     draw = ImageDraw.Draw(img)
 
     accent = spec["accent"]
-
-    # Subtle background gradient blocks & border card
     draw.rectangle([(0, 0), (w, 12)], fill=accent)
     draw.rounded_rectangle([(56, 56), (w - 56, h - 56)], radius=28, fill=(17, 24, 39), outline=(51, 65, 85), width=3)
 
-    # Top brand + badge
     f_brand = _load_font(28, bold=True)
-    f_badge = _load_font(22, bold=True)
-    f_title = _load_font(66, bold=True)
-    f_sub = _load_font(28, bold=False)
-    f_bullet = _load_font(26, bold=False)
+    f_badge = _load_font(21, bold=True)
+    f_title = _load_font(62, bold=True)
+    f_sub = _load_font(25, bold=False)
+    f_bullet = _load_font(25, bold=False)
     f_price = _load_font(78, bold=True)
-    f_small = _load_font(22, bold=False)
+    f_small = _load_font(21, bold=False)
 
     draw.ellipse([(100, 108), (120, 128)], fill=accent)
-    draw.text((134, 100), "SoloMargin", font=f_brand, fill=(248, 250, 252))
+    draw.text((134, 100), "MargenChef", font=f_brand, fill=(248, 250, 252))
 
-    badge_w = 520
+    badge_w = 570
     draw.rounded_rectangle([(100, 165), (100 + badge_w, 212)], radius=24, fill=(30, 41, 59), outline=accent, width=2)
     draw.text((122, 175), spec["badge"], font=f_badge, fill=accent)
 
-    # Title & subtitle
     draw.text((100, 248), spec["title"], font=f_title, fill=(255, 255, 255))
     draw.text((100, 336), spec["subtitle"], font=f_sub, fill=(148, 163, 184))
 
-    # Bullets
     y = 420
     for bullet in spec["bullets"]:
         draw.ellipse([(104, y + 10), (118, y + 24)], fill=accent)
         draw.text((138, y), bullet, font=f_bullet, fill=(226, 232, 240))
         y += 58
 
-    # Right-side price box
     draw.rounded_rectangle([(860, 405), (1095, 650)], radius=24, fill=(15, 23, 42), outline=accent, width=3)
-    draw.text((905, 435), "INSTANT ZIP", font=f_badge, fill=(148, 163, 184))
+    draw.text((888, 435), "DESCARGA ZIP", font=f_badge, fill=(148, 163, 184))
     draw.text((905, 478), spec["price"], font=f_price, fill=accent)
-    draw.text((900, 582), "PayPal & Card", font=f_small, fill=(226, 232, 240))
+    draw.text((896, 582), "PayPal / Tarjeta", font=f_small, fill=(226, 232, 240))
 
-    # Footer bar
-    draw.text((100, 668), "Excel (.xlsx) + Markdown Templates · Instant Download · Lifetime Access", font=f_small, fill=(148, 163, 184))
+    draw.text((100, 668), "Excel (.xlsx) con Gráficos y Fórmulas + Plantillas · Acceso de por Vida", font=f_small, fill=(148, 163, 184))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, format="PNG")
@@ -135,29 +128,33 @@ def _draw_og_cover(out_path: Path) -> None:
     draw.rounded_rectangle([(48, 48), (w - 48, h - 48)], radius=24, fill=(17, 24, 39), outline=(51, 65, 85), width=3)
 
     f_brand = _load_font(32, bold=True)
-    f_title = _load_font(58, bold=True)
-    f_sub = _load_font(28, bold=False)
+    f_title = _load_font(54, bold=True)
+    f_sub = _load_font(26, bold=False)
     f_pill = _load_font(22, bold=True)
 
     draw.ellipse([(96, 98), (118, 120)], fill=accent)
-    draw.text((132, 92), "SoloMargin", font=f_brand, fill=(255, 255, 255))
+    draw.text((132, 92), "MargenChef", font=f_brand, fill=(255, 255, 255))
 
-    draw.text((96, 175), "Free Freelance Calculators", font=f_title, fill=(255, 255, 255))
-    draw.text((96, 248), "& Pro Excel Pricing Kits", font=f_title, fill=accent)
-    draw.text((96, 345), "8 Free Financial Calculators · Instant Excel Templates ($12–$19)", font=f_sub, fill=(148, 163, 184))
+    draw.text((96, 175), "Calculadoras Gratis de Costeo", font=f_title, fill=(255, 255, 255))
+    draw.text((96, 245), "Delivery, Repostería y Menú", font=f_title, fill=accent)
+    draw.text((96, 345), "8 Herramientas Gratis · Sistemas Excel Pro con Gráficos ($12–$17)", font=f_sub, fill=(148, 163, 184))
 
-    draw.rounded_rectangle([(96, 440), (490, 502)], radius=16, fill=accent)
-    draw.text((126, 458), "Price With Real Margin ->", font=f_pill, fill=(5, 46, 22))
+    draw.rounded_rectangle([(96, 440), (540, 502)], radius=16, fill=accent)
+    draw.text((126, 458), "Calcula tu Margen Real ->", font=f_pill, fill=(5, 46, 22))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, format="PNG")
 
 
 def generate_all_covers(products_covers_dir: Path, dist_assets_dir: Path) -> list[Path]:
-    """Generate 3 product covers (1200x800) + og-cover.png (1200x630) and mirror to dist/assets/covers."""
+    """Genera las 3 portadas de MargenChef + og-cover.png limpiando portadas obsoletas."""
     dist_covers_dir = dist_assets_dir / "covers"
     products_covers_dir.mkdir(parents=True, exist_ok=True)
     dist_covers_dir.mkdir(parents=True, exist_ok=True)
+
+    for folder in (products_covers_dir, dist_covers_dir):
+        for old_png in folder.glob("*.png"):
+            old_png.unlink()
 
     written: list[Path] = []
     for spec in COVER_SPECS:

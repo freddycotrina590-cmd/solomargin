@@ -1,26 +1,51 @@
-window.SOLOMARGIN_CATALOG = {
-  "freelance-pricing-os": {
-    "name": "Freelance Pricing OS",
-    "price_usd": 19.0,
+window.MARGENCHEF_CATALOG = {
+  "sistema-costeo-recetas-pro": {
+    "name": "Sistema de Costeo de Recetas PRO",
+    "price_usd": 15.0,
     "paypal_checkout_url": "https://payhip.com/b/KJnE1",
     "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
     "configured": true
   },
-  "retainer-profit-kit": {
-    "name": "Retainer Profit Kit",
-    "price_usd": 15.0,
+  "kit-rentabilidad-reposteria": {
+    "name": "Kit de Rentabilidad para Repostería",
+    "price_usd": 12.0,
     "paypal_checkout_url": "https://payhip.com/b/RFXfk",
     "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
     "configured": true
   },
-  "solopreneur-tax-runway": {
-    "name": "Solopreneur Tax & Runway Tracker",
-    "price_usd": 12.0,
+  "control-financiero-restaurante": {
+    "name": "Control Financiero Gastronómico PRO",
+    "price_usd": 17.0,
     "paypal_checkout_url": "https://payhip.com/b/mpGRx",
     "crypto_checkout_url": "REPLACE_WITH_YOUR_CRYPTO_LINK",
     "configured": true
   }
 };
+
+function getCurrencySymbol() {
+  try {
+    return localStorage.getItem("margenchef_currency") || "$";
+  } catch (e) {
+    return "$";
+  }
+}
+
+function setCurrencySymbol(sym) {
+  try {
+    localStorage.setItem("margenchef_currency", sym);
+  } catch (e) {}
+  document.querySelectorAll(".currency-sym").forEach(el => (el.textContent = sym));
+  if (typeof window.recalcActiveTool === "function") {
+    window.recalcActiveTool();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sym = getCurrencySymbol();
+  const sel = document.getElementById("global-currency");
+  if (sel) sel.value = sym;
+  document.querySelectorAll(".currency-sym").forEach(el => (el.textContent = sym));
+});
 
 function isValidExternalUrl(url) {
   if (!url) return false;
@@ -29,7 +54,7 @@ function isValidExternalUrl(url) {
 }
 
 function openCheckout(slug, channel) {
-  const product = (window.SOLOMARGIN_CATALOG || {})[slug];
+  const product = (window.MARGENCHEF_CATALOG || {})[slug];
   if (!product) return;
   const targetUrl = channel === "crypto" ? product.crypto_checkout_url : product.paypal_checkout_url;
   if (isValidExternalUrl(targetUrl)) {
@@ -38,9 +63,9 @@ function openCheckout(slug, channel) {
   }
   const modal = document.getElementById("checkout-modal");
   if (!modal) return;
-  document.getElementById("modal-product-title").textContent = product.name + " ($" + product.price_usd + ")";
+  document.getElementById("modal-product-title").textContent = product.name + " ($" + product.price_usd + " USD)";
   document.getElementById("modal-channel-label").textContent =
-    channel === "crypto" ? "Cryptocurrency (USDT / BTC / ETH)" : "PayPal / Card (via Payhip)";
+    channel === "crypto" ? "Criptomonedas (USDT / BTC / ETH)" : "PayPal o Tarjeta (vía Payhip)";
   modal.classList.add("open");
 }
 
@@ -57,16 +82,11 @@ function copyTextById(elementId, btnEl) {
     navigator.clipboard.writeText(text).then(() => {
       if (btnEl) {
         const prev = btnEl.textContent;
-        btnEl.textContent = "Copied!";
+        btnEl.textContent = "¡Copiado!";
         setTimeout(() => (btnEl.textContent = prev), 1500);
       }
     });
   }
-}
-
-function fmtUSD(num) {
-  if (!isFinite(num)) return "$0.00";
-  return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function copyCurrentUrl(btnEl) {
@@ -74,9 +94,15 @@ function copyCurrentUrl(btnEl) {
     navigator.clipboard.writeText(window.location.href).then(() => {
       if (btnEl) {
         const prev = btnEl.textContent;
-        btnEl.textContent = "Link Copied!";
+        btnEl.textContent = "¡Enlace copiado!";
         setTimeout(() => (btnEl.textContent = prev), 1500);
       }
     });
   }
+}
+
+function fmtMoney(num) {
+  const sym = getCurrencySymbol();
+  if (!isFinite(num)) return sym + "0.00";
+  return sym + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }

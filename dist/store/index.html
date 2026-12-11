@@ -1,32 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pro Freelance Excel Kits &amp; Templates | SoloMargin Store</title>
-  <meta name="description" content="Download formula-driven freelance pricing, retainer profit, and tax runway Excel kits. Instant ZIP delivery via PayPal &amp; Card checkout." />
+  <title>Plantillas Excel Pro para Restaurantes, Delivery y Repostería | MargenChef</title>
+  <meta name="description" content="Descarga sistemas Excel con gráficos y fórmulas reales para costeo de recetas, precios en Rappi/PedidosYa/Uber Eats, repostería y control financiero." />
   <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/store/index.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pro Freelance Excel Kits &amp; Templates | SoloMargin Store" />
-  <meta property="og:description" content="Download formula-driven freelance pricing, retainer profit, and tax runway Excel kits. Instant ZIP delivery via PayPal &amp; Card checkout." />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Plantillas Excel Pro para Restaurantes, Delivery y Repostería | MargenChef" />
+  <meta property="og:description" content="Descarga sistemas Excel con gráficos y fórmulas reales para costeo de recetas, precios en Rappi/PedidosYa/Uber Eats, repostería y control financiero." />
   <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/store/index.html" />
   <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pro Freelance Excel Kits &amp; Templates | SoloMargin Store" />
-  <meta name="twitter:description" content="Download formula-driven freelance pricing, retainer profit, and tax runway Excel kits. Instant ZIP delivery via PayPal &amp; Card checkout." />
+  <meta name="twitter:title" content="Plantillas Excel Pro para Restaurantes, Delivery y Repostería | MargenChef" />
+  <meta name="twitter:description" content="Descarga sistemas Excel con gráficos y fórmulas reales para costeo de recetas, precios en Rappi/PedidosYa/Uber Eats, repostería y control financiero." />
   <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Product", "name": "Freelance Pricing OS", "description": "Excel Rate & Profit Planner + 3-Tier Quote Builder + Client Proposal & Rate Increase Scripts.", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "19.00", "availability": "https://schema.org/InStock", "url": "https://payhip.com/b/KJnE1"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Retainer Profit Kit", "description": "Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist & Change Order Pack.", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "15.00", "availability": "https://schema.org/InStock", "url": "https://payhip.com/b/RFXfk"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Solopreneur Tax & Runway Tracker", "description": "12-Month Runway & Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "12.00", "availability": "https://schema.org/InStock", "url": "https://payhip.com/b/mpGRx"}}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Product", "name": "Sistema de Costeo de Recetas PRO", "description": "Excel con 5 pestañas conectadas (Dashboard, Base de Insumos con merma, Escandallo INDEX/MATCH, Precios Rappi/PedidosYa/UberEats e Ingeniería de Menú) + Plantillas de Proveedores.", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "15.00", "availability": "https://schema.org/InStock", "url": "https://payhip.com/b/KJnE1"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Kit de Rentabilidad para Repostería", "description": "Excel para pastelería y postres desde casa (Dashboard, Insumos por gramo, Cotizador de Tortas con gas/empaque/mano de obra y Agenda de Pedidos con anticipos).", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "12.00", "availability": "https://schema.org/InStock", "url": "https://payhip.com/b/RFXfk"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Control Financiero Gastronómico PRO", "description": "Excel gerencial (Dashboard Prime Cost, Punto de Equilibrio diario, Flujo de Caja 12 meses Salón vs Delivery y Registro de Compras con SUMIF).", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "17.00", "availability": "https://schema.org/InStock", "url": "https://payhip.com/b/mpGRx"}}]</script>
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <a class="brand" href="../index.html"><span class="dot"></span>MargenChef</a>
       <nav class="nav-links">
-        <a href="../index.html#tools">Free Tools</a>
-        <a href="../store/index.html">Pro Kits</a>
-        <a href="../blog/index.html">Guides</a>
-        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+        <a href="../index.html#herramientas">Calculadoras Gratis</a>
+        <a href="../store/index.html">Plantillas Excel Pro</a>
+        <a href="../blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="../store/index.html">Ver Sistemas Excel</a>
       </nav>
     </div>
   </header>
@@ -34,75 +42,74 @@
   <main class="container">
     
     <section class="hero" style="padding-bottom:16px;">
-      <div class="hero-badge">Instant Digital Download · Works in Excel &amp; Google Sheets</div>
-      <h1>SoloMargin Pro Business Kits</h1>
-      <p class="lead">Formula-driven Excel workbooks, client proposal templates, and email scripts built to pay for themselves on your very next client quote.</p>
+      <div class="hero-badge">Descarga Inmediata · Excel (.xlsx) con Gráficos Nativos y Sin Macros</div>
+      <h1>Sistemas Excel Pro de MargenChef</h1>
+      <p class="lead">Hojas profesionales listas para restaurantes, dark kitchens, cafeterías y reposterías. Solo llenas las celdas azules y los gráficos, semáforos y precios de delivery se calculan solos.</p>
     </section>
     <section class="section">
       <div class="grid grid-3">
             <div class="card">
-              <img class="cover-img" src="../assets/covers/freelance-pricing-os-cover.png" alt="Freelance Pricing OS cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">Most Popular</span>
-              <h2 style="margin:10px 0 4px;">Freelance Pricing OS</h2>
-              <div class="price-tag">$19 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">one-time · lifetime updates</span></div>
-              <p style="color:var(--muted);">Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts.</p>
-              <strong style="font-size:0.9rem;">Included inside <code>freelance-pricing-os.zip</code>:</strong>
-              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Freelance_Pricing_OS.xlsx</code></li><li><code>Proposal_Template.md</code></li><li><code>Rate_Increase_Email_Scripts.md</code></li><li><code>QuickStart_Guide.md</code></li></ul>
-              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy Now — PayPal or Card ($19)</button></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+              <img class="cover-img" src="../assets/covers/sistema-costeo-recetas-pro-cover.png" alt="Portada Sistema de Costeo de Recetas PRO" width="1200" height="800" loading="lazy" />
+              <span class="pill">Más Vendido · Restaurantes y Dark Kitchens</span>
+              <h2 style="margin:10px 0 4px;">Sistema de Costeo de Recetas PRO</h2>
+              <div class="price-tag">$15 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD · pago único de por vida</span></div>
+              <p style="color:var(--muted);">Excel con 5 pestañas conectadas (Dashboard, Base de Insumos con merma, Escandallo INDEX/MATCH, Precios Rappi/PedidosYa/UberEats e Ingeniería de Menú) + Plantillas de Proveedores.</p>
+              <strong style="font-size:0.9rem;">Contenido incluido en <code>sistema-costeo-recetas-pro.zip</code>:</strong>
+              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Sistema_Costeo_Recetas_PRO.xlsx</code></li><li><code>Guia_Rapida_Escandallo.md</code></li><li><code>Checklist_Compras_y_Merma.md</code></li></ul>
+              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Comprar ahora — PayPal o Tarjeta ($15 USD)</button></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
             </div>
             
             <div class="card">
-              <img class="cover-img" src="../assets/covers/retainer-profit-kit-cover.png" alt="Retainer Profit Kit cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">Best for Agencies</span>
-              <h2 style="margin:10px 0 4px;">Retainer Profit Kit</h2>
-              <div class="price-tag">$15 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">one-time · lifetime updates</span></div>
-              <p style="color:var(--muted);">Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack.</p>
-              <strong style="font-size:0.9rem;">Included inside <code>retainer-profit-kit.zip</code>:</strong>
-              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Retainer_Profit_Workbook.xlsx</code></li><li><code>Retainer_Agreement_Checklist.md</code></li><li><code>Change_Order_Template.md</code></li></ul>
-              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy Now — PayPal or Card ($15)</button></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+              <img class="cover-img" src="../assets/covers/kit-rentabilidad-reposteria-cover.png" alt="Portada Kit de Rentabilidad para Repostería" width="1200" height="800" loading="lazy" />
+              <span class="pill">Ideal Pastelería y Emprendimientos</span>
+              <h2 style="margin:10px 0 4px;">Kit de Rentabilidad para Repostería</h2>
+              <div class="price-tag">$12 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD · pago único de por vida</span></div>
+              <p style="color:var(--muted);">Excel para pastelería y postres desde casa (Dashboard, Insumos por gramo, Cotizador de Tortas con gas/empaque/mano de obra y Agenda de Pedidos con anticipos).</p>
+              <strong style="font-size:0.9rem;">Contenido incluido en <code>kit-rentabilidad-reposteria.zip</code>:</strong>
+              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Rentabilidad_Reposteria_PRO.xlsx</code></li><li><code>Guia_Rapida_Reposteria.md</code></li><li><code>Plantillas_WhatsApp_Pedidos.md</code></li></ul>
+              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('kit-rentabilidad-reposteria', 'paypal')">Comprar ahora — PayPal o Tarjeta ($12 USD)</button></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
             </div>
             
             <div class="card">
-              <img class="cover-img" src="../assets/covers/solopreneur-tax-runway-cover.png" alt="Solopreneur Tax &amp; Runway Tracker cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">Starter Essential</span>
-              <h2 style="margin:10px 0 4px;">Solopreneur Tax &amp; Runway Tracker</h2>
-              <div class="price-tag">$12 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">one-time · lifetime updates</span></div>
-              <p style="color:var(--muted);">12-Month Runway &amp; Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.</p>
-              <strong style="font-size:0.9rem;">Included inside <code>solopreneur-tax-runway.zip</code>:</strong>
-              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Tax_Runway_Tracker.xlsx</code></li><li><code>Quarterly_Tax_Checklist.md</code></li><li><code>Invoice_Followup_Scripts.md</code></li></ul>
-              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('solopreneur-tax-runway', 'paypal')">Buy Now — PayPal or Card ($12)</button></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+              <img class="cover-img" src="../assets/covers/control-financiero-restaurante-cover.png" alt="Portada Control Financiero Gastronómico PRO" width="1200" height="800" loading="lazy" />
+              <span class="pill">Control Total · Cafés y Restaurantes</span>
+              <h2 style="margin:10px 0 4px;">Control Financiero Gastronómico PRO</h2>
+              <div class="price-tag">$17 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD · pago único de por vida</span></div>
+              <p style="color:var(--muted);">Excel gerencial (Dashboard Prime Cost, Punto de Equilibrio diario, Flujo de Caja 12 meses Salón vs Delivery y Registro de Compras con SUMIF).</p>
+              <strong style="font-size:0.9rem;">Contenido incluido en <code>control-financiero-restaurante.zip</code>:</strong>
+              <ul style="color:#cbd5e1; font-size:0.9rem;"><li><code>Control_Financiero_Gastro_PRO.xlsx</code></li><li><code>Guia_Control_Financiero.md</code></li><li><code>Checklist_Cierre_Mensual.md</code></li></ul>
+              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('control-financiero-restaurante', 'paypal')">Comprar ahora — PayPal o Tarjeta ($17 USD)</button></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
             </div>
             </div>
     </section>
     <section class="section">
       <div class="card">
-        <h2>Inside the Excel Workbooks</h2>
-        <p style="color:var(--muted);">Every kit includes pre-linked sheets with color-coded input cells, live Excel formulas, and zero macros required.</p>
+        <h2>Qué hay dentro de cada libro Excel</h2>
+        <p style="color:var(--muted);">Todos los archivos funcionan en Microsoft Excel y Google Sheets sin macros ni instalaciones raras.</p>
         <table class="table-list">
-          <thead><tr><th>Pro Kit</th><th>Included Excel Tabs</th><th>Automated Formulas</th></tr></thead>
-          <tbody><tr><td><strong>Freelance Pricing OS</strong></td><td>Rate Calculator, 3-Tier Quote Builder, Annual Profit Planner</td><td style='color:var(--muted);'>Break-even rate, margin buffer, 3-tier quote anchors, quarterly net</td></tr><tr><td><strong>Retainer Profit Kit</strong></td><td>Retainer Tier Designer, Scope-Creep Impact, Client Profitability</td><td style='color:var(--muted);'>10h/20h/35h margins, effective rate erosion, annualized overage value</td></tr><tr><td><strong>Tax &amp; Runway Tracker</strong></td><td>Monthly Ledger, Quarterly Tax Estimator, 12-Month Runway</td><td style='color:var(--muted);'>Pre-tax net, 25% tax transfer, 6-month emergency fund surplus/gap</td></tr></tbody>
+          <thead><tr><th>Sistema Pro</th><th>Pestañas Conectadas</th><th>Automatización Incluida</th></tr></thead>
+          <tbody><tr><td><strong>Sistema de Costeo de Recetas PRO ($15)</strong></td><td>Dashboard_Rentabilidad, Base_Insumos, Escandallo_Recetas, Precios_Delivery_Apps, Ingenieria_Menu</td><td style='color:var(--muted);'>2 gráficos nativos, INDEX/MATCH automático, semáforo Food Cost y precios Rappi/PedidosYa/UberEats</td></tr><tr><td><strong>Kit de Rentabilidad para Repostería ($12)</strong></td><td>Dashboard_Pedidos, Insumos_Reposteria, Cotizador_Tortas_Postres, Agenda_Pedidos_Cobros</td><td style='color:var(--muted);'>1 gráfico nativo, costo por gramo con merma, mano de obra + horno, precio mayorista y saldo de anticipos</td></tr><tr><td><strong>Control Financiero Gastronómico PRO ($17)</strong></td><td>Dashboard_Financiero, Punto_Equilibrio, Flujo_Caja_12M, Registro_Compras</td><td style='color:var(--muted);'>2 gráficos nativos, alerta Prime Cost &lt;=60%, tickets mínimos diarios y compras consolidadas con SUMIF</td></tr></tbody>
         </table>
-        <h3 style="margin-top:22px;">Preview Inside the Excel Workbook (Blue = Edit, Green = Live Formula)</h3>
+        <h3 style="margin-top:22px;">Vista previa real de fórmulas (Azul = Editable, Verde = Automático)</h3>
         <table class="excel-preview">
-          <thead><tr><th>Cell</th><th>Parameter / Formula</th><th>Sample Value / Formula</th></tr></thead>
+          <thead><tr><th>Celda</th><th>Concepto / Escandallo</th><th>Valor / Fórmula Real</th></tr></thead>
           <tbody>
-            <tr><td>B4</td><td>Target Annual Net Income ($)</td><td class="excel-cell-in">$85,000.00</td></tr>
-            <tr><td>B6</td><td>Effective Tax Rate (%)</td><td class="excel-cell-in">25.0%</td></tr>
-            <tr><td>B10</td><td>Annual Gross Revenue Needed ($)</td><td class="excel-cell-out">=IFERROR((B4+(B5*12))/(1-B6),0)</td></tr>
-            <tr><td>B13</td><td>Recommended Hourly Rate ($)</td><td class="excel-cell-out">=B12*(1+B9)</td></tr>
+            <tr><td>Base_Insumos!G4</td><td>Costo real por gramo neto con 12% merma</td><td class="excel-cell-out">=IFERROR(C4/(D4*(1-F4)),0)</td></tr>
+            <tr><td>Escandallo_Recetas!E4</td><td>Costo automático desde Base_Insumos</td><td class="excel-cell-out">=IFERROR(INDEX(Base_Insumos!$G$4:$G$21,MATCH(B4,...))*C4+D4,0)</td></tr>
+            <tr><td>Precios_Delivery_Apps!D9</td><td>Precio mínimo en Rappi sin perder utilidad</td><td class="excel-cell-out">=IFERROR((Costo+Utilidad+Empaque)/(1-(Comision*(1+IVA))),0)</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section class="section">
       <div class="card">
-        <h2>Free Web Calculator vs. Pro Excel Kit</h2>
+        <h2>Calculadora Web Gratis vs. Sistema Excel Pro</h2>
         <table class="table-list">
-          <thead><tr><th>Capability</th><th>Free Calculators</th><th>Pro Excel Kits ($12–$19)</th></tr></thead>
+          <thead><tr><th>Característica</th><th>Calculadoras Web Gratis</th><th>Sistemas Excel Pro ($12–$17)</th></tr></thead>
           <tbody>
-            <tr><td>Quick single-scenario calculation</td><td>Included</td><td>Included</td></tr>
-            <tr><td>Save client-by-client history &amp; multi-tab links</td><td style="color:var(--muted);">Session only</td><td style="color:#6ee7b7;">Full Excel + Google Sheets</td></tr>
-            <tr><td>Client proposal, change order &amp; rate-increase scripts</td><td style="color:var(--muted);">—</td><td style="color:#6ee7b7;">Included (.md templates)</td></tr>
+            <tr><td>Cálculo rápido de 1 receta o plato</td><td>Incluido</td><td>Incluido</td></tr>
+            <tr><td>Catálogo maestro de insumos con merma y recetas vinculadas</td><td style="color:var(--muted);">No guarda historial</td><td style="color:#6ee7b7;">Todo conectado automáticamente</td></tr>
+            <tr><td>Gráficos nativos, semáforos de alerta y flujo de 12 meses</td><td style="color:var(--muted);">—</td><td style="color:#6ee7b7;">Incluido + plantillas PDF/MD</td></tr>
           </tbody>
         </table>
       </div>
@@ -112,21 +119,21 @@
 
   <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
     <div class="modal-card">
-      <h3 id="modal-product-title">Pro Kit Checkout</h3>
-      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
       <div class="notice">
-        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
       </div>
       <div class="btn-row" style="margin-top: 16px;">
-        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
       </div>
     </div>
   </div>
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
-      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
     </div>
   </footer>
   <script src="../assets/app.js"></script>

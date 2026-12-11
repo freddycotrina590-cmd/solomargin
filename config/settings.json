@@ -1,14 +1,14 @@
 {
-  "brand_name": "SoloMargin",
-  "tagline": "Free Financial & Pricing Calculators + Pro Business Kits for Freelancers",
-  "niche": "freelancers-solopreneurs",
-  "public_language": "en",
+  "brand_name": "MargenChef",
+  "tagline": "Calculadoras Gratis de Costeo de Recetas, Delivery y Repostería + Sistemas Excel Pro",
+  "niche": "gastronomia-reposteria-delivery-latam",
+  "public_language": "es",
   "admin_language": "es",
   "site_base_url": "https://freddycotrina590-cmd.github.io/solomargin",
   "google_site_verification_file": "googlef3679bf3dcf3a86b.html",
   "indexnow_key": "8f4b9c2e7a1d4f60b3c5e8a9d2f17c40",
   "git_repo_dir": "c:\\Users\\P14s\\Desktop\\Antigravity Agente\\FCJ\\solomargin",
   "default_llm_provider": "deterministic",
-  "contact_email": "support@solomargin.example",
-  "version": "1.0.0"
+  "contact_email": "soporte@margenchef.example",
+  "version": "2.0.0"
 }

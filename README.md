@@ -1,38 +1,23 @@
-# SoloMargin — 12 Free Financial & Pricing Calculators for Freelancers
+# MargenChef — Calculadoras Gratis de Costeo de Recetas, Delivery y Repostería
 
-**Live Site:** https://freddycotrina590-cmd.github.io/solomargin/  
-**Pro Excel Kits Store:** https://freddycotrina590-cmd.github.io/solomargin/store/index.html
+**Sitio Web en Vivo:** https://freddycotrina590-cmd.github.io/solomargin/  
+**Tienda de Sistemas Excel Pro:** https://freddycotrina590-cmd.github.io/solomargin/store/index.html
 
-SoloMargin is an open-source suite of **12 zero-signup browser calculators** and **formula-driven Excel templates** helping freelancers, consultants, and solo studios price accurately and protect margins.
+MargenChef ofrece **8 calculadoras gratuitas en español** (con selector de moneda `$`, `S/`, `MX$`, `COP$`, `€`) y **3 sistemas Excel Pro** con gráficos nativos, fórmulas automáticas (`INDEX/MATCH`, `SUMIF`), semáforos de alerta y listas desplegables para restaurantes, cafeterías, dark kitchens y reposterías.
 
-## 12 Free Interactive Calculators
-1. [Freelance Hourly Rate Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-hourly-rate-calculator.html)
-2. [Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal & Stripe)](https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-platform-fee-calculator.html)
-3. [Project Quote & 3-Tier Margin Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/project-quote-margin-calculator.html)
-4. [Monthly Retainer Pricing Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/retainer-pricing-calculator.html)
-5. [Consultant Day Rate to Full-Time Salary Converter](https://freddycotrina590-cmd.github.io/solomargin/tools/day-rate-to-salary-converter.html)
-6. [Contractor vs Full-Time Employee Cost Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/contractor-vs-employee-cost-calculator.html)
-7. [Retainer MRR Salary-Replacement Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/saas-mrr-freelance-bridge-calculator.html)
-8. [Solo Studio Utilization & Capacity Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/agency-utilization-rate-calculator.html)
-9. [Client Discount vs Margin Break-Even Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/client-discount-break-even-calculator.html)
-10. [Freelance Tax Reserve & Cash Runway Calculator](https://freddycotrina590-cmd.github.io/solomargin/tools/freelance-tax-runway-calculator.html)
-11. [Quarterly Self-Employment Tax Safe-Harbor Estimator](https://freddycotrina590-cmd.github.io/solomargin/tools/quarterly-estimated-tax-penalty-estimator.html)
-12. [Late Invoice Fee & Follow-Up Email Generator](https://freddycotrina590-cmd.github.io/solomargin/tools/late-fee-invoice-calculator.html)
+## 8 Calculadoras Gratuitas
+1. [Calculadora de Costo de Receta y Precio de Venta](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-costo-receta-precio-venta.html)
+2. [Calculadora de Comisiones Rappi, PedidosYa y Uber Eats](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-comisiones-rappi-pedidosya-ubereats.html)
+3. [Calculadora de Precios para Tortas y Repostería (+ WhatsApp)](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-precios-pasteleria-reposteria.html)
+4. [Calculadora de Merma y Rendimiento en Cocina](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-merma-rendimiento-alimentos.html)
+5. [Calculadora de Punto de Equilibrio para Restaurantes](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-punto-equilibrio-restaurante.html)
+6. [Calculadora de Prime Cost (Alimentos + Personal)](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-prime-cost-restaurante.html)
+7. [Calculadora de Ingeniería de Menú (Matriz de Platos)](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-rentabilidad-menu-platos.html)
+8. [Calculadora de Costo y Margen para Café y Bebidas](https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-margen-ganancia-bebidas-cafe.html)
 
-## Pro Business Kits (Instant ZIP + Excel Workbooks)
-- **Freelance Pricing OS (\$19):** Rate & Profit Planner + 3-Tier Quote Builder + Client Proposal & Rate Increase Scripts.
-- **Retainer Profit Kit (\$15):** Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist & Change Order Pack.
-- **Solopreneur Tax & Runway Tracker (\$12):** 12-Month Runway & Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.
+## 3 Sistemas Excel Pro (Descarga Inmediata ZIP)
+- **Sistema de Costeo de Recetas PRO (\$15 USD):** 5 hojas conectadas + 2 gráficos + escandallo con merma y precios para apps de delivery.
+- **Kit de Rentabilidad para Repostería (\$12 USD):** 4 hojas + gráfico + costo por gramo, mano de obra y agenda de anticipos.
+- **Control Financiero Gastronómico PRO (\$17 USD):** 4 hojas + 2 gráficos + Prime Cost, Punto de Equilibrio y Flujo de Caja 12 meses.
 
----
-
-## Multi-Agent Automation Architecture (7 Python Agents)
-1. `ResearcherAgent` (`agents/researcher.py`) — Validates SEO tool opportunities and backlog.
-2. `BuilderAgent` (`agents/builder.py`) — Builds `.xlsx` formula workbooks, `.zip` kits, cover PNGs, and static pages in `dist/`.
-3. `CopywriterSEOAgent` (`agents/copywriter_seo.py`) — Generates 8 SEO guides, `sitemap.xml`, `feed.xml`, `robots.txt`, and organic launch kits.
-4. `QAPublisherAgent` (`agents/qa_publisher.py`) — Audits HTML, JSON-LD schema, links, `.zip` integrity, and `.xlsx` formulas.
-5. `TreasuryAgent` (`agents/treasury.py`) — Tracks PayPal/Crypto revenue and milestone reinvestment ladder.
-6. `DistributorAgent` (`agents/distributor.py`) — Submits IndexNow pings and publishes via official Dev.to/Hashnode APIs idempotently.
-7. `GitSyncAgent` (`agents/git_deployer.py`) — Syncs changes and pushes deployments automatically.
-
-Guía de administración en español: [INICIO_RAPIDO.md](INICIO_RAPIDO.md).
+Guía de operación y ventas: [INICIO_RAPIDO.md](INICIO_RAPIDO.md).

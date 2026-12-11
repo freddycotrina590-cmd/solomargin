@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Costo de Receta y Precio de Venta Gratis | MargenChef</title>
+  <meta name="description" content="Calcula gratis el costo por porción con merma, el porcentaje de Food Cost y el precio ideal de venta de tus recetas y platos." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-costo-receta-precio-venta.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Calculadora de Costo de Receta y Precio de Venta Gratis | MargenChef" />
+  <meta property="og:description" content="Calcula gratis el costo por porción con merma, el porcentaje de Food Cost y el precio ideal de venta de tus recetas y platos." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-costo-receta-precio-venta.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Costo de Receta y Precio de Venta Gratis | MargenChef" />
+  <meta name="twitter:description" content="Calcula gratis el costo por porción con merma, el porcentaje de Food Cost y el precio ideal de venta de tus recetas y platos." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Costo de Receta y Precio de Venta Gratis", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el porcentaje de Food Cost ideal en un restaurante?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 28% y 32% para platos fuertes, y entre 18% y 24% para bebidas, café y pastas, dejando margen suficiente para nómina, alquiler y utilidad."}}, {"@type": "Question", "name": "¿Por qué dividir entre (1 - Merma) en lugar de sumar el porcentaje?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la merma reduce el peso útil que compraste: si pierdes 20% al limpiar un corte, pagas 100% del precio por solo el 80% aprovechable."}}, {"@type": "Question", "name": "¿Este precio ya sirve para vender en Rappi o PedidosYa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Este es tu precio en salón; para apps de delivery debes usar nuestra calculadora de comisiones para no perder tu utilidad."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>MargenChef</a>
+      <nav class="nav-links">
+        <a href="../index.html#herramientas">Calculadoras Gratis</a>
+        <a href="../store/index.html">Plantillas Excel Pro</a>
+        <a href="../blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="../store/index.html">Ver Sistemas Excel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">CALCULADORA GRATIS</span>
+      <h1>Calculadora de Costo de Receta y Precio de Venta</h1>
+      <p class="lead" style="margin-left:0;">Ingresa el costo de tus ingredientes, merma promedio, empaque y margen objetivo para saber exactamente cuánto cobrar por porción.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="rc-ing">Costo Total de Ingredientes de la Receta (<span class="currency-sym">$</span>)</label><input id="rc-ing" type="number" value="18.50" min="0" step="0.1" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-merma">Merma y Desperdicio Promedio (%)</label><input id="rc-merma" type="number" value="10" min="0" max="60" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-emp">Empaque / Guarnición por Porción (<span class="currency-sym">$</span>)</label><input id="rc-emp" type="number" value="0.65" min="0" step="0.05" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-porc">Porciones que Rinde la Receta</label><input id="rc-porc" type="number" value="6" min="1" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-fc">Food Cost Objetivo (%) (Recomendado: 28%–32%)</label><input id="rc-fc" type="number" value="30" min="10" max="80" oninput="calcReceta()"></div>
+        </div>
+        <div>
+          <div class="card" id="rc-summary">
+            <div class="metric-box"><div class="metric-label">Costo Real por Porción (con merma y empaque)</div><div class="metric-val" id="rc-cost" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Precio de Venta Sugerido en Salón</div><div class="metric-val" id="rc-pvp">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Utilidad Bruta por Plato</div><div class="metric-val" id="rc-util">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Diagnóstico de Rentabilidad</div><div class="metric-val" id="rc-diag" style="font-size:1.2rem;">—</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('rc-summary', this)">Copiar Escandallo</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">SISTEMA EXCEL PRO · $15 USD</span>
+      <h2 style="margin: 10px 0 6px;">Costea Todas tus Recetas Automáticamente en Excel</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Sistema de Costeo de Recetas PRO:</strong> Excel con 5 pestañas conectadas (Dashboard, Base de Insumos con merma, Escandallo INDEX/MATCH, Precios Rappi/PedidosYa/UberEats e Ingeniería de Menú) + Plantillas de Proveedores.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Comprar ahora — PayPal o Tarjeta ($15 USD)</button><a class="btn btn-secondary" href="../store/index.html">Ver qué incluye</a></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>Cómo funciona la fórmula y preguntas frecuentes</h2>
+        <p style="color:#cbd5e1;">Costo Real por Porción = ((Costo Ingredientes / (1 - Merma %)) / Porciones) + Empaque. Precio Sugerido = Costo por Porción / Food Cost Objetivo.</p>
+        <div class="faq-item"><h3>¿Cuál es el porcentaje de Food Cost ideal en un restaurante?</h3><p>Entre 28% y 32% para platos fuertes, y entre 18% y 24% para bebidas, café y pastas, dejando margen suficiente para nómina, alquiler y utilidad.</p></div><div class="faq-item"><h3>¿Por qué dividir entre (1 - Merma) en lugar de sumar el porcentaje?</h3><p>Porque la merma reduce el peso útil que compraste: si pierdes 20% al limpiar un corte, pagas 100% del precio por solo el 80% aprovechable.</p></div><div class="faq-item"><h3>¿Este precio ya sirve para vender en Rappi o PedidosYa?</h3><p>No. Este es tu precio en salón; para apps de delivery debes usar nuestra calculadora de comisiones para no perder tu utilidad.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Otras calculadoras gratuitas:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="calculadora-comisiones-rappi-pedidosya-ubereats.html">Precios Rappi / PedidosYa / Uber Eats</a><a class="btn btn-secondary" href="calculadora-merma-rendimiento-alimentos.html">Calculadora de Merma</a><a class="btn btn-secondary" href="calculadora-rentabilidad-menu-platos.html">Ingeniería de Menú</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;">
+        <strong>Lleva esto a Excel automático:</strong> Sistema de Costeo de Recetas PRO ($15 USD)
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Compartir calculadora</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Descargar Excel ($15)</button>
+        <button class="sticky-close" type="button" aria-label="Cerrar" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcReceta() {
+      const ing = parseFloat(document.getElementById('rc-ing').value) || 0;
+      const merma = Math.min(0.85, (parseFloat(document.getElementById('rc-merma').value) || 0) / 100);
+      const emp = parseFloat(document.getElementById('rc-emp').value) || 0;
+      const porc = Math.max(1, parseFloat(document.getElementById('rc-porc').value) || 1);
+      const fc = Math.max(0.05, Math.min(0.95, (parseFloat(document.getElementById('rc-fc').value) || 30) / 100));
+      const realIng = ing / (1 - merma);
+      const costPorc = (realIng / porc) + emp;
+      const pvp = costPorc / fc;
+      const util = pvp - costPorc;
+      document.getElementById('rc-cost').textContent = fmtMoney(costPorc);
+      document.getElementById('rc-pvp').textContent = fmtMoney(pvp);
+      document.getElementById('rc-util').textContent = fmtMoney(util);
+      const diag = fc <= 0.30 ? 'RENTABLE (<= 30% Food Cost)' : (fc <= 0.35 ? 'ACEPTABLE (31% - 35%)' : 'MARGEN AJUSTADO (> 35%)');
+      document.getElementById('rc-diag').textContent = diag;
+    }
+    window.recalcActiveTool = calcReceta;
+    calcReceta();
+    </script>
+</body>
+</html>

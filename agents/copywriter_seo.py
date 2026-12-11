@@ -1,4 +1,4 @@
-"""Agent 3: Copywriter & SEO Agent — generates blog guides, sitemap/robots, and organic distribution kits."""
+"""Agent 3: Copywriter & SEO Agent — genera 5 guías SEO en español, RSS, sitemap y materiales de venta LATAM."""
 
 from __future__ import annotations
 
@@ -13,178 +13,112 @@ from .web_assets import render_checkout_buttons, render_page_shell
 
 ARTICLES = [
     {
-        "slug": "how-to-calculate-your-freelance-hourly-rate",
-        "title": "How to Calculate Your Freelance Hourly Rate Without Undercharging",
-        "description": "Learn the exact formula freelancers use to factor taxes, unbillable admin hours, business expenses, and vacation weeks into a profitable hourly rate.",
-        "tool_slug": "freelance-hourly-rate-calculator",
-        "tool_label": "Freelance Hourly Rate Calculator",
-        "product_slug": "freelance-pricing-os",
+        "slug": "como-calcular-costo-receta-y-food-cost",
+        "title": "Cómo Calcular el Costo Real de una Receta y Fijar tu Precio de Venta",
+        "description": "Guía práctica con fórmula exacta de escandallo: incluye merma de ingredientes, empaque, Food Cost objetivo (28%–32%) y margen por porción.",
+        "tool_slug": "calculadora-costo-receta-precio-venta",
+        "tool_label": "Calculadora de Costo de Receta",
+        "product_slug": "sistema-costeo-recetas-pro",
         "sections": [
             (
-                "Why Dividing a Salary by 2,080 Hours Fails",
-                "Most new freelancers divide their desired salary by 2,080 hours (40 hours x 52 weeks). That assumes zero vacation, zero sick days, zero self-employment taxes, and 100% billable utilization—none of which happen in real solo businesses.",
+                "Por qué multiplicar el costo por 3 ya no funciona",
+                "Muchos restaurantes y emprendedores multiplican sus ingredientes por 3 sin descontar mermas reales ni empaques. Si un corte pierde 18% al limpiarse y además agregas envase y salsas, tu Food Cost real puede saltar al 42% sin que lo notes.",
             ),
             (
-                "The 4 Variables That Protect Your Margin",
-                "Start with your after-tax income goal, add annual business overhead (software, laptop replacement, insurance), divide by (1 - effective tax rate), and then divide by realistic billable hours (typically 20–28 hours per week over 46–48 weeks).",
+                "La fórmula exacta del escandallo rentable",
+                "1) Calcula el costo útil dividiendo el precio de compra entre (1 - Merma %). 2) Divide entre las porciones reales de la receta y suma el empaque. 3) Divide el costo total por porción entre tu Food Cost objetivo (por ejemplo 0.30 para un 30%).",
             ),
             (
-                "Add a 15% Profit & Risk Buffer",
-                "Once you have your break-even floor, add at least 15% so slow months or unexpected scope revisions never eat into your personal take-home pay. Then turn that hourly baseline into 3-tier project quotes.",
+                "Ejemplo numérico rápido",
+                "Si un plato cuesta $3.60 entre insumos con merma y empaque, y buscas un Food Cost del 30%, tu precio en salón debe ser $3.60 / 0.30 = $12.00 ($8.40 de utilidad bruta por plato).",
             ),
         ],
     },
     {
-        "slug": "how-to-price-monthly-retainers-without-scope-creep",
-        "title": "How to Price Monthly Retainers Without Burning Out on Scope Creep",
-        "description": "Structure predictable monthly client retainers with clear hour caps, smart commitment discounts, and clean overage billing.",
-        "tool_slug": "retainer-pricing-calculator",
-        "tool_label": "Monthly Retainer Pricing Calculator",
-        "product_slug": "retainer-profit-kit",
+        "slug": "como-fijar-precios-en-rappi-pedidosya-y-ubereats-sin-perder-dinero",
+        "title": "Cómo Fijar Precios en Rappi, PedidosYa y Uber Eats sin Regalar tu Ganancia",
+        "description": "Aprende la fórmula gross-up exacta para compensar comisiones del 27%–30%, IVA/IGV sobre comisión y empaques de delivery.",
+        "tool_slug": "calculadora-comisiones-rappi-pedidosya-ubereats",
+        "tool_label": "Calculadora de Comisiones Delivery",
+        "product_slug": "sistema-costeo-recetas-pro",
         "sections": [
             (
-                "Anchor Retainers Around Outcomes + Explicit Hour Caps",
-                "Unlimited retainers almost always destroy effective hourly rates. Instead, define a clear monthly hour ceiling (e.g., 10h, 20h, or 35h) paired with a 5% to 15% commitment discount.",
+                "El error clásico de subir solo 28% cuando la app cobra 28%",
+                "Si vendes un plato a $10 en salón y lo subes a $12.80 en Rappi, la app cobrará comisión + impuesto sobre $12.80 (casi 33% efectivo). Al descontar envase térmico y comisión, terminarás ganando mucho menos que en tu local.",
             ),
             (
-                "Why Overage Hours Must Never Be Discounted",
-                "When a client exceeds their monthly allocation, bill overage hours at your full standard rate (or higher). That keeps urgency healthy and rewards clients for upgrading to the next tier.",
+                "La fórmula exacta para mantener tu utilidad en soles o dólares",
+                "Multiplica la comisión por (1 + IVA/IGV de tu país) para obtener la comisión efectiva. Luego calcula: Precio App = (Costo Plato + Utilidad Salón + Empaque Delivery) / (1 - Comisión Efectiva).",
             ),
             (
-                "Use a 1-Page Change Order Whenever Scope Expands",
-                "Instead of saying no awkwardly, reply with a short Change Order showing exact extra hours and timeline impact. Clients appreciate transparency and your effective rate stays intact.",
+                "Cómo evitar quejas de clientes por la diferencia de precio",
+                "Crea combos exclusivos en delivery (plato + bebida o guarnición extra) o incluye beneficios de envío para que el cliente perciba más valor en lugar de comparar plato contra plato.",
             ),
         ],
     },
     {
-        "slug": "freelance-tax-reserve-and-runway-guide",
-        "title": "The Freelance Tax Reserve & 6-Month Cash Runway System",
-        "description": "Avoid tax-season surprises and client desperation by automating your monthly tax reserve and tracking your true cash runway.",
-        "tool_slug": "freelance-tax-runway-calculator",
-        "tool_label": "Freelance Tax Reserve & Runway Calculator",
-        "product_slug": "solopreneur-tax-runway",
+        "slug": "como-calcular-precios-de-tortas-y-reposteria-desde-casa",
+        "title": "Cómo Calcular el Precio de Tortas y Repostería desde Casa sin Trabajar Gratis",
+        "description": "Incluye gramos exactos de insumos, cajas doradas, gas del horno, tus horas de decoración y un margen real para hacer crecer tu pastelería.",
+        "tool_slug": "calculadora-precios-pasteleria-reposteria",
+        "tool_label": "Calculadora de Precios para Repostería",
+        "product_slug": "kit-rentabilidad-reposteria",
         "sections": [
             (
-                "Separate Tax Money Before Paying Yourself",
-                "Every client invoice looks bigger before taxes. Automatically move 20% to 30% of net pre-tax profit (gross minus deductible business expenses) into a dedicated Tax Savings account.",
+                "Por qué las reposteras sienten que venden mucho pero no ven dinero",
+                "Decorar una torta personalizada toma 2 a 4 horas de trabajo especializado. Si solo multiplicas los ingredientes por 2.5, estás pagando la caja, el horno y tu tiempo de tu propio bolsillo.",
             ),
             (
-                "Why Cash Runway Gives You Pricing Power",
-                "A freelancer with 1 month of savings accepts bad clients and low rates. A freelancer with 6 months of liquid runway can calmly quote full value, enforce late fees, and walk away from bad fits.",
+                "Los 4 bloques que nunca pueden faltar en tu cotización",
+                "Suma: 1) Ingredientes pesados por gramo, 2) Base + caja + stickers + cinta, 3) Gas/electricidad del horno y 4) Tus horas reales multiplicadas por tu tarifa por hora. Sobre ese costo total aplica tu margen del negocio (35%–45%).",
             ),
             (
-                "Track Monthly Burn & Quarterly Transfers",
-                "Review your personal living burn plus fixed business burn monthly so you always know your exact survival floor in months.",
+                "Cobra 50% de anticipo siempre",
+                "Agenda cada pedido únicamente con el 50% abonado para financiar tus insumos frescos y proteger tu calendario contra cancelaciones.",
             ),
         ],
     },
     {
-        "slug": "consultant-day-rate-vs-full-time-salary-guide",
-        "title": "Consultant Day Rate vs Full-Time Salary: How to Compare Offers Properly",
-        "description": "Learn why $750/day does not equal a $195,000 salary and how to factor PTO, health benefits, self-employment tax, and bench weeks.",
-        "tool_slug": "day-rate-to-salary-converter",
-        "tool_label": "Consultant Day Rate to Salary Converter",
-        "product_slug": "freelance-pricing-os",
+        "slug": "punto-de-equilibrio-y-prime-cost-para-restaurantes",
+        "title": "Punto de Equilibrio y Prime Cost: Los 2 Números que Salvan a un Restaurante",
+        "description": "Descubre cuántos clientes diarios necesitas para no perder dinero y cómo mantener tu Prime Cost (alimentos + nómina) debajo del 60%.",
+        "tool_slug": "calculadora-punto-equilibrio-restaurante",
+        "tool_label": "Calculadora de Punto de Equilibrio",
+        "product_slug": "control-financiero-restaurante",
         "sections": [
             (
-                "Why 260 Weekdays Is Never Your Real Billable Year",
-                "Even busy independent consultants rarely bill more than 190 to 210 days per year once holidays, sick days, client gaps, and business development are factored out.",
+                "Qué es el Punto de Equilibrio diario y por qué te da claridad",
+                "Suma alquiler, nómina fija, luz, agua, gas y software. Divide ese total entre (1 - Costo Variable %). El resultado es la venta mínima mensual; divídelo entre tus días abiertos y tu ticket promedio para saber tus pedidos mínimos diarios.",
             ),
             (
-                "Add Back Hidden Employer Costs Before Comparing",
-                "A full-time employer pays paid time off, health insurance, equipment, and employer payroll taxes. Subtract those annual costs from gross consulting revenue for an apples-to-apples number.",
+                "Prime Cost: la regla del 60%",
+                "En gastronomía saludable, Costo de Alimentos + Costo Total de Personal no debe superar el 60% de tus ventas. Si sube al 68%, casi todo el efectivo se va antes de pagar alquiler e impuestos.",
             ),
             (
-                "Use Day Rates as Anchors for Weekly or Project Tiers",
-                "Once you know your minimum viable day rate, package multi-day deliverables into clear 3-tier fixed proposals.",
+                "Cómo mejorar ambos indicadores esta misma semana",
+                "Destaca tus platos Estrella (alto margen + alta venta), ajusta gramajes de acompañamientos costosos y revisa turnos muertos de personal.",
             ),
         ],
     },
     {
-        "slug": "why-client-discounts-destroy-freelance-profit-margins",
-        "title": "Why a 15% Client Discount Costs Way More Than 15% of Your Profit",
-        "description": "See the math behind discount margin erosion and learn what to offer clients instead of cutting your hourly or project rate.",
-        "tool_slug": "client-discount-break-even-calculator",
-        "tool_label": "Client Discount vs Margin Calculator",
-        "product_slug": "freelance-pricing-os",
+        "slug": "como-controlar-la-merma-en-cocina-y-subir-tu-margen",
+        "title": "Cómo Controlar la Merma en Cocina y Subir tu Margen 5% sin Subir Precios",
+        "description": "Mide el rendimiento real al limpiar proteínas y vegetales, corrige tus escandallos y evita fugas invisibles de dinero en compras.",
+        "tool_slug": "calculadora-merma-rendimiento-alimentos",
+        "tool_label": "Calculadora de Merma y Rendimiento",
+        "product_slug": "sistema-costeo-recetas-pro",
         "sections": [
             (
-                "Your Delivery Costs Stay Fixed When You Discount",
-                "If a $4,000 project costs you $1,600 in delivery time and overhead, a 15% discount ($600 off) drops your profit from $2,400 to $1,800—a 25% profit cut.",
+                "La fuga silenciosa entre lo que compras y lo que sirves",
+                "Si compras lomo a $11.50/kg y tras limpiar grasa y puntas te quedan 850 gramos útiles, cada kilo limpio en el plato realmente te costó $13.53.",
             ),
             (
-                "Trade Price Cuts for Scope Adjustments Instead",
-                "When a client pushes back on price, never cut the rate for the same deliverable. Move them to a trimmed Tier 1 scope so your effective hourly margin stays untouched.",
+                "Protocolo de 3 pasos para reducir desperdicios",
+                "1) Pesa lotes de prueba cada mes al cambiar proveedor. 2) Usa el peso neto útil en todas tus recetas. 3) Estandariza porciones en cocina con balanza y cucharas medidoras.",
             ),
             (
-                "When a Small Fast-Pay Credit Actually Works",
-                "Offering 5% off for 100% upfront payment improves cash runway without materially hurting annual margin.",
-            ),
-        ],
-    },
-    {
-        "slug": "upwork-fiverr-paypal-fees-how-much-to-add-to-your-rate",
-        "title": "Upwork, Fiverr & PayPal Fees: How Much to Add So You Keep 100% of Your Rate",
-        "description": "Stop losing 10% to 20% of your freelance pay to marketplace and payment fees—learn the exact gross-up formula.",
-        "tool_slug": "freelance-platform-fee-calculator",
-        "tool_label": "Freelance Platform Fee Calculator",
-        "product_slug": "freelance-pricing-os",
-        "sections": [
-            (
-                "Why Adding 10% Still Leaves You Short",
-                "If you want $1,000 net on a 10% fee platform and bill $1,100, the 10% fee takes $110 and leaves you with $990. Because fees apply to the gross invoice, you must divide by (1 - fee rate).",
-            ),
-            (
-                "Use the Exact Gross-Up Formula",
-                "Gross Invoice = (Target Net + Fixed Transaction Fee) / (1 - Percentage Fee). For $1,000 net on a 10% platform, the exact invoice is $1,111.11.",
-            ),
-            (
-                "Bake Processor Overhead Into Your Standard Quote",
-                "Instead of itemizing processor fees awkwardly on client invoices, include fee buffers inside your base hourly and project rates.",
-            ),
-        ],
-    },
-    {
-        "slug": "contractor-vs-full-time-employee-true-cost-breakdown",
-        "title": "Contractor vs Full-Time Employee: The Real Cost Math Clients Need to See",
-        "description": "Learn how to compare a $95k salaried hire against a freelance retainer by accounting for payroll taxes, benefits, PTO, and overhead.",
-        "tool_slug": "contractor-vs-employee-cost-calculator",
-        "tool_label": "Contractor vs Employee Cost Calculator",
-        "product_slug": "retainer-profit-kit",
-        "sections": [
-            (
-                "Salary Is Only 70% to 75% of Employer Cost",
-                "Once an employer pays payroll taxes, health coverage, retirement match, paid vacation, and onboarding overhead, a $95,000 salary typically costs $122,000–$130,000 per year.",
-            ),
-            (
-                "How Freelancers Win Larger Retainers With ROI Math",
-                "Framing a $2,500/month retainer against the fully loaded cost of a full-time hire helps founders say yes quickly without budget friction.",
-            ),
-            (
-                "Keep Capacity Boundaries Clear",
-                "Define weekly response times and monthly hour caps so you deliver reliable outcomes without acting like an on-call employee.",
-            ),
-        ],
-    },
-    {
-        "slug": "how-many-retainer-clients-to-replace-your-salary",
-        "title": "How Many Monthly Retainer Clients Do You Need to Replace a Full-Time Salary?",
-        "description": "Calculate your exact gross MRR target after taxes and overhead—and see how 3 to 5 retainers create calm freelance income.",
-        "tool_slug": "saas-mrr-freelance-bridge-calculator",
-        "tool_label": "Retainer MRR Salary-Replacement Calculator",
-        "product_slug": "retainer-profit-kit",
-        "sections": [
-            (
-                "Start From Spendable Take-Home Pay, Not Gross Revenue",
-                "If you want $4,500/month take-home after a 25% tax reserve and $500/month in software expenses, you need $6,500/month in gross recurring revenue.",
-            ),
-            (
-                "The 4-Client Sweet Spot",
-                "Four retainers at $1,650–$1,800/month hit $6,600–$7,200 MRR while avoiding both single-client dependency and calendar overload.",
-            ),
-            (
-                "Pair Retainers With a 6-Month Cash Runway",
-                "Predictable recurring retainers plus a healthy tax and emergency reserve let you turn down bad-fit projects.",
+                "Transforma mermas limpias en ingresos",
+                "Los recortes de vegetales y huesos sirven para fondos y caldos base; la fruta madura en pastelería pasa a mermeladas y rellenos.",
             ),
         ],
     },
@@ -198,12 +132,16 @@ class CopywriterSEOAgent(BaseAgent):
     def execute(self, context: dict[str, Any]) -> dict[str, Any]:
         settings = self.load_settings()
         monetization = self.load_monetization()
-        base_url = settings.get("site_base_url", "https://tu-usuario.github.io/solomargin").rstrip("/")
+        base_url = settings.get("site_base_url", "https://freddycotrina590-cmd.github.io/solomargin").rstrip("/")
         products_by_slug = {p["slug"]: p for p in monetization.get("products", [])}
 
         blog_dir = self.dist_dir / "blog"
         blog_dir.mkdir(parents=True, exist_ok=True)
+        for old_blog in blog_dir.glob("*.html"):
+            old_blog.unlink()
+
         artifacts: list[Path] = []
+        og_img = f"{base_url}/assets/og-cover.png" if base_url else ""
 
         # Blog index
         index_cards = []
@@ -211,27 +149,26 @@ class CopywriterSEOAgent(BaseAgent):
             index_cards.append(
                 f"""
                 <article class="card">
-                  <span class="pill">GUIDE</span>
+                  <span class="pill">GUÍA PRÁCTICA</span>
                   <h2 style="margin:10px 0 8px;">{html.escape(art['title'])}</h2>
                   <p style="color:var(--muted);">{html.escape(art['description'])}</p>
-                  <a class="btn btn-secondary" href="{html.escape(art['slug'])}.html">Read Guide &rarr;</a>
+                  <a class="btn btn-secondary" href="{html.escape(art['slug'])}.html">Leer guía &rarr;</a>
                 </article>
                 """
             )
         blog_index_body = f"""
         <section class="hero" style="padding-bottom:16px;">
-          <div class="hero-badge">Free Playbooks &amp; Pricing Guides</div>
-          <h1>SoloMargin Freelance Finance Guides</h1>
-          <p class="lead">Actionable pricing, retainer, and cash-flow frameworks paired with free interactive calculators.</p>
+          <div class="hero-badge">Guías Prácticas de Costeo y Rentabilidad</div>
+          <h1>Guías Gastronómicas de MargenChef</h1>
+          <p class="lead">Fórmulas claras para costear recetas, fijar precios en apps de delivery, cotizar repostería y controlar tu restaurante.</p>
         </section>
         <section class="section"><div class="grid grid-3">{''.join(index_cards)}</div></section>
         """
         blog_index_path = blog_dir / "index.html"
-        og_img = f"{base_url}/assets/og-cover.png" if base_url else ""
         blog_index_path.write_text(
             render_page_shell(
-                "Freelance Pricing & Finance Guides | SoloMargin",
-                "Actionable guides on freelance hourly rates, day rates, discount margins, retainer pricing, tax reserves, and cash runway.",
+                "Guías de Costeo de Recetas, Delivery y Repostería | MargenChef",
+                "Aprende a calcular costos de recetas, merma, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería y Prime Cost.",
                 "../",
                 blog_index_body,
                 canonical_url=f"{base_url}/blog/index.html",
@@ -250,21 +187,21 @@ class CopywriterSEOAgent(BaseAgent):
             )
             checkout_html = render_checkout_buttons(
                 prod,
-                extra_link_html='<a class="btn btn-secondary" href="../store/index.html">View Store</a>',
+                extra_link_html='<a class="btn btn-secondary" href="../store/index.html">Ver Sistemas Excel</a>',
             )
             art_body = f"""
             <article class="section" style="max-width:780px; margin:0 auto;">
-              <span class="pill">SOLOMARGIN GUIDE</span>
+              <span class="pill">GUÍA MARGENCHEF</span>
               <h1>{html.escape(art['title'])}</h1>
               <p class="lead" style="margin-left:0;">{html.escape(art['description'])}</p>
               <div class="card" style="margin-bottom:24px;">
                 {sections_html}
                 <div class="btn-row" style="margin-top:20px;">
-                  <a class="btn btn-primary" href="../tools/{html.escape(art['tool_slug'])}.html">Open Free {html.escape(art['tool_label'])} &rarr;</a>
+                  <a class="btn btn-primary" href="../tools/{html.escape(art['tool_slug'])}.html">Abrir {html.escape(art['tool_label'])} Gratis &rarr;</a>
                 </div>
               </div>
               <div class="upsell-box">
-                <span class="pill">PRO TEMPLATE PACK · ${prod['price_usd']:.0f}</span>
+                <span class="pill">SISTEMA EXCEL PRO · ${prod['price_usd']:.0f} USD</span>
                 <h2 style="margin:8px 0 6px;">{html.escape(prod['name'])}</h2>
                 <p style="color:var(--muted);">{html.escape(prod['short_desc'])}</p>
                 {checkout_html}
@@ -278,12 +215,13 @@ class CopywriterSEOAgent(BaseAgent):
                 "headline": art["title"],
                 "description": art["description"],
                 "mainEntityOfPage": art_canonical,
-                "author": {"@type": "Organization", "name": "SoloMargin"},
+                "inLanguage": "es",
+                "author": {"@type": "Organization", "name": "MargenChef"},
             }
             art_path = blog_dir / f"{art['slug']}.html"
             art_path.write_text(
                 render_page_shell(
-                    f"{art['title']} | SoloMargin",
+                    f"{art['title']} | MargenChef",
                     art["description"],
                     "../",
                     art_body,
@@ -295,7 +233,7 @@ class CopywriterSEOAgent(BaseAgent):
             )
             artifacts.append(art_path)
 
-        # sitemap.xml and robots.txt
+        # sitemap.xml, robots.txt, feed.xml
         urls = [
             f"{base_url}/",
             f"{base_url}/store/index.html",
@@ -324,9 +262,8 @@ class CopywriterSEOAgent(BaseAgent):
         )
         artifacts.append(robots_path)
 
-        # RSS 2.0 feed.xml for search engines, aggregators, and automatic syndication
         pub_rfc2822 = format_datetime(datetime.now(timezone.utc))
-        rss_items: list[str] = []
+        rss_items = []
         for art in ARTICLES:
             link = f"{base_url}/blog/{art['slug']}.html"
             rss_items.append(
@@ -343,22 +280,21 @@ class CopywriterSEOAgent(BaseAgent):
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<rss version="2.0">\n'
             "<channel>\n"
-            "  <title>SoloMargin — Freelance Pricing &amp; Finance Guides</title>\n"
+            "  <title>MargenChef — Guías de Costeo Gastronómico, Delivery y Repostería</title>\n"
             f"  <link>{html.escape(base_url)}/</link>\n"
-            "  <description>Free financial calculators and practical pricing guides for freelancers.</description>\n"
-            "  <language>en-us</language>\n"
+            "  <description>Calculadoras gratuitas y guías prácticas de rentabilidad para restaurantes, dark kitchens y reposterías.</description>\n"
+            "  <language>es</language>\n"
             + "\n".join(rss_items)
             + "\n</channel>\n</rss>\n",
             encoding="utf-8",
         )
         artifacts.append(feed_path)
 
-        # Distribution assets
         artifacts.extend(self._write_distribution_kits(monetization.get("products", []), base_url))
 
         return {
             "status": "ok",
-            "summary": f"{len(ARTICLES)} artículos SEO, sitemap.xml, feed.xml, robots.txt y materiales de distribución generados.",
+            "summary": f"{len(ARTICLES)} guías SEO en español, sitemap.xml, feed.xml y kits LATAM generados.",
             "artifacts": [str(p.relative_to(self.root_dir)) for p in artifacts],
             "metrics": {
                 "articles_published": len(ARTICLES),
@@ -369,23 +305,14 @@ class CopywriterSEOAgent(BaseAgent):
     def _write_distribution_kits(self, products: list[dict[str, Any]], base_url: str) -> list[Path]:
         org_dir = self.distribution_dir / "organic_articles"
         org_dir.mkdir(parents=True, exist_ok=True)
+        for old_md in org_dir.glob("*.md"):
+            old_md.unlink()
+        for old_top in self.distribution_dir.glob("*.md"):
+            old_top.unlink()
+
         written: list[Path] = []
 
-        # 1. Payhip / Gumroad / Crypto listings copy
-        listings = ["# Copy-Paste Store Listings (Payhip / Gumroad / NOWPayments)\n"]
-        for p in products:
-            listings.append(
-                f"## {p['name']} — ${p['price_usd']:.0f} USD\n"
-                f"- **ZIP file to upload:** `products/{p['zip_filename']}`\n"
-                f"- **Short Headline:** {p['short_desc']}\n"
-                f"- **Tags:** freelance, excel template, pricing calculator, solopreneur, business kit\n"
-                f"- **CTA Bullet:** Instant ZIP download. Works in Microsoft Excel and Google Sheets.\n"
-            )
-        listings_path = self.distribution_dir / "gumroad_payhip_listings.md"
-        listings_path.write_text("\n".join(listings), encoding="utf-8")
-        written.append(listings_path)
-
-        # 2. Markdown drafts for Dev.to / Hashnode / Medium
+        # 1. Markdown drafts with canonical_url
         for art in ARTICLES:
             canonical = f"{base_url}/blog/{art['slug']}.html"
             tool_url = f"{base_url}/tools/{art['tool_slug']}.html"
@@ -394,65 +321,80 @@ class CopywriterSEOAgent(BaseAgent):
                 f"title: \"{art['title']}\"",
                 f"description: \"{art['description']}\"",
                 f"canonical_url: {canonical}",
-                "tags: freelancing, productivity, finance, solopreneur",
+                "tags: gastronomia, restaurantes, excel, emprendimiento",
                 "---\n",
                 f"# {art['title']}\n",
                 f"{art['description']}\n",
             ]
             for h, body in art["sections"]:
                 md.append(f"## {h}\n\n{body}\n")
-            md.append(f"Try the free interactive tool here: [{art['tool_label']}]({tool_url})\n")
+            md.append(f"Prueba la calculadora gratuita aquí: [{art['tool_label']}]({tool_url})\n")
             p = org_dir / f"{art['slug']}.md"
             p.write_text("\n".join(md), encoding="utf-8")
             written.append(p)
 
-        # 3. Social educational threads
-        threads = f"""# Educational Social Threads (Value-First, Zero Spam)
+        # 2. Fichas listas para Gumroad Discover y Payhip
+        fichas = ["# Fichas Listas para Gumroad Discover (Tráfico Propio) y Payhip\n"]
+        for p in products:
+            fichas.append(
+                f"## {p['name']} — ${p['price_usd']:.0f} USD\n"
+                f"- **Archivo ZIP:** `products/{p['zip_filename']}`\n"
+                f"- **Portada PNG:** `products/covers/{p['slug']}-cover.png`\n"
+                f"- **Título:** {p['name']}\n"
+                f"- **Descripción para pegar:**\n"
+                f"  {p['short_desc']}\n\n"
+                f"  Incluye archivo `.xlsx` con fórmulas automáticas, gráficos nativos, formato condicional (semáforos) y guías prácticas. "
+                f"Funciona en Microsoft Excel y Google Sheets sin macros. Descarga ZIP inmediata.\n"
+                f"- **Categoría sugerida en Gumroad Discover:** Business & Money -> Spreadsheets / Templates\n"
+                f"- **Tags:** excel restaurante, costeo de recetas, escandallo, reposteria, rappi, pedidosya, plantilla excel\n"
+            )
+        fichas_path = self.distribution_dir / "fichas_gumroad_payhip.md"
+        fichas_path.write_text("\n".join(fichas), encoding="utf-8")
+        written.append(fichas_path)
 
-## Thread 1 (X / LinkedIn) — Why Your Freelance Hourly Rate Is Probably 30% Too Low
-1/ Most freelancers divide their target salary by 2,080 hours. That single mistake quietly costs thousands every year.
-2/ Here is the real formula: (Target Net + Annual Expenses) / (1 - Tax Rate) / (Billable Hours/Week * Working Weeks).
-3/ Remember: only ~25 hrs/week are actually billable. Admin, sales, and calls take the rest.
-4/ We built a free zero-signup calculator to run your numbers in 15 seconds: {base_url}/tools/freelance-hourly-rate-calculator.html
+        # 3. Guiones TikTok / Reels / Pinterest (20-30s)
+        guiones = f"""# 5 Guiones Cortos (TikTok / Instagram Reels / YouTube Shorts / Pinterest)
 
-## Thread 2 (LinkedIn / IndieHackers) — Stopping Scope Creep on Monthly Retainers
-1/ Unlimited monthly retainers sound attractive to clients—and slowly destroy your margin.
-2/ Fix it in 3 steps: cap monthly hours, apply a 5-15% commitment discount, and bill overages at your FULL hourly rate.
-3/ Free retainer calculator here: {base_url}/tools/retainer-pricing-calculator.html
+## Guion 1 — El error de Rappi / PedidosYa (Gancho fuerte)
+- **Texto en pantalla (0-3s):** Si vendes a $10 en tu local y a $12.80 en Rappi, ESTÁS PERDIENDO PLATA.
+- **Guion (3-20s):** La app cobra 28% + IVA sobre el precio FINAL ya subido, más envase. Por eso subir 28% no alcanza. En la calculadora gratis de MargenChef pones tu costo, empaque y app, y te da el precio exacto para no regalar tu margen.
+- **CTA (20-25s):** Enlace gratis en bio (`{base_url}/tools/calculadora-comisiones-rappi-pedidosya-ubereats.html`).
+
+## Guion 2 — Repostería desde casa
+- **Texto en pantalla (0-3s):** ¿Haces tortas y sientes que trabajas gratis?
+- **Guion (3-20s):** Multiplicar ingredientes x3 no cubre caja dorada, gas del horno ni tus 3 horas decorando. Usa nuestra calculadora gratis para cotizar tortas y copiar el mensaje directo a WhatsApp con el 50% de anticipo.
+- **CTA:** `{base_url}/tools/calculadora-precios-pasteleria-reposteria.html`
+
+## Guion 3 — Merma invisible en carnes
+- **Texto en pantalla:** Si compras 1 kg a $11.50 y limpias 20%, NO te costó $11.50.
+- **Guion:** Te costó $14.38 el kilo limpio. Si no ajustas la merma, pierdes margen en cada plato. Calcúlalo gratis en segundos.
+- **CTA:** `{base_url}/tools/calculadora-merma-rendimiento-alimentos.html`
+
+## Guion 4 — Punto de equilibrio diario
+- **Texto en pantalla:** ¿Cuántos platos al día necesitas vender solo para no perder dinero?
+- **Guion:** Alquiler + nómina + servicios dividido entre tu margen de contribución te da tus tickets mínimos diarios exactos.
+- **CTA:** `{base_url}/tools/calculadora-punto-equilibrio-restaurante.html`
+
+## Guion 5 — Pinterest Pin (Alta duración)
+- **Título del Pin:** Calculadora Gratis de Costeo de Recetas y Precios para Repostería / Rappi
+- **Descripción:** Calcula gratis Food Cost %, merma, precios para Rappi/PedidosYa/Uber Eats y cotiza tortas con mano de obra incluida. Descarga también las plantillas Excel Pro con gráficos.
+- **URL destino:** `{base_url}/`
 """
-        threads_path = self.distribution_dir / "social_threads.md"
-        threads_path.write_text(threads.strip() + "\n", encoding="utf-8")
-        written.append(threads_path)
+        guiones_path = self.distribution_dir / "guiones_tiktok_reels_pinterest.md"
+        guiones_path.write_text(guiones.strip() + "\n", encoding="utf-8")
+        written.append(guiones_path)
 
-        # 4. Launch Playbook (ready-to-submit directory & community copy)
-        playbook = f"""# SoloMargin — Playbook de Lanzamiento Gratuito ($0) para Primeras Ventas
+        # 4. Mensajes de aporte real en comunidades sin spam
+        comunidades = f"""# Plantillas de Aporte de Valor (Grupos Facebook / Reddit / LinkedIn / WhatsApp)
 
-URL pública real: {base_url}/
-Tienda Pro: {base_url}/store/index.html
+## Para grupos de Repostería / Pastelería Emprendedora
+"Cuando empecé a costear tortas me di cuenta de que multiplicar los ingredientes por 3 dejaba por fuera la caja, la cinta, el gas y las horas de decoración. Dejo aquí una calculadora gratuita sin registro donde pones esos 4 datos y te arma hasta el mensaje con el 50% de anticipo para WhatsApp: {base_url}/tools/calculadora-precios-pasteleria-reposteria.html"
 
-## 1. Directorios Gratuitos de Herramientas (Product Hunt / BetaList / SaaSHub / AlternativeTo)
-- **Name:** SoloMargin
-- **Tagline (60 chars):** 12 free financial & pricing calculators for freelancers
-- **URL:** {base_url}/
-- **Description:**
-  SoloMargin gives freelancers and solo consultants 12 free, zero-signup financial calculators (Hourly Rate, Upwork/Fiverr/PayPal Fee Gross-Up, Contractor vs Employee Cost, Retainer MRR Bridge, Day Rate vs Salary, 3-Tier Quote Margin, Monthly Retainer, Studio Utilization, Discount Break-Even, Tax Reserve & Runway, Safe-Harbor Quarterly Tax, and Late Invoice Fee + Follow-Up Email Generator). Runs 100% in the browser, with optional $12–$19 formula-driven Excel kits.
-- **Topics:** Freelancing, Finance, Productivity, Spreadsheets, Calculators
-
-## 2. Show HN / IndieHackers Post
-- **Title:** Show IH: 12 free client-side pricing & margin calculators for freelancers (no signup)
-- **Body:**
-  I kept seeing freelancers divide their target salary by 2,080 hours, lose 10%–20% to platform fees, or give 15% discounts without realizing how fast their real profit margin collapses.
-  So I built SoloMargin ({base_url}/) — 12 completely free browser calculators covering hourly rates, Upwork/Fiverr/PayPal gross-up fees, contractor vs employee ROI, retainer MRR targets, 3-tier quotes, utilization capacity, discount break-even, tax reserves, and overdue invoice follow-ups.
-  No login, no email gate. Feedback on the formulas or edge cases is very welcome!
-
-## 3. Publicación de los 8 artículos SEO (Dev.to / Hashnode / Medium)
-Sube cada archivo `.md` de `distribution/organic_articles/` respetando el campo `canonical_url` para que los backlinks fortalezcan tu dominio principal en Google.
-
-## 4. Comunidades de Valor (Reddit / LinkedIn / Grupos Freelance)
-Responde preguntas reales sobre tarifas, retainers o impuestos compartiendo el cálculo paso a paso y enlazando únicamente la calculadora específica que resuelve esa duda (sin spam).
+## Para grupos de Dueños de Restaurantes / Dark Kitchens (Rappi / PedidosYa)
+"Por si a alguien le sirve para ajustar precios en apps de delivery: si la app cobra 28% + IVA sobre el total, no basta con subir 28%. La fórmula real es `(Costo + Utilidad Salón + Empaque) / (1 - Comisión Efectiva)`. Hicimos esta calculadora gratuita para sacarlo en 10 segundos: {base_url}/tools/calculadora-comisiones-rappi-pedidosya-ubereats.html"
 """
-        playbook_path = self.distribution_dir / "launch_playbook.md"
-        playbook_path.write_text(playbook.strip() + "\n", encoding="utf-8")
-        written.append(playbook_path)
+        comunidades_path = self.distribution_dir / "mensajes_comunidades_sin_spam.md"
+        comunidades_path.write_text(comunidades.strip() + "\n", encoding="utf-8")
+        written.append(comunidades_path)
 
         return written

@@ -1,4 +1,4 @@
-"""HTML/CSS/JS templates for SoloMargin public static website, 8 interactive tools, SEO & CRO."""
+"""Plantillas HTML/CSS/JS en español para MargenChef: 8 calculadoras gastronómicas, tienda Pro, SEO y CRO."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ a:hover { text-decoration: underline; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 header.site-header {
   border-bottom: 1px solid rgba(148,163,184,0.18);
-  background: rgba(11,17,32,0.88);
+  background: rgba(11,17,32,0.90);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
@@ -49,9 +49,18 @@ header.site-header {
 }
 .brand { font-weight: 800; font-size: 1.25rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
 .brand span.dot { width: 10px; height: 10px; border-radius: 999px; background: var(--primary); display: inline-block; }
-nav.nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+nav.nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 nav.nav-links a { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
 nav.nav-links a:hover { color: var(--text); text-decoration: none; }
+.currency-select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -72,7 +81,7 @@ nav.nav-links a:hover { color: var(--text); text-decoration: none; }
 .btn-crypto { background: #1e1b4b; color: #c7d2fe; border-color: #4f46e5; }
 .btn-paypal { background: #0284c7; color: #ffffff; border-color: #38bdf8; }
 .btn-paypal:hover { background: #0369a1; }
-.hero { padding: 56px 0 36px; text-align: center; }
+.hero { padding: 54px 0 34px; text-align: center; }
 .hero-badge {
   display: inline-block;
   padding: 6px 14px;
@@ -84,11 +93,10 @@ nav.nav-links a:hover { color: var(--text); text-decoration: none; }
   font-weight: 600;
   margin-bottom: 16px;
 }
-h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
-.lead { color: var(--muted); max-width: 720px; margin: 0 auto 28px; font-size: 1.1rem; }
+h1 { font-size: clamp(1.95rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 16px; }
+.lead { color: var(--muted); max-width: 740px; margin: 0 auto 28px; font-size: 1.08rem; }
 .grid { display: grid; gap: 20px; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .card {
   background: rgba(17,24,39,0.92);
   border: 1px solid rgba(148,163,184,0.18);
@@ -114,7 +122,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
   color: #7dd3fc;
 }
 .trust-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
-.section { padding: 36px 0; }
+.section { padding: 34px 0; }
 .calc-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: start; }
 @media (max-width: 860px) { .calc-layout { grid-template-columns: 1fr; } }
 .field { margin-bottom: 16px; }
@@ -136,7 +144,7 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
   margin-bottom: 12px;
 }
 .metric-label { font-size: 0.85rem; color: var(--muted); }
-.metric-val { font-size: 1.65rem; font-weight: 800; color: #6ee7b7; }
+.metric-val { font-size: 1.6rem; font-weight: 800; color: #6ee7b7; }
 .upsell-box {
   margin-top: 24px;
   border: 1px solid rgba(16,185,129,0.45);
@@ -192,13 +200,6 @@ h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
   font-size: 0.88rem;
   color: #e2e8f0;
 }
-footer.site-footer {
-  border-top: 1px solid rgba(148,163,184,0.16);
-  margin-top: 48px;
-  padding: 28px 0 88px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
 .excel-preview {
   width: 100%;
   border-collapse: collapse;
@@ -240,12 +241,19 @@ footer.site-footer {
   cursor: pointer;
   padding: 2px 6px;
 }
+footer.site-footer {
+  border-top: 1px solid rgba(148,163,184,0.16);
+  margin-top: 48px;
+  padding: 28px 0 88px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
 """
 
 EXCEL_WORKBOOK_TABS = [
-    ("Freelance Pricing OS", "Rate Calculator, 3-Tier Quote Builder, Annual Profit Planner", "Break-even rate, margin buffer, 3-tier quote anchors, quarterly net"),
-    ("Retainer Profit Kit", "Retainer Tier Designer, Scope-Creep Impact, Client Profitability", "10h/20h/35h margins, effective rate erosion, annualized overage value"),
-    ("Tax & Runway Tracker", "Monthly Ledger, Quarterly Tax Estimator, 12-Month Runway", "Pre-tax net, 25% tax transfer, 6-month emergency fund surplus/gap"),
+    ("Sistema de Costeo de Recetas PRO ($15)", "Dashboard_Rentabilidad, Base_Insumos, Escandallo_Recetas, Precios_Delivery_Apps, Ingenieria_Menu", "2 gráficos nativos, INDEX/MATCH automático, semáforo Food Cost y precios Rappi/PedidosYa/UberEats"),
+    ("Kit de Rentabilidad para Repostería ($12)", "Dashboard_Pedidos, Insumos_Reposteria, Cotizador_Tortas_Postres, Agenda_Pedidos_Cobros", "1 gráfico nativo, costo por gramo con merma, mano de obra + horno, precio mayorista y saldo de anticipos"),
+    ("Control Financiero Gastronómico PRO ($17)", "Dashboard_Financiero, Punto_Equilibrio, Flujo_Caja_12M, Registro_Compras", "2 gráficos nativos, alerta Prime Cost <=60%, tickets mínimos diarios y compras consolidadas con SUMIF"),
 ]
 
 
@@ -264,8 +272,33 @@ def build_app_js(products: list[dict[str, Any]]) -> str:
         }
         for p in products
     }
-    catalog_json = json.dumps(catalog_map, indent=2)
-    return f"""window.SOLOMARGIN_CATALOG = {catalog_json};
+    catalog_json = json.dumps(catalog_map, indent=2, ensure_ascii=False)
+    return f"""window.MARGENCHEF_CATALOG = {catalog_json};
+
+function getCurrencySymbol() {{
+  try {{
+    return localStorage.getItem("margenchef_currency") || "$";
+  }} catch (e) {{
+    return "$";
+  }}
+}}
+
+function setCurrencySymbol(sym) {{
+  try {{
+    localStorage.setItem("margenchef_currency", sym);
+  }} catch (e) {{}}
+  document.querySelectorAll(".currency-sym").forEach(el => (el.textContent = sym));
+  if (typeof window.recalcActiveTool === "function") {{
+    window.recalcActiveTool();
+  }}
+}}
+
+document.addEventListener("DOMContentLoaded", () => {{
+  const sym = getCurrencySymbol();
+  const sel = document.getElementById("global-currency");
+  if (sel) sel.value = sym;
+  document.querySelectorAll(".currency-sym").forEach(el => (el.textContent = sym));
+}});
 
 function isValidExternalUrl(url) {{
   if (!url) return false;
@@ -274,7 +307,7 @@ function isValidExternalUrl(url) {{
 }}
 
 function openCheckout(slug, channel) {{
-  const product = (window.SOLOMARGIN_CATALOG || {{}})[slug];
+  const product = (window.MARGENCHEF_CATALOG || {{}})[slug];
   if (!product) return;
   const targetUrl = channel === "crypto" ? product.crypto_checkout_url : product.paypal_checkout_url;
   if (isValidExternalUrl(targetUrl)) {{
@@ -283,9 +316,9 @@ function openCheckout(slug, channel) {{
   }}
   const modal = document.getElementById("checkout-modal");
   if (!modal) return;
-  document.getElementById("modal-product-title").textContent = product.name + " ($" + product.price_usd + ")";
+  document.getElementById("modal-product-title").textContent = product.name + " ($" + product.price_usd + " USD)";
   document.getElementById("modal-channel-label").textContent =
-    channel === "crypto" ? "Cryptocurrency (USDT / BTC / ETH)" : "PayPal / Card (via Payhip)";
+    channel === "crypto" ? "Criptomonedas (USDT / BTC / ETH)" : "PayPal o Tarjeta (vía Payhip)";
   modal.classList.add("open");
 }}
 
@@ -302,16 +335,11 @@ function copyTextById(elementId, btnEl) {{
     navigator.clipboard.writeText(text).then(() => {{
       if (btnEl) {{
         const prev = btnEl.textContent;
-        btnEl.textContent = "Copied!";
+        btnEl.textContent = "¡Copiado!";
         setTimeout(() => (btnEl.textContent = prev), 1500);
       }}
     }});
   }}
-}}
-
-function fmtUSD(num) {{
-  if (!isFinite(num)) return "$0.00";
-  return "$" + num.toLocaleString("en-US", {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});
 }}
 
 function copyCurrentUrl(btnEl) {{
@@ -319,11 +347,17 @@ function copyCurrentUrl(btnEl) {{
     navigator.clipboard.writeText(window.location.href).then(() => {{
       if (btnEl) {{
         const prev = btnEl.textContent;
-        btnEl.textContent = "Link Copied!";
+        btnEl.textContent = "¡Enlace copiado!";
         setTimeout(() => (btnEl.textContent = prev), 1500);
       }}
     }});
   }}
+}}
+
+function fmtMoney(num) {{
+  const sym = getCurrencySymbol();
+  if (!isFinite(num)) return sym + "0.00";
+  return sym + num.toLocaleString("en-US", {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});
 }}
 """
 
@@ -350,7 +384,7 @@ def render_page_shell(
         else ""
     )
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -358,6 +392,7 @@ def render_page_shell(
   <meta name="description" content="{esc_desc}" />
   {canonical_tag}
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
   <meta property="og:title" content="{esc_title}" />
   <meta property="og:description" content="{esc_desc}" />
   {og_url_tag}
@@ -372,12 +407,19 @@ def render_page_shell(
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="{root_prefix}index.html"><span class="dot"></span>SoloMargin</a>
+      <a class="brand" href="{root_prefix}index.html"><span class="dot"></span>MargenChef</a>
       <nav class="nav-links">
-        <a href="{root_prefix}index.html#tools">Free Tools</a>
-        <a href="{root_prefix}store/index.html">Pro Kits</a>
-        <a href="{root_prefix}blog/index.html">Guides</a>
-        <a class="btn btn-primary" href="{root_prefix}store/index.html">Get Pro Templates</a>
+        <a href="{root_prefix}index.html#herramientas">Calculadoras Gratis</a>
+        <a href="{root_prefix}store/index.html">Plantillas Excel Pro</a>
+        <a href="{root_prefix}blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="{root_prefix}store/index.html">Ver Sistemas Excel</a>
       </nav>
     </div>
   </header>
@@ -388,21 +430,21 @@ def render_page_shell(
 
   <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
     <div class="modal-card">
-      <h3 id="modal-product-title">Pro Kit Checkout</h3>
-      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
       <div class="notice">
-        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
       </div>
       <div class="btn-row" style="margin-top: 16px;">
-        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
       </div>
     </div>
   </div>
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
-      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
     </div>
   </footer>
   <script src="{root_prefix}assets/app.js"></script>
@@ -413,7 +455,7 @@ def render_page_shell(
 
 
 def render_checkout_buttons(product: dict[str, Any], extra_link_html: str = "") -> str:
-    """Render clean CRO checkout buttons, showing Crypto only when an active crypto URL is configured."""
+    """Botones CRO limpios en español: muestra Cripto solo cuando tiene enlace real configurado."""
     slug = html.escape(product["slug"])
     price = product["price_usd"]
     paypal_url = product.get("paypal_checkout_url", "")
@@ -422,22 +464,22 @@ def render_checkout_buttons(product: dict[str, Any], extra_link_html: str = "") 
     buttons: list[str] = []
     if _is_valid_external_url(paypal_url):
         buttons.append(
-            f'<button class="btn btn-paypal" type="button" onclick="openCheckout(\'{slug}\', \'paypal\')">Buy Now — PayPal or Card (${price:.0f})</button>'
+            f'<button class="btn btn-paypal" type="button" onclick="openCheckout(\'{slug}\', \'paypal\')">Comprar ahora — PayPal o Tarjeta (${price:.0f} USD)</button>'
         )
     if _is_valid_external_url(crypto_url):
         buttons.append(
-            f'<button class="btn btn-crypto" type="button" onclick="openCheckout(\'{slug}\', \'crypto\')">Pay with Crypto (${price:.0f})</button>'
+            f'<button class="btn btn-crypto" type="button" onclick="openCheckout(\'{slug}\', \'crypto\')">Pagar con Cripto (${price:.0f} USD)</button>'
         )
     if not buttons:
         buttons.append(
-            f'<button class="btn btn-paypal" type="button" onclick="openCheckout(\'{slug}\', \'paypal\')">Buy Now (${price:.0f})</button>'
+            f'<button class="btn btn-paypal" type="button" onclick="openCheckout(\'{slug}\', \'paypal\')">Comprar ahora (${price:.0f} USD)</button>'
         )
     if extra_link_html:
         buttons.append(extra_link_html)
 
     return (
         f'<div class="btn-row">{"".join(buttons)}</div>'
-        '<div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>'
+        '<div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>'
     )
 
 
@@ -447,11 +489,11 @@ def render_upsell_card(product: dict[str, Any], headline: str, root_prefix: str 
     price = product["price_usd"]
     btns = render_checkout_buttons(
         product,
-        extra_link_html=f'<a class="btn btn-secondary" href="{root_prefix}store/index.html">See what\'s inside</a>',
+        extra_link_html=f'<a class="btn btn-secondary" href="{root_prefix}store/index.html">Ver qué incluye</a>',
     )
     return f"""
     <div class="upsell-box">
-      <span class="pill">PRO DOWNLOADABLE KIT · ${price:.0f}</span>
+      <span class="pill">SISTEMA EXCEL PRO · ${price:.0f} USD</span>
       <h2 style="margin: 10px 0 6px;">{html.escape(headline)}</h2>
       <p style="color: var(--muted); margin: 0 0 12px;"><strong>{name}:</strong> {desc}</p>
       {btns}
@@ -475,11 +517,11 @@ def render_faq_and_links(
     section = f"""
     <section class="section">
       <div class="card">
-        <h2>How This Formula Works &amp; Frequently Asked Questions</h2>
+        <h2>Cómo funciona la fórmula y preguntas frecuentes</h2>
         <p style="color:#cbd5e1;">{html.escape(formula_text)}</p>
         {faq_html}
         <div style="margin-top:20px;">
-          <strong style="font-size:0.9rem; color:var(--muted);">Related Free Calculators:</strong>
+          <strong style="font-size:0.9rem; color:var(--muted);">Otras calculadoras gratuitas:</strong>
           <div class="btn-row">{rel_html}</div>
         </div>
       </div>
@@ -510,10 +552,10 @@ def render_home_page(
         tool_cards.append(
             f"""
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
+              <span class="pill">CALCULADORA GRATIS</span>
               <h3 style="margin:10px 0 8px;">{html.escape(opp['title'])}</h3>
               <p style="color:var(--muted); font-size:0.95rem;">{html.escape(opp['conversion_angle'])}</p>
-              <a class="btn btn-secondary" href="tools/{html.escape(opp['tool_slug'])}.html">Launch Calculator &rarr;</a>
+              <a class="btn btn-secondary" href="tools/{html.escape(opp['tool_slug'])}.html">Abrir calculadora &rarr;</a>
             </div>
             """
         )
@@ -526,10 +568,10 @@ def render_home_page(
         product_cards.append(
             f"""
             <div class="card">
-              <img class="cover-img" src="assets/covers/{slug}-cover.png" alt="{html.escape(prod['name'])} cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">{html.escape(prod.get('badge', 'PRO KIT'))}</span>
+              <img class="cover-img" src="assets/covers/{slug}-cover.png" alt="Portada {html.escape(prod['name'])}" width="1200" height="800" loading="lazy" />
+              <span class="pill">{html.escape(prod.get('badge', 'KIT PRO'))}</span>
               <h3 style="margin:10px 0 6px;">{html.escape(prod['name'])}</h3>
-              <div class="price-tag">${price:.0f}</div>
+              <div class="price-tag">${price:.0f} <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD</span></div>
               <p style="color:var(--muted); font-size:0.95rem;">{html.escape(prod['short_desc'])}</p>
               {btns}
             </div>
@@ -538,36 +580,36 @@ def render_home_page(
 
     body = f"""
     <section class="hero">
-      <div class="hero-badge">12 Free Client-Side Calculators · Instant Pro Excel Kits</div>
-      <h1>Price Your Freelance Work With Real Margin</h1>
-      <p class="lead">Stop guessing hourly rates, losing money to platform fees, or underpricing discounts. Run your numbers free in seconds, or grab our ready-to-use Excel &amp; template systems.</p>
+      <div class="hero-badge">8 Calculadoras Gratis en Español · Sistemas Excel Pro con Gráficos</div>
+      <h1>Costea tus Recetas, Delivery y Repostería Sin Perder Dinero</h1>
+      <p class="lead">Deja de calcular tus precios a ojo o regalar tu margen a Rappi, PedidosYa y Uber Eats. Usa nuestras 8 calculadoras gratuitas o descarga nuestros sistemas Excel listos para usar.</p>
       <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="#tools">Try 12 Free Calculators</a>
-        <a class="btn btn-secondary" href="store/index.html">Browse Pro Kits ($12–$19)</a>
+        <a class="btn btn-primary" href="#herramientas">Probar 8 Calculadoras Gratis</a>
+        <a class="btn btn-secondary" href="store/index.html">Ver Sistemas Excel Pro ($12–$17 USD)</a>
       </div>
     </section>
 
-    <section id="tools" class="section">
-      <h2>12 Free Financial Calculators for Freelancers</h2>
+    <section id="herramientas" class="section">
+      <h2>8 Calculadoras Gratuitas para Negocios Gastronómicos</h2>
       <div class="grid grid-3">{''.join(tool_cards)}</div>
     </section>
 
     <section class="section">
-      <h2>Pro Downloadable Systems (Instant ZIP)</h2>
+      <h2>Sistemas Excel Pro Descargables (Con Gráficos y Fórmulas)</h2>
       <div class="grid grid-3">{''.join(product_cards)}</div>
     </section>
 
     <section class="section card">
-      <h2>Learn the Exact Pricing &amp; Margin Formulas</h2>
-      <p style="color:var(--muted);">Read our step-by-step playbooks on hourly rates, platform fees, day-rate comparisons, discounts, retainers, and cash runway.</p>
-      <a class="btn btn-secondary" href="blog/index.html">Read Freelance Finance Guides &rarr;</a>
+      <h2>Guías Prácticas de Costeo y Rentabilidad</h2>
+      <p style="color:var(--muted);">Aprende paso a paso a calcular escandallos con merma, fijar precios en apps de delivery, cotizar tortas y controlar tu Prime Cost.</p>
+      <a class="btn btn-secondary" href="blog/index.html">Leer Guías de MargenChef &rarr;</a>
     </section>
     """
     canonical = f"{base_url}/" if base_url else ""
     og_img = f"{base_url}/assets/og-cover.png" if base_url else ""
     return render_page_shell(
-        title="SoloMargin — 12 Free Freelance Pricing Calculators & Pro Excel Kits",
-        description="12 free freelance hourly rate, Upwork/PayPal fee, day rate vs salary, discount break-even, retainer pricing, utilization, tax runway, and late invoice calculators plus Excel business kits.",
+        title="MargenChef — Calculadoras Gratis de Costeo de Recetas, Delivery y Repostería",
+        description="Calculadoras gratis de escandallo y costo de recetas, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería, merma y punto de equilibrio para restaurantes.",
         root_prefix="",
         body_html=body,
         canonical_url=canonical,
@@ -591,12 +633,12 @@ def render_store_page(
         cards.append(
             f"""
             <div class="card">
-              <img class="cover-img" src="../assets/covers/{html.escape(slug)}-cover.png" alt="{html.escape(prod['name'])} cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">{html.escape(prod.get('badge', 'PRO KIT'))}</span>
+              <img class="cover-img" src="../assets/covers/{html.escape(slug)}-cover.png" alt="Portada {html.escape(prod['name'])}" width="1200" height="800" loading="lazy" />
+              <span class="pill">{html.escape(prod.get('badge', 'KIT PRO'))}</span>
               <h2 style="margin:10px 0 4px;">{html.escape(prod['name'])}</h2>
-              <div class="price-tag">${price:.0f} <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">one-time · lifetime updates</span></div>
+              <div class="price-tag">${price:.0f} <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD · pago único de por vida</span></div>
               <p style="color:var(--muted);">{html.escape(prod['short_desc'])}</p>
-              <strong style="font-size:0.9rem;">Included inside <code>{html.escape(prod['zip_filename'])}</code>:</strong>
+              <strong style="font-size:0.9rem;">Contenido incluido en <code>{html.escape(prod['zip_filename'])}</code>:</strong>
               <ul style="color:#cbd5e1; font-size:0.9rem;">{files_li}</ul>
               {btns}
             </div>
@@ -625,42 +667,41 @@ def render_store_page(
 
     body = f"""
     <section class="hero" style="padding-bottom:16px;">
-      <div class="hero-badge">Instant Digital Download · Works in Excel &amp; Google Sheets</div>
-      <h1>SoloMargin Pro Business Kits</h1>
-      <p class="lead">Formula-driven Excel workbooks, client proposal templates, and email scripts built to pay for themselves on your very next client quote.</p>
+      <div class="hero-badge">Descarga Inmediata · Excel (.xlsx) con Gráficos Nativos y Sin Macros</div>
+      <h1>Sistemas Excel Pro de MargenChef</h1>
+      <p class="lead">Hojas profesionales listas para restaurantes, dark kitchens, cafeterías y reposterías. Solo llenas las celdas azules y los gráficos, semáforos y precios de delivery se calculan solos.</p>
     </section>
     <section class="section">
       <div class="grid grid-3">{''.join(cards)}</div>
     </section>
     <section class="section">
       <div class="card">
-        <h2>Inside the Excel Workbooks</h2>
-        <p style="color:var(--muted);">Every kit includes pre-linked sheets with color-coded input cells, live Excel formulas, and zero macros required.</p>
+        <h2>Qué hay dentro de cada libro Excel</h2>
+        <p style="color:var(--muted);">Todos los archivos funcionan en Microsoft Excel y Google Sheets sin macros ni instalaciones raras.</p>
         <table class="table-list">
-          <thead><tr><th>Pro Kit</th><th>Included Excel Tabs</th><th>Automated Formulas</th></tr></thead>
+          <thead><tr><th>Sistema Pro</th><th>Pestañas Conectadas</th><th>Automatización Incluida</th></tr></thead>
           <tbody>{tab_rows}</tbody>
         </table>
-        <h3 style="margin-top:22px;">Preview Inside the Excel Workbook (Blue = Edit, Green = Live Formula)</h3>
+        <h3 style="margin-top:22px;">Vista previa real de fórmulas (Azul = Editable, Verde = Automático)</h3>
         <table class="excel-preview">
-          <thead><tr><th>Cell</th><th>Parameter / Formula</th><th>Sample Value / Formula</th></tr></thead>
+          <thead><tr><th>Celda</th><th>Concepto / Escandallo</th><th>Valor / Fórmula Real</th></tr></thead>
           <tbody>
-            <tr><td>B4</td><td>Target Annual Net Income ($)</td><td class="excel-cell-in">$85,000.00</td></tr>
-            <tr><td>B6</td><td>Effective Tax Rate (%)</td><td class="excel-cell-in">25.0%</td></tr>
-            <tr><td>B10</td><td>Annual Gross Revenue Needed ($)</td><td class="excel-cell-out">=IFERROR((B4+(B5*12))/(1-B6),0)</td></tr>
-            <tr><td>B13</td><td>Recommended Hourly Rate ($)</td><td class="excel-cell-out">=B12*(1+B9)</td></tr>
+            <tr><td>Base_Insumos!G4</td><td>Costo real por gramo neto con 12% merma</td><td class="excel-cell-out">=IFERROR(C4/(D4*(1-F4)),0)</td></tr>
+            <tr><td>Escandallo_Recetas!E4</td><td>Costo automático desde Base_Insumos</td><td class="excel-cell-out">=IFERROR(INDEX(Base_Insumos!$G$4:$G$21,MATCH(B4,...))*C4+D4,0)</td></tr>
+            <tr><td>Precios_Delivery_Apps!D9</td><td>Precio mínimo en Rappi sin perder utilidad</td><td class="excel-cell-out">=IFERROR((Costo+Utilidad+Empaque)/(1-(Comision*(1+IVA))),0)</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section class="section">
       <div class="card">
-        <h2>Free Web Calculator vs. Pro Excel Kit</h2>
+        <h2>Calculadora Web Gratis vs. Sistema Excel Pro</h2>
         <table class="table-list">
-          <thead><tr><th>Capability</th><th>Free Calculators</th><th>Pro Excel Kits ($12–$19)</th></tr></thead>
+          <thead><tr><th>Característica</th><th>Calculadoras Web Gratis</th><th>Sistemas Excel Pro ($12–$17)</th></tr></thead>
           <tbody>
-            <tr><td>Quick single-scenario calculation</td><td>Included</td><td>Included</td></tr>
-            <tr><td>Save client-by-client history &amp; multi-tab links</td><td style="color:var(--muted);">Session only</td><td style="color:#6ee7b7;">Full Excel + Google Sheets</td></tr>
-            <tr><td>Client proposal, change order &amp; rate-increase scripts</td><td style="color:var(--muted);">—</td><td style="color:#6ee7b7;">Included (.md templates)</td></tr>
+            <tr><td>Cálculo rápido de 1 receta o plato</td><td>Incluido</td><td>Incluido</td></tr>
+            <tr><td>Catálogo maestro de insumos con merma y recetas vinculadas</td><td style="color:var(--muted);">No guarda historial</td><td style="color:#6ee7b7;">Todo conectado automáticamente</td></tr>
+            <tr><td>Gráficos nativos, semáforos de alerta y flujo de 12 meses</td><td style="color:var(--muted);">—</td><td style="color:#6ee7b7;">Incluido + plantillas PDF/MD</td></tr>
           </tbody>
         </table>
       </div>
@@ -669,8 +710,8 @@ def render_store_page(
     canonical = f"{base_url}/store/index.html" if base_url else ""
     og_img = f"{base_url}/assets/og-cover.png" if base_url else ""
     return render_page_shell(
-        title="Pro Freelance Excel Kits & Templates | SoloMargin Store",
-        description="Download formula-driven freelance pricing, retainer profit, and tax runway Excel kits. Instant ZIP delivery via PayPal & Card checkout.",
+        title="Plantillas Excel Pro para Restaurantes, Delivery y Repostería | MargenChef",
+        description="Descarga sistemas Excel con gráficos y fórmulas reales para costeo de recetas, precios en Rappi/PedidosYa/Uber Eats, repostería y control financiero.",
         root_prefix="../",
         body_html=body,
         canonical_url=canonical,
@@ -689,25 +730,21 @@ def _tool_shell(
     faqs: list[tuple[str, str]],
     related: list[tuple[str, str]],
     base_url: str,
-    upsell_product: dict[str, Any] | None = None,
+    upsell_product: dict[str, Any],
 ) -> str:
     faq_section, faq_schema = render_faq_and_links(formula_text, faqs, related)
-    if upsell_product:
-        p_slug = html.escape(upsell_product["slug"])
-        p_name = html.escape(upsell_product["name"])
-        p_price = upsell_product["price_usd"]
-        cta_btn = f'<button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout(\'{p_slug}\', \'paypal\')">Get Pro Kit (${p_price:.0f})</button>'
-        cta_label = f"<strong>Save this system in Excel:</strong> {p_name} (${p_price:.0f})"
-    else:
-        cta_btn = '<a class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" href="../store/index.html">Browse Pro Excel Kits ($12–$19)</a>'
-        cta_label = "<strong>Upgrade to Excel + Templates:</strong> Save every client quote &amp; tax ledger"
+    p_slug = html.escape(upsell_product["slug"])
+    p_name = html.escape(upsell_product["name"])
+    p_price = upsell_product["price_usd"]
     sticky_html = f"""
     <div id="sticky-cta" class="sticky-cta">
-      <div style="font-size:0.9rem;">{cta_label}</div>
+      <div style="font-size:0.9rem;">
+        <strong>Lleva esto a Excel automático:</strong> {p_name} (${p_price:.0f} USD)
+      </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Copy Calculator Link</button>
-        {cta_btn}
-        <button class="sticky-close" type="button" aria-label="Close" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Compartir calculadora</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('{p_slug}', 'paypal')">Descargar Excel (${p_price:.0f})</button>
+        <button class="sticky-close" type="button" aria-label="Cerrar" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
       </div>
     </div>
     """
@@ -719,6 +756,7 @@ def _tool_shell(
         "name": title.split("|")[0].strip(),
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Any",
+        "inLanguage": "es",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     }
     return render_page_shell(
@@ -737,816 +775,566 @@ def render_tool_pages(
     products_by_slug: dict[str, dict[str, Any]],
     base_url: str = "",
 ) -> dict[str, str]:
-    """Return mapping of tool_slug -> full HTML content for all 8 calculators."""
+    """Devuelve el mapa tool_slug -> HTML completo para las 8 calculadoras de MargenChef."""
     pages: dict[str, str] = {}
-    p1 = products_by_slug["freelance-pricing-os"]
-    p2 = products_by_slug["retainer-profit-kit"]
-    p3 = products_by_slug["solopreneur-tax-runway"]
+    p_rec = products_by_slug["sistema-costeo-recetas-pro"]
+    p_rep = products_by_slug["kit-rentabilidad-reposteria"]
+    p_fin = products_by_slug["control-financiero-restaurante"]
 
-    # 1. Freelance Hourly Rate Calculator
+    # 1. Calculadora de Costo de Receta y Precio de Venta
     body1 = f"""
     <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Freelance Hourly Rate Calculator</h1>
-      <p class="lead" style="margin-left:0;">Calculate your true minimum break-even rate and recommended rate after taxes, expenses, and non-billable time.</p>
+      <span class="pill">CALCULADORA GRATIS</span>
+      <h1>Calculadora de Costo de Receta y Precio de Venta</h1>
+      <p class="lead" style="margin-left:0;">Ingresa el costo de tus ingredientes, merma promedio, empaque y margen objetivo para saber exactamente cuánto cobrar por porción.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="hr-income">Target Annual Take-Home Income ($)</label><input id="hr-income" type="number" value="85000" min="0" oninput="calcHourly()"></div>
-          <div class="field"><label for="hr-exp">Monthly Business Expenses ($)</label><input id="hr-exp" type="number" value="650" min="0" oninput="calcHourly()"></div>
-          <div class="field"><label for="hr-tax">Estimated Tax Rate (%)</label><input id="hr-tax" type="number" value="25" min="0" max="70" oninput="calcHourly()"></div>
-          <div class="field"><label for="hr-weeks">Working Weeks per Year</label><input id="hr-weeks" type="number" value="48" min="1" max="52" oninput="calcHourly()"></div>
-          <div class="field"><label for="hr-hours">Billable Hours per Week</label><input id="hr-hours" type="number" value="25" min="1" max="80" oninput="calcHourly()"></div>
-          <div class="field"><label for="hr-margin">Profit &amp; Risk Buffer (%)</label><input id="hr-margin" type="number" value="15" min="0" max="100" oninput="calcHourly()"></div>
+          <div class="field"><label for="rc-ing">Costo Total de Ingredientes de la Receta (<span class="currency-sym">$</span>)</label><input id="rc-ing" type="number" value="18.50" min="0" step="0.1" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-merma">Merma y Desperdicio Promedio (%)</label><input id="rc-merma" type="number" value="10" min="0" max="60" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-emp">Empaque / Guarnición por Porción (<span class="currency-sym">$</span>)</label><input id="rc-emp" type="number" value="0.65" min="0" step="0.05" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-porc">Porciones que Rinde la Receta</label><input id="rc-porc" type="number" value="6" min="1" oninput="calcReceta()"></div>
+          <div class="field"><label for="rc-fc">Food Cost Objetivo (%) (Recomendado: 28%–32%)</label><input id="rc-fc" type="number" value="30" min="10" max="80" oninput="calcReceta()"></div>
         </div>
         <div>
-          <div class="card" id="hr-summary">
-            <div class="metric-box"><div class="metric-label">Recommended Hourly Rate</div><div class="metric-val" id="out-rec-hr">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Minimum Break-Even Floor</div><div class="metric-val" id="out-min-hr" style="color:#38bdf8;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Recommended Day Rate (8h)</div><div class="metric-val" id="out-day">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Annual Gross Revenue Target</div><div class="metric-val" id="out-gross" style="font-size:1.3rem;">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('hr-summary', this)">Copy Rate Breakdown</button>
+          <div class="card" id="rc-summary">
+            <div class="metric-box"><div class="metric-label">Costo Real por Porción (con merma y empaque)</div><div class="metric-val" id="rc-cost" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Precio de Venta Sugerido en Salón</div><div class="metric-val" id="rc-pvp">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Utilidad Bruta por Plato</div><div class="metric-val" id="rc-util">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Diagnóstico de Rentabilidad</div><div class="metric-val" id="rc-diag" style="font-size:1.2rem;">—</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('rc-summary', this)">Copiar Escandallo</button>
           </div>
-          {render_upsell_card(p1, "Turn This Rate Into Winning Client Proposals")}
+          {render_upsell_card(p_rec, "Costea Todas tus Recetas Automáticamente en Excel")}
         </div>
       </div>
     </section>
     """
     script1 = """<script>
-    function calcHourly() {
-      const net = parseFloat(document.getElementById('hr-income').value) || 0;
-      const exp = parseFloat(document.getElementById('hr-exp').value) || 0;
-      const tax = Math.min(0.85, (parseFloat(document.getElementById('hr-tax').value) || 0) / 100);
-      const weeks = Math.max(1, parseFloat(document.getElementById('hr-weeks').value) || 1);
-      const hrs = Math.max(1, parseFloat(document.getElementById('hr-hours').value) || 1);
-      const margin = (parseFloat(document.getElementById('hr-margin').value) || 0) / 100;
-      const gross = (net + exp * 12) / (1 - tax);
-      const billableHours = weeks * hrs;
-      const minHr = gross / billableHours;
-      const recHr = minHr * (1 + margin);
-      document.getElementById('out-min-hr').textContent = fmtUSD(minHr) + '/hr';
-      document.getElementById('out-rec-hr').textContent = fmtUSD(recHr) + '/hr';
-      document.getElementById('out-day').textContent = fmtUSD(recHr * 8);
-      document.getElementById('out-gross').textContent = fmtUSD(gross);
+    function calcReceta() {
+      const ing = parseFloat(document.getElementById('rc-ing').value) || 0;
+      const merma = Math.min(0.85, (parseFloat(document.getElementById('rc-merma').value) || 0) / 100);
+      const emp = parseFloat(document.getElementById('rc-emp').value) || 0;
+      const porc = Math.max(1, parseFloat(document.getElementById('rc-porc').value) || 1);
+      const fc = Math.max(0.05, Math.min(0.95, (parseFloat(document.getElementById('rc-fc').value) || 30) / 100));
+      const realIng = ing / (1 - merma);
+      const costPorc = (realIng / porc) + emp;
+      const pvp = costPorc / fc;
+      const util = pvp - costPorc;
+      document.getElementById('rc-cost').textContent = fmtMoney(costPorc);
+      document.getElementById('rc-pvp').textContent = fmtMoney(pvp);
+      document.getElementById('rc-util').textContent = fmtMoney(util);
+      const diag = fc <= 0.30 ? 'RENTABLE (<= 30% Food Cost)' : (fc <= 0.35 ? 'ACEPTABLE (31% - 35%)' : 'MARGEN AJUSTADO (> 35%)');
+      document.getElementById('rc-diag').textContent = diag;
     }
-    calcHourly();
+    window.recalcActiveTool = calcReceta;
+    calcReceta();
     </script>"""
-    pages["freelance-hourly-rate-calculator"] = _tool_shell(
-        "freelance-hourly-rate-calculator",
-        "Freelance Hourly Rate Calculator (Free) | SoloMargin",
-        "Calculate your break-even and recommended freelance hourly and day rate after taxes, business expenses, and vacation weeks.",
+    pages["calculadora-costo-receta-precio-venta"] = _tool_shell(
+        "calculadora-costo-receta-precio-venta",
+        "Calculadora de Costo de Receta y Precio de Venta Gratis | MargenChef",
+        "Calcula gratis el costo por porción con merma, el porcentaje de Food Cost y el precio ideal de venta de tus recetas y platos.",
         body1,
         script1,
-        "Break-even Hourly Rate = ((Target Annual Net + Annual Business Expenses) / (1 - Tax Rate)) / (Working Weeks × Billable Hours/Week). Recommended Rate adds your profit buffer.",
+        "Costo Real por Porción = ((Costo Ingredientes / (1 - Merma %)) / Porciones) + Empaque. Precio Sugerido = Costo por Porción / Food Cost Objetivo.",
         [
-            ("How many billable hours per week should a freelancer use?", "Most solo consultants bill 20 to 28 hours per week because sales, admin, proposals, and invoicing take 30% to 40% of a full workweek."),
-            ("Why shouldn't I divide my target salary by 2,080 hours?", "Dividing by 2,080 assumes zero vacation, zero unpaid admin time, and zero self-employment overhead—which underprices your services by 30%+."),
-            ("What profit buffer percentage is recommended?", "A 15% to 25% buffer protects your take-home income against slow months, software price hikes, and unbilled revisions."),
+            ("¿Cuál es el porcentaje de Food Cost ideal en un restaurante?", "Entre 28% y 32% para platos fuertes, y entre 18% y 24% para bebidas, café y pastas, dejando margen suficiente para nómina, alquiler y utilidad."),
+            ("¿Por qué dividir entre (1 - Merma) en lugar de sumar el porcentaje?", "Porque la merma reduce el peso útil que compraste: si pierdes 20% al limpiar un corte, pagas 100% del precio por solo el 80% aprovechable."),
+            ("¿Este precio ya sirve para vender en Rappi o PedidosYa?", "No. Este es tu precio en salón; para apps de delivery debes usar nuestra calculadora de comisiones para no perder tu utilidad."),
         ],
         [
-            ("Day Rate vs Salary Converter", "day-rate-to-salary-converter.html"),
-            ("3-Tier Project Quote Calculator", "project-quote-margin-calculator.html"),
-            ("Discount Break-Even Calculator", "client-discount-break-even-calculator.html"),
+            ("Precios Rappi / PedidosYa / Uber Eats", "calculadora-comisiones-rappi-pedidosya-ubereats.html"),
+            ("Calculadora de Merma", "calculadora-merma-rendimiento-alimentos.html"),
+            ("Ingeniería de Menú", "calculadora-rentabilidad-menu-platos.html"),
         ],
         base_url,
+        p_rec,
     )
 
-    # 2. Project Quote & Margin Calculator
+    # 2. Calculadora de Comisiones Rappi, PedidosYa y Uber Eats
     body2 = f"""
     <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Project Quote &amp; Margin Calculator</h1>
-      <p class="lead" style="margin-left:0;">Price fixed-fee projects with a scope-creep safety buffer and instant 3-tier quote anchors.</p>
+      <span class="pill">CALCULADORA DELIVERY</span>
+      <h1>Calculadora de Precios para Rappi, PedidosYa y Uber Eats</h1>
+      <p class="lead" style="margin-left:0;">Descubre cuánto te quita realmente la app y a qué precio debes publicar cada plato para ganar exactamente lo mismo que en tu local.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="pq-rate">Your Target Hourly Rate ($)</label><input id="pq-rate" type="number" value="95" min="1" oninput="calcQuote()"></div>
-          <div class="field"><label for="pq-cost">Internal Delivery Cost ($/hr)</label><input id="pq-cost" type="number" value="35" min="0" oninput="calcQuote()"></div>
-          <div class="field"><label for="pq-discovery">Discovery &amp; Planning Hours</label><input id="pq-discovery" type="number" value="6" min="0" oninput="calcQuote()"></div>
-          <div class="field"><label for="pq-build">Core Build / Delivery Hours</label><input id="pq-build" type="number" value="28" min="0" oninput="calcQuote()"></div>
-          <div class="field"><label for="pq-qa">Revisions, QA &amp; Handover Hours</label><input id="pq-qa" type="number" value="8" min="0" oninput="calcQuote()"></div>
-          <div class="field"><label for="pq-buffer">Scope-Creep Risk Buffer (%)</label><input id="pq-buffer" type="number" value="15" min="0" max="100" oninput="calcQuote()"></div>
+          <div class="field">
+            <label for="dl-app">App de Delivery</label>
+            <select id="dl-app" onchange="presetApp()">
+              <option value="rappi">Rappi (28% comisión base)</option>
+              <option value="pedidosya">PedidosYa (27% comisión base)</option>
+              <option value="ubereats">Uber Eats (30% comisión base)</option>
+              <option value="propio">Delivery propio / WhatsApp (0%)</option>
+            </select>
+          </div>
+          <div class="field"><label for="dl-pvp">Precio Actual en Salón (<span class="currency-sym">$</span>)</label><input id="dl-pvp" type="number" value="12.00" min="0" step="0.1" oninput="calcDelivery()"></div>
+          <div class="field"><label for="dl-cost">Costo del Plato + Insumos (<span class="currency-sym">$</span>)</label><input id="dl-cost" type="number" value="3.60" min="0" step="0.1" oninput="calcDelivery()"></div>
+          <div class="field"><label for="dl-emp">Empaque Extra Delivery (<span class="currency-sym">$</span>)</label><input id="dl-emp" type="number" value="0.55" min="0" step="0.05" oninput="calcDelivery()"></div>
+          <div class="field"><label for="dl-com">Comisión de la App (%)</label><input id="dl-com" type="number" value="28" min="0" max="60" step="0.5" oninput="calcDelivery()"></div>
+          <div class="field"><label for="dl-iva">Impuesto / IGV / IVA sobre la Comisión (%)</label><input id="dl-iva" type="number" value="18" min="0" max="30" step="0.5" oninput="calcDelivery()"></div>
         </div>
         <div>
-          <div class="card" id="pq-summary">
-            <div class="metric-box"><div class="metric-label">Tier 1 · Essentials Quote</div><div class="metric-val" id="pq-t1" style="color:#38bdf8;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Tier 2 · Recommended Full Scope</div><div class="metric-val" id="pq-t2">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Tier 3 · VIP Priority (+30% Speed &amp; Support)</div><div class="metric-val" id="pq-t3">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Projected Gross Margin (Tier 2)</div><div class="metric-val" id="pq-margin" style="font-size:1.3rem;">0%</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('pq-summary', this)">Copy 3-Tier Quote</button>
+          <div class="card" id="dl-summary">
+            <div class="metric-box"><div class="metric-label">Precio Exacto en la App (Para Mantener tu Utilidad)</div><div class="metric-val" id="dl-newpvp">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Utilidad que Buscas Proteger</div><div class="metric-val" id="dl-obj" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Lo que Ganas Hoy Si Cobras Igual que en Salón</div><div class="metric-val" id="dl-hoy" style="color:#f59e0b;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Subida Necesaria vs Precio Salón</div><div class="metric-val" id="dl-pct" style="font-size:1.3rem;">+0%</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('dl-summary', this)">Copiar Cálculo Delivery</button>
           </div>
-          {render_upsell_card(p2, "Protect Every Fixed Quote From Scope Creep")}
+          {render_upsell_card(p_rec, "Calcula Automáticamente Todo tu Menú en Rappi, PedidosYa y Uber Eats")}
         </div>
       </div>
     </section>
     """
     script2 = """<script>
-    function calcQuote() {
-      const rate = parseFloat(document.getElementById('pq-rate').value) || 0;
-      const cost = parseFloat(document.getElementById('pq-cost').value) || 0;
-      const h1 = parseFloat(document.getElementById('pq-discovery').value) || 0;
-      const h2 = parseFloat(document.getElementById('pq-build').value) || 0;
-      const h3 = parseFloat(document.getElementById('pq-qa').value) || 0;
-      const buf = (parseFloat(document.getElementById('pq-buffer').value) || 0) / 100;
-      const totalH = h1 + h2 + h3;
-      const t2 = totalH * rate * (1 + buf);
-      const t1 = (h1 + h2 * 0.8) * rate * (1 + buf * 0.5);
-      const t3 = t2 * 1.3;
-      const totalCost = totalH * cost;
-      const margin = t2 > 0 ? ((t2 - totalCost) / t2) * 100 : 0;
-      document.getElementById('pq-t1').textContent = fmtUSD(t1);
-      document.getElementById('pq-t2').textContent = fmtUSD(t2);
-      document.getElementById('pq-t3').textContent = fmtUSD(t3);
-      document.getElementById('pq-margin').textContent = margin.toFixed(1) + '%';
+    function presetApp() {
+      const a = document.getElementById('dl-app').value;
+      const c = document.getElementById('dl-com');
+      if (a === 'rappi') c.value = 28;
+      else if (a === 'pedidosya') c.value = 27;
+      else if (a === 'ubereats') c.value = 30;
+      else c.value = 0;
+      calcDelivery();
     }
-    calcQuote();
+    function calcDelivery() {
+      const pvp = parseFloat(document.getElementById('dl-pvp').value) || 0;
+      const cost = parseFloat(document.getElementById('dl-cost').value) || 0;
+      const emp = parseFloat(document.getElementById('dl-emp').value) || 0;
+      const com = (parseFloat(document.getElementById('dl-com').value) || 0) / 100;
+      const iva = (parseFloat(document.getElementById('dl-iva').value) || 0) / 100;
+      const realCom = Math.min(0.85, com * (1 + iva));
+      const targetUtil = pvp - cost;
+      const appPrice = (cost + targetUtil + emp) / (1 - realCom);
+      const utilHoy = pvp * (1 - realCom) - cost - emp;
+      const pct = pvp > 0 ? ((appPrice - pvp) / pvp) * 100 : 0;
+      document.getElementById('dl-newpvp').textContent = fmtMoney(appPrice);
+      document.getElementById('dl-obj').textContent = fmtMoney(targetUtil);
+      document.getElementById('dl-hoy').textContent = fmtMoney(utilHoy);
+      document.getElementById('dl-pct').textContent = '+' + pct.toFixed(1) + '%';
+    }
+    window.recalcActiveTool = calcDelivery;
+    calcDelivery();
     </script>"""
-    pages["project-quote-margin-calculator"] = _tool_shell(
-        "project-quote-margin-calculator",
-        "Project Quote & Margin Calculator (Free) | SoloMargin",
-        "Build 3-tier fixed-fee project quotes with scope-creep buffers and real gross margin calculations.",
+    pages["calculadora-comisiones-rappi-pedidosya-ubereats"] = _tool_shell(
+        "calculadora-comisiones-rappi-pedidosya-ubereats",
+        "Calculadora de Precios Rappi, PedidosYa y Uber Eats | MargenChef",
+        "Calcula a qué precio vender tus platos en Rappi, PedidosYa o Uber Eats considerando comisión, IVA/IGV y empaque sin perder margen.",
         body2,
         script2,
-        "Recommended Quote = (Discovery + Build + QA Hours) × Target Hourly Rate × (1 + Scope-Creep Buffer). Gross Margin = (Quote - Delivery Cost) / Quote.",
+        "Comisión Efectiva = Comisión % × (1 + IVA/IGV). Precio App = (Costo Plato + Utilidad Salón + Empaque) / (1 - Comisión Efectiva).",
         [
-            ("Why send 3 pricing tiers instead of 1 flat quote?", "Three-tier proposals shift the client's question from 'yes or no' to 'which option fits best,' lifting average deal size by 15%–30%."),
-            ("What scope-creep buffer should I include on fixed-fee projects?", "Use 10% for well-defined repeat work and 15%–25% for custom builds with multiple stakeholders."),
-            ("What is a healthy gross margin for solo studios?", "Aim for 60%+ gross margin after direct contractor or delivery time costs so overhead and profit remain healthy."),
+            ("¿Por qué no basta con subir 28% al precio de salón si la app cobra 28%?", "Porque la app cobra el 28% sobre el precio final ya subido (y además suma IVA/IGV sobre esa comisión). Sin usar la fórmula gross-up pierdes dinero en cada pedido."),
+            ("¿Debo incluir el costo del envase descartable en delivery?", "Sí. Los envases térmicos, bolsas y cubiertos suelen costar entre 4% y 8% del pedido y erosionan rápido tu utilidad."),
+            ("¿Qué pasa si la app exige paridad de precios?", "Crea combos exclusivos de delivery (plato + bebida o porción doble) donde puedas fijar el precio rentable desde cero."),
         ],
         [
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
-            ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
-            ("Studio Utilization Calculator", "agency-utilization-rate-calculator.html"),
+            ("Costo de Receta y Precio de Venta", "calculadora-costo-receta-precio-venta.html"),
+            ("Margen de Bebidas y Café", "calculadora-margen-ganancia-bebidas-cafe.html"),
+            ("Punto de Equilibrio Restaurante", "calculadora-punto-equilibrio-restaurante.html"),
         ],
         base_url,
+        p_rec,
     )
 
-    # 3. Retainer Pricing Calculator
+    # 3. Calculadora de Merma y Rendimiento en Cocina
     body3 = f"""
     <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Monthly Retainer Pricing Calculator</h1>
-      <p class="lead" style="margin-left:0;">Package recurring monthly retainers with smart commitment discounts and automatic overage rates.</p>
+      <span class="pill">CALCULADORA GRATIS</span>
+      <h1>Calculadora de Merma y Rendimiento en Cocina</h1>
+      <p class="lead" style="margin-left:0;">Calcula el porcentaje real de desperdicio al limpiar carnes, pescados, verduras o frutas y el verdadero costo por kilo útil.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="rt-rate">Standard Hourly Rate ($)</label><input id="rt-rate" type="number" value="95" min="1" oninput="calcRetainer()"></div>
-          <div class="field"><label for="rt-hours">Monthly Hours Included</label><input id="rt-hours" type="number" value="20" min="1" oninput="calcRetainer()"></div>
-          <div class="field"><label for="rt-disc">Retainer Commitment Discount (%)</label><input id="rt-disc" type="number" value="10" min="0" max="50" oninput="calcRetainer()"></div>
-          <div class="field"><label for="rt-over">Extra Overage Hours (Scenario)</label><input id="rt-over" type="number" value="3" min="0" oninput="calcRetainer()"></div>
+          <div class="field"><label for="mr-bruto">Peso Bruto Comprado (kg o g)</label><input id="mr-bruto" type="number" value="10" min="0.01" step="0.1" oninput="calcMerma()"></div>
+          <div class="field"><label for="mr-neto">Peso Neto Limpio Aprovechable (misma unidad)</label><input id="mr-neto" type="number" value="7.8" min="0.01" step="0.1" oninput="calcMerma()"></div>
+          <div class="field"><label for="mr-precio">Precio Pagado por Kilo/Unidad Bruto (<span class="currency-sym">$</span>)</label><input id="mr-precio" type="number" value="11.50" min="0" step="0.1" oninput="calcMerma()"></div>
         </div>
         <div>
-          <div class="card" id="rt-summary">
-            <div class="metric-box"><div class="metric-label">Monthly Retainer Fee</div><div class="metric-val" id="rt-fee">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Client Annual Savings</div><div class="metric-val" id="rt-save" style="color:#38bdf8;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Effective Rate Inside Retainer</div><div class="metric-val" id="rt-eff">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Total Month w/ Overage (at Full Rate)</div><div class="metric-val" id="rt-total" style="font-size:1.3rem;">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('rt-summary', this)">Copy Retainer Proposal Numbers</button>
+          <div class="card" id="mr-summary">
+            <div class="metric-box"><div class="metric-label">Porcentaje de Rendimiento Útil</div><div class="metric-val" id="mr-rend">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Porcentaje de Merma</div><div class="metric-val" id="mr-pct" style="color:#f59e0b;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Costo Real por Kilo/Unidad Limpia</div><div class="metric-val" id="mr-real" style="color:#38bdf8;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('mr-summary', this)">Copiar Rendimiento</button>
           </div>
-          {render_upsell_card(p2, "Package Monthly Retainers Without Burnout")}
+          {render_upsell_card(p_rec, "Guarda Toda tu Base de Insumos con Merma Automática")}
         </div>
       </div>
     </section>
     """
     script3 = """<script>
-    function calcRetainer() {
-      const rate = parseFloat(document.getElementById('rt-rate').value) || 0;
-      const hrs = parseFloat(document.getElementById('rt-hours').value) || 0;
-      const disc = (parseFloat(document.getElementById('rt-disc').value) || 0) / 100;
-      const over = parseFloat(document.getElementById('rt-over').value) || 0;
-      const eff = rate * (1 - disc);
-      const fee = eff * hrs;
-      const annualSave = (rate * hrs - fee) * 12;
-      const total = fee + over * rate;
-      document.getElementById('rt-fee').textContent = fmtUSD(fee) + '/mo';
-      document.getElementById('rt-save').textContent = fmtUSD(annualSave) + '/yr';
-      document.getElementById('rt-eff').textContent = fmtUSD(eff) + '/hr';
-      document.getElementById('rt-total').textContent = fmtUSD(total);
+    function calcMerma() {
+      const bruto = Math.max(0.001, parseFloat(document.getElementById('mr-bruto').value) || 1);
+      const neto = Math.min(bruto, Math.max(0.001, parseFloat(document.getElementById('mr-neto').value) || 0));
+      const precio = parseFloat(document.getElementById('mr-precio').value) || 0;
+      const rend = (neto / bruto) * 100;
+      const merma = 100 - rend;
+      const costoReal = precio / (neto / bruto);
+      document.getElementById('mr-rend').textContent = rend.toFixed(1) + '%';
+      document.getElementById('mr-pct').textContent = merma.toFixed(1) + '%';
+      document.getElementById('mr-real').textContent = fmtMoney(costoReal);
     }
-    calcRetainer();
+    window.recalcActiveTool = calcMerma;
+    calcMerma();
     </script>"""
-    pages["retainer-pricing-calculator"] = _tool_shell(
-        "retainer-pricing-calculator",
-        "Monthly Retainer Pricing Calculator (Free) | SoloMargin",
-        "Calculate recurring monthly retainer pricing, client savings, and overage billing rates.",
+    pages["calculadora-merma-rendimiento-alimentos"] = _tool_shell(
+        "calculadora-merma-rendimiento-alimentos",
+        "Calculadora de Merma y Rendimiento de Alimentos | MargenChef",
+        "Calcula gratis el rendimiento, porcentaje de merma y costo real por kilo limpio de carnes, pescados, frutas y vegetales.",
         body3,
         script3,
-        "Monthly Retainer Fee = Standard Hourly Rate × (1 - Commitment Discount) × Included Monthly Hours. Extra hours beyond the cap are billed at your full standard rate.",
+        "Rendimiento (%) = (Peso Neto Limpio / Peso Bruto) × 100. Costo Real Limpio = Precio de Compra / (Rendimiento %).",
         [
-            ("Should unused retainer hours roll over to the next month?", "Usually no—or cap rollover at 10% for 30 days max—because you reserved capacity for that client."),
-            ("What discount makes sense for monthly retainers?", "A 5% to 15% discount in exchange for a 3-to-6 month commitment rewards predictability without hurting your margin."),
-            ("How do I prevent unlimited work inside a retainer?", "Always state a strict monthly hour cap and an explicit overage rate in writing before starting."),
+            ("¿Cuál es la merma promedio de proteínas y vegetales?", "Pollo y lomo limpio suelen perder entre 12% y 20%; salmón entero 18%–25%; papas y paltas entre 20% y 30%."),
+            ("¿Cada cuánto conviene medir la merma en cocina?", "Cada vez que cambies de proveedor o cortes un producto nuevo de alto costo."),
+            ("¿La merma aprovechable (huesos para fondos) reduce el costo?", "Si realmente la usas para caldos que reemplazan compras externas, puedes asignarle un valor de recuperación; si va a basura, es merma 100%."),
         ],
         [
-            ("Project Quote Calculator", "project-quote-margin-calculator.html"),
-            ("Studio Utilization Calculator", "agency-utilization-rate-calculator.html"),
-            ("Discount Break-Even Calculator", "client-discount-break-even-calculator.html"),
+            ("Costo de Receta y Precio de Venta", "calculadora-costo-receta-precio-venta.html"),
+            ("Ingeniería de Menú", "calculadora-rentabilidad-menu-platos.html"),
+            ("Prime Cost Restaurante", "calculadora-prime-cost-restaurante.html"),
         ],
         base_url,
+        p_rec,
     )
 
-    # 4. Freelance Tax Reserve & Runway Calculator
+    # 4. Calculadora de Punto de Equilibrio para Restaurantes
     body4 = f"""
     <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Freelance Tax Reserve &amp; Runway Calculator</h1>
-      <p class="lead" style="margin-left:0;">Know exactly how much to set aside for taxes every month and how many months of emergency runway you have.</p>
+      <span class="pill">CALCULADORA FINANCIERA</span>
+      <h1>Calculadora de Punto de Equilibrio para Restaurantes</h1>
+      <p class="lead" style="margin-left:0;">Calcula exactamente cuánto debes vender al mes y cuántos clientes diarios necesitas para cubrir todos tus gastos fijos.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="tx-rev">Average Monthly Gross Revenue ($)</label><input id="tx-rev" type="number" value="6500" min="0" oninput="calcTax()"></div>
-          <div class="field"><label for="tx-biz">Monthly Business Expenses ($)</label><input id="tx-biz" type="number" value="550" min="0" oninput="calcTax()"></div>
-          <div class="field"><label for="tx-pers">Monthly Personal Living Burn ($)</label><input id="tx-pers" type="number" value="2800" min="0" oninput="calcTax()"></div>
-          <div class="field"><label for="tx-rate">Effective Tax Reserve Rate (%)</label><input id="tx-rate" type="number" value="25" min="0" max="70" oninput="calcTax()"></div>
-          <div class="field"><label for="tx-cash">Current Liquid Savings ($)</label><input id="tx-cash" type="number" value="16000" min="0" oninput="calcTax()"></div>
+          <div class="field"><label for="pe-alq">Alquiler + Servicios Fijos Mensuales (<span class="currency-sym">$</span>)</label><input id="pe-alq" type="number" value="2300" min="0" oninput="calcPE()"></div>
+          <div class="field"><label for="pe-nom">Nómina Fija Mensual (<span class="currency-sym">$</span>)</label><input id="pe-nom" type="number" value="3600" min="0" oninput="calcPE()"></div>
+          <div class="field"><label for="pe-otr">Otros Fijos (Software, Contabilidad, Publicidad) (<span class="currency-sym">$</span>)</label><input id="pe-otr" type="number" value="400" min="0" oninput="calcPE()"></div>
+          <div class="field"><label for="pe-fc">Costo Variable Promedio (Food Cost + Empaque %)</label><input id="pe-fc" type="number" value="32" min="5" max="85" oninput="calcPE()"></div>
+          <div class="field"><label for="pe-dias">Días que Abres al Mes</label><input id="pe-dias" type="number" value="26" min="1" max="31" oninput="calcPE()"></div>
+          <div class="field"><label for="pe-tick">Ticket Promedio por Cliente (<span class="currency-sym">$</span>)</label><input id="pe-tick" type="number" value="14.50" min="1" step="0.5" oninput="calcPE()"></div>
         </div>
         <div>
-          <div class="card" id="tx-summary">
-            <div class="metric-box"><div class="metric-label">Monthly Tax Reserve Transfer</div><div class="metric-val" id="tx-mo" style="color:#f59e0b;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Quarterly Estimated Tax Payment</div><div class="metric-val" id="tx-qtr">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">True Spendable Monthly Net</div><div class="metric-val" id="tx-net">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Business + Personal Cash Runway</div><div class="metric-val" id="tx-runway" style="color:#38bdf8;">0.0 months</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('tx-summary', this)">Copy Tax &amp; Runway Snapshot</button>
+          <div class="card" id="pe-summary">
+            <div class="metric-box"><div class="metric-label">Venta Mínima Mensual (Punto de Equilibrio)</div><div class="metric-val" id="pe-mes">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Meta Mínima de Venta Diaria</div><div class="metric-val" id="pe-dia" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Clientes / Pedidos Mínimos por Día</div><div class="metric-val" id="pe-cli" style="color:#f59e0b;">0</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('pe-summary', this)">Copiar Meta Diaria</button>
           </div>
-          {render_upsell_card(p3, "Track Taxes & 12-Month Runway Automatically in Excel")}
+          {render_upsell_card(p_fin, "Controla tu Punto de Equilibrio y Flujo de Caja 12 Meses en Excel")}
         </div>
       </div>
     </section>
     """
     script4 = """<script>
-    function calcTax() {
-      const rev = parseFloat(document.getElementById('tx-rev').value) || 0;
-      const biz = parseFloat(document.getElementById('tx-biz').value) || 0;
-      const pers = parseFloat(document.getElementById('tx-pers').value) || 0;
-      const rate = (parseFloat(document.getElementById('tx-rate').value) || 0) / 100;
-      const cash = parseFloat(document.getElementById('tx-cash').value) || 0;
-      const preTax = Math.max(0, rev - biz);
-      const taxMo = preTax * rate;
-      const net = preTax - taxMo;
-      const burn = Math.max(1, biz + pers);
-      const runway = cash / burn;
-      document.getElementById('tx-mo').textContent = fmtUSD(taxMo) + '/mo';
-      document.getElementById('tx-qtr').textContent = fmtUSD(taxMo * 3) + '/qtr';
-      document.getElementById('tx-net').textContent = fmtUSD(net) + '/mo';
-      document.getElementById('tx-runway').textContent = runway.toFixed(1) + ' months';
+    function calcPE() {
+      const fijos = (parseFloat(document.getElementById('pe-alq').value) || 0)
+                  + (parseFloat(document.getElementById('pe-nom').value) || 0)
+                  + (parseFloat(document.getElementById('pe-otr').value) || 0);
+      const fc = Math.min(0.90, (parseFloat(document.getElementById('pe-fc').value) || 0) / 100);
+      const dias = Math.max(1, parseFloat(document.getElementById('pe-dias').value) || 1);
+      const tick = Math.max(0.5, parseFloat(document.getElementById('pe-tick').value) || 1);
+      const contrib = Math.max(0.05, 1 - fc);
+      const vMes = fijos / contrib;
+      const vDia = vMes / dias;
+      const cli = vDia / tick;
+      document.getElementById('pe-mes').textContent = fmtMoney(vMes) + '/mes';
+      document.getElementById('pe-dia').textContent = fmtMoney(vDia) + '/día';
+      document.getElementById('pe-cli').textContent = Math.ceil(cli) + ' pedidos/día';
     }
-    calcTax();
+    window.recalcActiveTool = calcPE;
+    calcPE();
     </script>"""
-    pages["freelance-tax-runway-calculator"] = _tool_shell(
-        "freelance-tax-runway-calculator",
-        "Freelance Tax Reserve & Runway Calculator (Free) | SoloMargin",
-        "Estimate your monthly and quarterly freelance tax reserve, true net income, and cash runway in seconds.",
+    pages["calculadora-punto-equilibrio-restaurante"] = _tool_shell(
+        "calculadora-punto-equilibrio-restaurante",
+        "Calculadora de Punto de Equilibrio para Restaurantes | MargenChef",
+        "Calcula cuántas ventas mensuales y pedidos diarios necesita tu restaurante, cafetería o dark kitchen para no perder dinero.",
         body4,
         script4,
-        "Monthly Tax Reserve = (Gross Revenue - Deductible Business Expenses) × Tax Rate. Cash Runway = Liquid Savings / (Personal Burn + Fixed Business Burn).",
+        "Punto de Equilibrio Mensual = Total Costos Fijos / (1 - Costo Variable %). Venta Diaria = Equilibrio Mensual / Días Abiertos.",
         [
-            ("How much cash runway should a solo freelancer keep?", "Keep at least 3 to 6 months of minimum personal + business burn liquid so you never have to accept low-paying clients out of urgency."),
-            ("Should I calculate tax reserve on gross or net revenue?", "Calculate it on pre-tax profit (gross revenue minus legitimate deductible business expenses)."),
-            ("Where should I store my monthly tax reserve?", "Move it into a separate high-yield Tax Savings account every time an invoice clears."),
+            ("¿Qué pasa si vendo por debajo del punto de equilibrio?", "Cada día debajo de esa cifra consume tu capital de trabajo o te obliga a endeudarte con proveedores."),
+            ("¿Cómo bajo mi punto de equilibrio rápido?", "Subiendo el ticket promedio con combos/postres (mejora margen de contribución) o renegociando costos fijos."),
+            ("¿Sirve también para una dark kitchen desde casa?", "Sí. Solo coloca tus costos fijos reales (alquiler proporcional, internet, gas/luz fija y sueldos)."),
         ],
         [
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
-            ("Late Invoice Fee Calculator", "late-fee-invoice-calculator.html"),
-            ("Day Rate vs Salary Converter", "day-rate-to-salary-converter.html"),
+            ("Calculadora Prime Cost", "calculadora-prime-cost-restaurante.html"),
+            ("Precios Rappi / PedidosYa", "calculadora-comisiones-rappi-pedidosya-ubereats.html"),
+            ("Ingeniería de Menú", "calculadora-rentabilidad-menu-platos.html"),
         ],
         base_url,
+        p_fin,
     )
 
-    # 5. Late Invoice Fee & Follow-Up Calculator
+    # 5. Calculadora de Precios para Tortas y Repostería (+ Cotizador WhatsApp)
     body5 = f"""
     <section class="section">
-      <span class="pill">FREE CALCULATOR + EMAIL GENERATOR</span>
-      <h1>Late Invoice Fee &amp; Follow-Up Calculator</h1>
-      <p class="lead" style="margin-left:0;">Compute exact overdue invoice late fees and generate a ready-to-send client reminder email.</p>
+      <span class="pill">CALCULADORA REPOSTERÍA + WHATSAPP</span>
+      <h1>Calculadora de Precios para Tortas y Repostería</h1>
+      <p class="lead" style="margin-left:0;">Calcula el precio justo de tus tortas, cupcakes y postres incluyendo ingredientes, caja, gas/horno y tu mano de obra — y copia la cotización lista para WhatsApp.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="lf-amt">Invoice Amount ($)</label><input id="lf-amt" type="number" value="2500" min="0" oninput="calcLateFee()"></div>
-          <div class="field"><label for="lf-days">Days Past Due Date</label><input id="lf-days" type="number" value="18" min="0" oninput="calcLateFee()"></div>
-          <div class="field"><label for="lf-grace">Grace Period (Days)</label><input id="lf-grace" type="number" value="3" min="0" oninput="calcLateFee()"></div>
-          <div class="field"><label for="lf-rate">Monthly Late Fee Rate (%)</label><input id="lf-rate" type="number" value="2.0" min="0" step="0.1" oninput="calcLateFee()"></div>
-          <div class="field">
-            <label for="lf-tone">Follow-Up Email Tone</label>
-            <select id="lf-tone" onchange="calcLateFee()">
-              <option value="friendly">Friendly Reminder</option>
-              <option value="firm">Firm Second Notice</option>
-              <option value="final">Final Notice Before Pause</option>
-            </select>
-          </div>
+          <div class="field"><label for="rp-prod">Nombre del Producto</label><input id="rp-prod" type="text" value="Torta de Chocolate Personalizada (15 porciones)" oninput="calcRep()"></div>
+          <div class="field"><label for="rp-ing">Costo de Ingredientes (<span class="currency-sym">$</span>)</label><input id="rp-ing" type="number" value="9.20" min="0" step="0.1" oninput="calcRep()"></div>
+          <div class="field"><label for="rp-emp">Caja, Base, Cinta y Stickers (<span class="currency-sym">$</span>)</label><input id="rp-emp" type="number" value="2.80" min="0" step="0.1" oninput="calcRep()"></div>
+          <div class="field"><label for="rp-gas">Horno, Gas y Electricidad (<span class="currency-sym">$</span>)</label><input id="rp-gas" type="number" value="1.10" min="0" step="0.1" oninput="calcRep()"></div>
+          <div class="field"><label for="rp-hrs">Horas de Trabajo (Horneado + Decoración)</label><input id="rp-hrs" type="number" value="2.5" min="0" step="0.25" oninput="calcRep()"></div>
+          <div class="field"><label for="rp-tar">Tu Tarifa por Hora (<span class="currency-sym">$</span>/h)</label><input id="rp-tar" type="number" value="7.50" min="0" step="0.5" oninput="calcRep()"></div>
+          <div class="field"><label for="rp-marg">Margen de Ganancia del Negocio (%)</label><input id="rp-marg" type="number" value="40" min="5" max="80" oninput="calcRep()"></div>
         </div>
         <div>
           <div class="card">
-            <div class="metric-box"><div class="metric-label">Accrued Late Fee</div><div class="metric-val" id="lf-fee" style="color:#f59e0b;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Updated Total Due</div><div class="metric-val" id="lf-total">$0.00</div></div>
-            <label style="font-size:0.9rem; font-weight:600; display:block; margin-bottom:8px;">Ready-to-Send Email</label>
-            <div id="lf-email" class="code-box"></div>
+            <div class="metric-box"><div class="metric-label">Costo Total Real (Insumos + Mano de Obra)</div><div class="metric-val" id="rp-cost" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Precio Recomendado al Cliente</div><div class="metric-val" id="rp-pvp">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Anticipo 50% Sugerido para Reservar</div><div class="metric-val" id="rp-ant" style="color:#f59e0b;">$0.00</div></div>
+            <label style="font-size:0.9rem; font-weight:600; display:block; margin-bottom:8px;">Cotización Lista para WhatsApp</label>
+            <div id="rp-wa" class="code-box"></div>
             <div class="btn-row">
-              <button class="btn btn-primary" type="button" onclick="copyTextById('lf-email', this)">Copy Follow-Up Email</button>
+              <button class="btn btn-primary" type="button" onclick="copyTextById('rp-wa', this)">Copiar Mensaje para WhatsApp</button>
             </div>
           </div>
-          {render_upsell_card(p1, "Upgrade Your Entire Pricing & Billing System")}
+          {render_upsell_card(p_rep, "Cotiza Todo tu Catálogo y Agenda Pedidos con Anticipos en Excel")}
         </div>
       </div>
     </section>
     """
     script5 = """<script>
-    function calcLateFee() {
-      const amt = parseFloat(document.getElementById('lf-amt').value) || 0;
-      const days = parseFloat(document.getElementById('lf-days').value) || 0;
-      const grace = parseFloat(document.getElementById('lf-grace').value) || 0;
-      const rate = (parseFloat(document.getElementById('lf-rate').value) || 0) / 100;
-      const tone = document.getElementById('lf-tone').value;
-      const chargeableDays = Math.max(0, days - grace);
-      const fee = amt * rate * (chargeableDays / 30);
-      const total = amt + fee;
-      document.getElementById('lf-fee').textContent = fmtUSD(fee);
-      document.getElementById('lf-total').textContent = fmtUSD(total);
-
-      let msg = "";
-      if (tone === "friendly") {
-        msg = "Subject: Quick reminder — Invoice (" + fmtUSD(amt) + ")\\n\\nHi [Client Name],\\n\\nHope your week is going well! Just flagging that invoice for " + fmtUSD(amt) + " is now " + days + " days past due.\\n\\nCould you confirm when payment is scheduled? Let me know if you need me to resend the link.\\n\\nBest,\\n[Your Name]";
-      } else if (tone === "firm") {
-        msg = "Subject: Overdue Invoice Notice — Updated Balance " + fmtUSD(total) + "\\n\\nHi [Client Name],\\n\\nFollowing up on our invoice of " + fmtUSD(amt) + ", now " + days + " days overdue. Per our agreement, a late fee of " + fmtUSD(fee) + " applies, bringing the balance to " + fmtUSD(total) + ".\\n\\nPlease remit payment within 48 hours or confirm the exact transfer date.\\n\\nThanks,\\n[Your Name]";
-      } else {
-        msg = "Subject: FINAL NOTICE — Overdue Invoice (" + fmtUSD(total) + ")\\n\\nHi [Client Name],\\n\\nThis is a final reminder regarding the overdue balance of " + fmtUSD(total) + " (" + fmtUSD(amt) + " principal + " + fmtUSD(fee) + " late fee, " + days + " days past due).\\n\\nOngoing deliverables will pause automatically until the balance is settled in full.\\n\\nRegards,\\n[Your Name]";
-      }
-      document.getElementById('lf-email').textContent = msg;
+    function calcRep() {
+      const prod = document.getElementById('rp-prod').value || 'Postre artesanal';
+      const ing = parseFloat(document.getElementById('rp-ing').value) || 0;
+      const emp = parseFloat(document.getElementById('rp-emp').value) || 0;
+      const gas = parseFloat(document.getElementById('rp-gas').value) || 0;
+      const hrs = parseFloat(document.getElementById('rp-hrs').value) || 0;
+      const tar = parseFloat(document.getElementById('rp-tar').value) || 0;
+      const marg = Math.min(0.85, (parseFloat(document.getElementById('rp-marg').value) || 0) / 100);
+      const cost = ing + emp + gas + (hrs * tar);
+      const pvp = cost / (1 - marg);
+      const ant = pvp * 0.5;
+      document.getElementById('rp-cost').textContent = fmtMoney(cost);
+      document.getElementById('rp-pvp').textContent = fmtMoney(pvp);
+      document.getElementById('rp-ant').textContent = fmtMoney(ant);
+      document.getElementById('rp-wa').textContent =
+        "Hola! Gracias por escribirnos. Aquí tienes tu cotización:\\n\\n" +
+        "• Producto: " + prod + "\\n" +
+        "• Precio total: " + fmtMoney(pvp) + " (incluye presentación en caja y empaque)\\n" +
+        "• Reserva de fecha: 50% de anticipo (" + fmtMoney(ant) + ") y 50% contra entrega.\\n\\n" +
+        "¿Para qué fecha y horario te gustaría agendarlo?";
     }
-    calcLateFee();
+    window.recalcActiveTool = calcRep;
+    calcRep();
     </script>"""
-    pages["late-fee-invoice-calculator"] = _tool_shell(
-        "late-fee-invoice-calculator",
-        "Late Invoice Fee & Email Follow-Up Calculator (Free) | SoloMargin",
-        "Calculate overdue invoice late fees accurately and generate polite, firm, or final reminder emails.",
+    pages["calculadora-precios-pasteleria-reposteria"] = _tool_shell(
+        "calculadora-precios-pasteleria-reposteria",
+        "Calculadora de Precios para Tortas y Repostería | MargenChef",
+        "Calcula cuánto cobrar por tus tortas, cupcakes y postres incluyendo ingredientes, caja, horno y horas de trabajo, con mensaje listo para WhatsApp.",
         body5,
         script5,
-        "Accrued Late Fee = Invoice Amount × Monthly Rate × (max(0, Days Overdue - Grace Period) / 30).",
+        "Costo Total = Ingredientes + Empaque + Horno/Luz + (Horas × Tarifa/h). Precio Recomendado = Costo Total / (1 - Margen del Negocio %).",
         [
-            ("What is a standard monthly late fee on freelance invoices?", "1.5% to 2.0% per month (pro-rated daily after a 3-to-5 day grace period) is widely used in B2B agreements, subject to local law."),
-            ("When should I send the first follow-up email?", "Send a polite check-in 2 to 3 days past the due date—many late payments are simply missed in accounts payable."),
-            ("Should I pause work if an invoice is 30+ days overdue?", "Yes. Including a clear work-pause clause in your proposal protects your cash flow and sets professional boundaries."),
+            ("¿Por qué muchas reposteras trabajan mucho y sienten que no ganan?", "Porque solo multiplican el costo de los ingredientes por 2 o por 3 sin sumar su tiempo de decoración, cajas doradas ni el gas del horno."),
+            ("¿Cuánto anticipo pedir en pedidos personalizados?", "Siempre pide el 50% por adelantado para comprar insumos frescos y asegurar la fecha en tu agenda."),
+            ("¿Qué margen de ganancia usar además de mi sueldo por hora?", "Entre 30% y 45% de margen del negocio para reinvertir en moldes, batidoras y publicidad."),
         ],
         [
-            ("Tax Reserve & Runway Calculator", "freelance-tax-runway-calculator.html"),
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
-            ("Project Quote Calculator", "project-quote-margin-calculator.html"),
+            ("Costo de Receta y Precio de Venta", "calculadora-costo-receta-precio-venta.html"),
+            ("Calculadora de Merma", "calculadora-merma-rendimiento-alimentos.html"),
+            ("Precios Rappi / PedidosYa", "calculadora-comisiones-rappi-pedidosya-ubereats.html"),
         ],
         base_url,
+        p_rep,
     )
 
-    # 6. Consultant Day Rate to Full-Time Salary Converter
+    # 6. Calculadora de Prime Cost
     body6 = f"""
     <section class="section">
-      <span class="pill">FREE CONVERTER</span>
-      <h1>Consultant Day Rate to Full-Time Salary Converter</h1>
-      <p class="lead" style="margin-left:0;">Compare a freelance day rate against a full-time W-2 salary after PTO, self-employment taxes, benefits, and downtime.</p>
+      <span class="pill">INDICADOR GERENCIAL</span>
+      <h1>Calculadora de Prime Cost (Alimentos + Personal)</h1>
+      <p class="lead" style="margin-left:0;">Mide el indicador número uno de rentabilidad en restaurantes: la suma de tu costo de alimentos más tu costo total de personal.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="dr-day">Consultant Day Rate ($/day)</label><input id="dr-day" type="number" value="750" min="0" oninput="calcDayRate()"></div>
-          <div class="field"><label for="dr-days">Billable Days per Year</label><input id="dr-days" type="number" value="200" min="1" max="260" oninput="calcDayRate()"></div>
-          <div class="field"><label for="dr-benefits">Annual Health &amp; Benefits Cost ($)</label><input id="dr-benefits" type="number" value="7200" min="0" oninput="calcDayRate()"></div>
-          <div class="field"><label for="dr-overhead">Annual Business Overhead ($)</label><input id="dr-overhead" type="number" value="4800" min="0" oninput="calcDayRate()"></div>
-          <div class="field"><label for="dr-setax">Extra Self-Employment Tax Penalty (%)</label><input id="dr-setax" type="number" value="7.5" min="0" max="25" step="0.5" oninput="calcDayRate()"></div>
+          <div class="field"><label for="pc-vta">Ventas Totales del Mes (<span class="currency-sym">$</span>)</label><input id="pc-vta" type="number" value="18500" min="1" oninput="calcPrime()"></div>
+          <div class="field"><label for="pc-alim">Costo de Alimentos y Bebidas del Mes (<span class="currency-sym">$</span>)</label><input id="pc-alim" type="number" value="5600" min="0" oninput="calcPrime()"></div>
+          <div class="field"><label for="pc-nom">Costo Total de Personal / Nómina (<span class="currency-sym">$</span>)</label><input id="pc-nom" type="number" value="4900" min="0" oninput="calcPrime()"></div>
         </div>
         <div>
-          <div class="card" id="dr-summary">
-            <div class="metric-box"><div class="metric-label">Annual Gross Freelance Revenue</div><div class="metric-val" id="dr-gross">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Equivalent Full-Time Base Salary</div><div class="metric-val" id="dr-salary" style="color:#38bdf8;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Effective Hourly Equivalent (8h Day)</div><div class="metric-val" id="dr-hr">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('dr-summary', this)">Copy Comparison</button>
+          <div class="card" id="pc-summary">
+            <div class="metric-box"><div class="metric-label">Food Cost (%)</div><div class="metric-val" id="pc-fc" style="color:#38bdf8;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Labor Cost / Nómina (%)</div><div class="metric-val" id="pc-lc">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Prime Cost Total (Meta &le; 60%)</div><div class="metric-val" id="pc-tot" style="color:#f59e0b;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Diagnóstico Operativo</div><div class="metric-val" id="pc-diag" style="font-size:1.15rem;">—</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('pc-summary', this)">Copiar Prime Cost</button>
           </div>
-          {render_upsell_card(p1, "Price Day Rates & Proposals With Confidence")}
+          {render_upsell_card(p_fin, "Lleva tu Prime Cost y Flujo de Caja Mensual en Excel")}
         </div>
       </div>
     </section>
     """
     script6 = """<script>
-    function calcDayRate() {
-      const day = parseFloat(document.getElementById('dr-day').value) || 0;
-      const days = parseFloat(document.getElementById('dr-days').value) || 0;
-      const ben = parseFloat(document.getElementById('dr-benefits').value) || 0;
-      const over = parseFloat(document.getElementById('dr-overhead').value) || 0;
-      const setax = (parseFloat(document.getElementById('dr-setax').value) || 0) / 100;
-      const gross = day * days;
-      const equivSalary = Math.max(0, gross * (1 - setax) - ben - over);
-      document.getElementById('dr-gross').textContent = fmtUSD(gross);
-      document.getElementById('dr-salary').textContent = fmtUSD(equivSalary) + '/yr';
-      document.getElementById('dr-hr').textContent = fmtUSD(day / 8) + '/hr';
+    function calcPrime() {
+      const vta = Math.max(1, parseFloat(document.getElementById('pc-vta').value) || 1);
+      const alim = parseFloat(document.getElementById('pc-alim').value) || 0;
+      const nom = parseFloat(document.getElementById('pc-nom').value) || 0;
+      const fc = (alim / vta) * 100;
+      const lc = (nom / vta) * 100;
+      const pc = fc + lc;
+      document.getElementById('pc-fc').textContent = fc.toFixed(1) + '%';
+      document.getElementById('pc-lc').textContent = lc.toFixed(1) + '%';
+      document.getElementById('pc-tot').textContent = pc.toFixed(1) + '%';
+      const diag = pc <= 60 ? 'SALUDABLE (<= 60%)' : (pc <= 65 ? 'PRECAUCIÓN (61% - 65%)' : 'PELIGRO: MARGEN EN RIESGO (> 65%)');
+      document.getElementById('pc-diag').textContent = diag;
     }
-    calcDayRate();
+    window.recalcActiveTool = calcPrime;
+    calcPrime();
     </script>"""
-    pages["day-rate-to-salary-converter"] = _tool_shell(
-        "day-rate-to-salary-converter",
-        "Consultant Day Rate to Full-Time Salary Converter (Free) | SoloMargin",
-        "Convert a freelance or consultant day rate into an equivalent full-time salary accounting for PTO, benefits, overhead, and taxes.",
+    pages["calculadora-prime-cost-restaurante"] = _tool_shell(
+        "calculadora-prime-cost-restaurante",
+        "Calculadora de Prime Cost para Restaurantes | MargenChef",
+        "Calcula gratis tu Food Cost, Labor Cost y Prime Cost mensual y verifica si tu restaurante está dentro del límite saludable del 60%.",
         body6,
         script6,
-        "Equivalent Salary = (Day Rate × Billable Days) × (1 - Extra Self-Employment Tax) - Benefits Cost - Business Overhead.",
+        "Prime Cost (%) = ((Costo Alimentos + Costo Personal) / Ventas Totales) × 100. La regla de oro en gastronomía es mantenerlo igual o menor al 60%.",
         [
-            ("How many billable days per year do full-time consultants average?", "Usually 190 to 215 days per year after accounting for weekends, holidays, sick days, and unpaid gap weeks between contracts."),
-            ("Why must a day rate be higher than a salaried daily rate?", "Employers pay paid time off, health insurance, employer payroll taxes, and idle bench time—as a consultant, your day rate covers all of them."),
-            ("Should I quote day rates or weekly rates?", "Day rates work well for advisory workshops; weekly or project-tier quotes keep clients focused on outcomes rather than hours."),
+            ("¿Por qué el Prime Cost es más importante que el Food Cost solo?", "Porque puedes tener comida barata (25%) pero demasiados empleados (42%), sumando 67% y dejando al restaurante sin utilidad."),
+            ("¿Incluye el costo de cargas sociales o beneficios del personal?", "Sí, debes sumar sueldos brutos más aportes y bonificaciones."),
+            ("¿Cada cuánto revisar el Prime Cost?", "Al menos una vez al mes (idealmente cada semana en negocios de alto volumen)."),
         ],
         [
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
-            ("Tax Reserve & Runway Calculator", "freelance-tax-runway-calculator.html"),
-            ("Discount Break-Even Calculator", "client-discount-break-even-calculator.html"),
+            ("Punto de Equilibrio Restaurante", "calculadora-punto-equilibrio-restaurante.html"),
+            ("Costo de Receta y Precio de Venta", "calculadora-costo-receta-precio-venta.html"),
+            ("Ingeniería de Menú", "calculadora-rentabilidad-menu-platos.html"),
         ],
         base_url,
+        p_fin,
     )
 
-    # 7. Solo Studio Utilization & Capacity Calculator
+    # 7. Calculadora de Ingeniería de Menú
     body7 = f"""
     <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Solo Studio Utilization &amp; Capacity Calculator</h1>
-      <p class="lead" style="margin-left:0;">See how many active clients you can serve profitably without working evenings and weekends.</p>
+      <span class="pill">MATRIZ ESTRATÉGICA</span>
+      <h1>Calculadora de Ingeniería de Menú (Matriz de Platos)</h1>
+      <p class="lead" style="margin-left:0;">Evalúa cualquier plato de tu carta para saber si es Estrella, Caballito de Batalla, Rompecabezas o Perro según su margen y ventas.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="ut-total">Total Working Hours per Week</label><input id="ut-total" type="number" value="40" min="1" max="90" oninput="calcUtil()"></div>
-          <div class="field"><label for="ut-admin">Admin, Sales &amp; Marketing Hours / Week</label><input id="ut-admin" type="number" value="12" min="0" oninput="calcUtil()"></div>
-          <div class="field"><label for="ut-client">Avg. Retainer Hours per Client / Month</label><input id="ut-client" type="number" value="20" min="1" oninput="calcUtil()"></div>
-          <div class="field"><label for="ut-rate">Effective Blended Hourly Rate ($)</label><input id="ut-rate" type="number" value="95" min="1" oninput="calcUtil()"></div>
+          <div class="field"><label for="im-pvp">Precio de Venta del Plato (<span class="currency-sym">$</span>)</label><input id="im-pvp" type="number" value="13.50" min="0" step="0.1" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-cost">Costo Directo del Plato (<span class="currency-sym">$</span>)</label><input id="im-cost" type="number" value="3.90" min="0" step="0.1" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-uds">Unidades Vendidas al Mes</label><input id="im-uds" type="number" value="210" min="0" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-avgm">Margen Promedio de tu Menú (<span class="currency-sym">$</span>)</label><input id="im-avgm" type="number" value="6.80" min="0" step="0.1" oninput="calcMenu()"></div>
+          <div class="field"><label for="im-avgu">Unidades Promedio por Plato (70% regla menú)</label><input id="im-avgu" type="number" value="150" min="0" oninput="calcMenu()"></div>
         </div>
         <div>
-          <div class="card" id="ut-summary">
-            <div class="metric-box"><div class="metric-label">Billable Utilization Rate</div><div class="metric-val" id="ut-pct">0%</div></div>
-            <div class="metric-box"><div class="metric-label">Monthly Billable Capacity</div><div class="metric-val" id="ut-hrs" style="color:#38bdf8;">0 hrs/mo</div></div>
-            <div class="metric-box"><div class="metric-label">Max Sustainable Retainer Clients</div><div class="metric-val" id="ut-clients">0</div></div>
-            <div class="metric-box"><div class="metric-label">Monthly Revenue Ceiling</div><div class="metric-val" id="ut-rev" style="font-size:1.3rem;">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('ut-summary', this)">Copy Capacity Plan</button>
+          <div class="card" id="im-summary">
+            <div class="metric-box"><div class="metric-label">Margen Unitario del Plato</div><div class="metric-val" id="im-marg">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Ganancia Total Mensual de este Plato</div><div class="metric-val" id="im-tot" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Clasificación en Ingeniería de Menú</div><div class="metric-val" id="im-cls">—</div></div>
+            <div class="metric-box"><div class="metric-label">Acción Recomendada</div><div class="metric-val" id="im-act" style="font-size:1.05rem; color:#e2e8f0;">—</div></div>
           </div>
-          {render_upsell_card(p2, "Manage Retainer Capacity & Client Margins")}
+          {render_upsell_card(p_rec, "Clasifica Automáticamente Toda tu Carta en Excel")}
         </div>
       </div>
     </section>
     """
     script7 = """<script>
-    function calcUtil() {
-      const total = Math.max(1, parseFloat(document.getElementById('ut-total').value) || 1);
-      const admin = parseFloat(document.getElementById('ut-admin').value) || 0;
-      const perClient = Math.max(1, parseFloat(document.getElementById('ut-client').value) || 1);
-      const rate = parseFloat(document.getElementById('ut-rate').value) || 0;
-      const billableWk = Math.max(0, total - admin);
-      const pct = (billableWk / total) * 100;
-      const moHrs = billableWk * 4.33;
-      const clients = moHrs / perClient;
-      const rev = moHrs * rate;
-      document.getElementById('ut-pct').textContent = pct.toFixed(1) + '%';
-      document.getElementById('ut-hrs').textContent = moHrs.toFixed(0) + ' hrs/mo';
-      document.getElementById('ut-clients').textContent = clients.toFixed(1) + ' clients';
-      document.getElementById('ut-rev').textContent = fmtUSD(rev) + '/mo';
+    function calcMenu() {
+      const pvp = parseFloat(document.getElementById('im-pvp').value) || 0;
+      const cost = parseFloat(document.getElementById('im-cost').value) || 0;
+      const uds = parseFloat(document.getElementById('im-uds').value) || 0;
+      const avgM = parseFloat(document.getElementById('im-avgm').value) || 0;
+      const avgU = parseFloat(document.getElementById('im-avgu').value) || 0;
+      const marg = pvp - cost;
+      const tot = marg * uds;
+      const hiM = marg >= avgM;
+      const hiU = uds >= avgU;
+      let cls = 'PERRO', act = 'Evalúa eliminarlo de la carta o reformularlo por completo.';
+      if (hiM && hiU) { cls = 'ESTRELLA'; act = 'Mantén calidad y destácalo visualmente en el menú y combos.'; }
+      else if (!hiM && hiU) { cls = 'CABALLITO DE BATALLA'; act = 'Sube ligeramente el precio o reduce 5%–10% el costo sin bajar calidad.'; }
+      else if (hiM && !hiU) { cls = 'ROMPECABEZAS'; act = 'Mejora su foto, descripción o recomiéndalo con meseros para vender más.'; }
+      document.getElementById('im-marg').textContent = fmtMoney(marg);
+      document.getElementById('im-tot').textContent = fmtMoney(tot);
+      document.getElementById('im-cls').textContent = cls;
+      document.getElementById('im-act').textContent = act;
     }
-    calcUtil();
+    window.recalcActiveTool = calcMenu;
+    calcMenu();
     </script>"""
-    pages["agency-utilization-rate-calculator"] = _tool_shell(
-        "agency-utilization-rate-calculator",
-        "Solo Studio Utilization & Capacity Calculator (Free) | SoloMargin",
-        "Calculate your billable utilization rate, monthly delivery capacity, max retainer clients, and revenue ceiling.",
+    pages["calculadora-rentabilidad-menu-platos"] = _tool_shell(
+        "calculadora-rentabilidad-menu-platos",
+        "Calculadora de Ingeniería de Menú (Matriz de Platos) | MargenChef",
+        "Clasifica los platos de tu restaurante en Estrella, Caballito, Rompecabezas o Perro para saber qué precios subir y qué platos destacar.",
         body7,
         script7,
-        "Utilization Rate = (Total Weekly Hours - Non-Billable Admin/Sales) / Total Weekly Hours. Monthly Capacity = Billable Hours/Week × 4.33.",
+        "Se compara el Margen Unitario (Precio - Costo) contra el margen promedio del menú, y las Ventas Mensuales contra el promedio de popularidad (regla del 70%).",
         [
-            ("What is a healthy utilization rate for a solo consultant?", "60% to 75% is optimal. Pushing above 85% leaves zero time for sales pipeline, learning, or unexpected scope revisions."),
-            ("How do I raise my monthly revenue ceiling if capacity is maxed out?", "Either raise your blended rate, package standardized retainers, or delegate execution while retaining strategy."),
-            ("Why use 4.33 weeks per month?", "52 weeks divided by 12 months equals 4.333 weeks on average, giving accurate monthly capacity."),
+            ("¿Qué hago con un plato Caballito de Batalla (se vende mucho pero deja poco)?", "Sube su precio un 5%–8% o ajusta la porción de guarnición cara; al ser muy pedido genera mucha utilidad extra al instante."),
+            ("¿Debo borrar todos los platos Perro?", "Solo si no cumplen una función clave (por ejemplo, opción infantil o vegetariana imprescindible)."),
+            ("¿Sirve para carta de postres o bebidas?", "Sí, aplica exactamente igual para cafeterías, pastelerías y bares."),
         ],
         [
-            ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
-            ("Project Quote Calculator", "project-quote-margin-calculator.html"),
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
+            ("Costo de Receta y Precio de Venta", "calculadora-costo-receta-precio-venta.html"),
+            ("Precios Rappi / PedidosYa", "calculadora-comisiones-rappi-pedidosya-ubereats.html"),
+            ("Prime Cost Restaurante", "calculadora-prime-cost-restaurante.html"),
         ],
         base_url,
+        p_rec,
     )
 
-    # 8. Client Discount vs Margin Break-Even Calculator
+    # 8. Calculadora de Costo y Margen para Café y Bebidas
     body8 = f"""
     <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Client Discount vs Margin Break-Even Calculator</h1>
-      <p class="lead" style="margin-left:0;">See how much extra work a client discount forces you to deliver just to keep the exact same profit.</p>
+      <span class="pill">CAFETERÍAS Y BARES</span>
+      <h1>Calculadora de Costo y Margen para Café y Bebidas</h1>
+      <p class="lead" style="margin-left:0;">Calcula el costo exacto por vaso (café, leche, jarabes, hielo, vaso, tapa y sorbete) y descubre tu margen real.</p>
       <div class="calc-layout">
         <div class="card">
-          <div class="field"><label for="dc-price">Standard Quote Price ($)</label><input id="dc-price" type="number" value="4000" min="1" oninput="calcDiscount()"></div>
-          <div class="field"><label for="dc-margin">Current Gross Profit Margin (%)</label><input id="dc-margin" type="number" value="60" min="5" max="95" oninput="calcDiscount()"></div>
-          <div class="field"><label for="dc-disc">Requested Client Discount (%)</label><input id="dc-disc" type="number" value="15" min="1" max="80" oninput="calcDiscount()"></div>
+          <div class="field"><label for="cf-grano">Costo Café / Té / Base por Vaso (<span class="currency-sym">$</span>)</label><input id="cf-grano" type="number" value="0.34" min="0" step="0.02" oninput="calcCafe()"></div>
+          <div class="field"><label for="cf-leche">Leche, Jarabe y Toppings (<span class="currency-sym">$</span>)</label><input id="cf-leche" type="number" value="0.38" min="0" step="0.02" oninput="calcCafe()"></div>
+          <div class="field"><label for="cf-vaso">Vaso, Tapa, Fajilla y Sorbete (<span class="currency-sym">$</span>)</label><input id="cf-vaso" type="number" value="0.22" min="0" step="0.02" oninput="calcCafe()"></div>
+          <div class="field"><label for="cf-pvp">Precio de Venta al Público (<span class="currency-sym">$</span>)</label><input id="cf-pvp" type="number" value="3.80" min="0.1" step="0.1" oninput="calcCafe()"></div>
         </div>
         <div>
-          <div class="card" id="dc-summary">
-            <div class="metric-box"><div class="metric-label">Discounted Quote Price</div><div class="metric-val" id="dc-newprice" style="color:#38bdf8;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">New Gross Profit Margin</div><div class="metric-val" id="dc-newmargin" style="color:#f59e0b;">0%</div></div>
-            <div class="metric-box"><div class="metric-label">Profit Lost on This Deal</div><div class="metric-val" id="dc-lost">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Extra Sales Volume Needed to Break Even</div><div class="metric-val" id="dc-extra">+0%</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('dc-summary', this)">Copy Margin Impact</button>
+          <div class="card" id="cf-summary">
+            <div class="metric-box"><div class="metric-label">Costo Total por Bebida</div><div class="metric-val" id="cf-cost" style="color:#38bdf8;">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Utilidad Bruta por Vaso</div><div class="metric-val" id="cf-util">$0.00</div></div>
+            <div class="metric-box"><div class="metric-label">Porcentaje de Costo (Beverage Cost)</div><div class="metric-val" id="cf-pct" style="color:#f59e0b;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Margen Bruto Real</div><div class="metric-val" id="cf-marg">0%</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('cf-summary', this)">Copiar Costeo Bebida</button>
           </div>
-          {render_upsell_card(p1, "Defend Your Rates With 3-Tier Anchors")}
+          {render_upsell_card(p_fin, "Controla Ventas, Compras y Rentabilidad de tu Cafetería en Excel")}
         </div>
       </div>
     </section>
     """
     script8 = """<script>
-    function calcDiscount() {
-      const price = parseFloat(document.getElementById('dc-price').value) || 0;
-      const margin = (parseFloat(document.getElementById('dc-margin').value) || 0) / 100;
-      const disc = (parseFloat(document.getElementById('dc-disc').value) || 0) / 100;
-      const cost = price * (1 - margin);
-      const newPrice = price * (1 - disc);
-      const oldProfit = price - cost;
-      const newProfit = newPrice - cost;
-      const newMargin = newPrice > 0 ? (newProfit / newPrice) * 100 : 0;
-      const lost = oldProfit - newProfit;
-      const extraPct = newProfit > 0 ? ((oldProfit / newProfit) - 1) * 100 : 999;
-      document.getElementById('dc-newprice').textContent = fmtUSD(newPrice);
-      document.getElementById('dc-newmargin').textContent = newMargin.toFixed(1) + '%';
-      document.getElementById('dc-lost').textContent = fmtUSD(lost);
-      document.getElementById('dc-extra').textContent = newProfit > 0 ? '+' + extraPct.toFixed(1) + '% more volume' : 'Unprofitable!';
+    function calcCafe() {
+      const c = (parseFloat(document.getElementById('cf-grano').value) || 0)
+              + (parseFloat(document.getElementById('cf-leche').value) || 0)
+              + (parseFloat(document.getElementById('cf-vaso').value) || 0);
+      const pvp = Math.max(0.01, parseFloat(document.getElementById('cf-pvp').value) || 0.01);
+      const util = pvp - c;
+      const pct = (c / pvp) * 100;
+      const marg = 100 - pct;
+      document.getElementById('cf-cost').textContent = fmtMoney(c);
+      document.getElementById('cf-util').textContent = fmtMoney(util);
+      document.getElementById('cf-pct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('cf-marg').textContent = marg.toFixed(1) + '%';
     }
-    calcDiscount();
+    window.recalcActiveTool = calcCafe;
+    calcCafe();
     </script>"""
-    pages["client-discount-break-even-calculator"] = _tool_shell(
-        "client-discount-break-even-calculator",
-        "Client Discount vs Margin Break-Even Calculator (Free) | SoloMargin",
-        "Calculate how a client discount shrinks your profit margin and how much extra volume you need to break even.",
+    pages["calculadora-margen-ganancia-bebidas-cafe"] = _tool_shell(
+        "calculadora-margen-ganancia-bebidas-cafe",
+        "Calculadora de Costo y Margen para Café y Bebidas | MargenChef",
+        "Calcula el costo por taza o vaso en tu cafetería incluyendo grano, leche, jarabes y descartables, y obtén tu margen bruto.",
         body8,
         script8,
-        "Because your delivery cost stays fixed, 100% of any discount comes straight out of your profit. Extra Volume Required = (Original Profit / Discounted Profit) - 1.",
+        "Costo Bebida = Base + Leche/Jarabes + Vaso/Tapa/Sorbete. Margen Bruto (%) = ((Precio Venta - Costo Bebida) / Precio Venta) × 100.",
         [
-            ("Why does a 15% discount hurt profit by way more than 15%?", "Your delivery costs don't drop when you discount—every dollar discounted comes directly out of your net profit margin."),
-            ("What should I offer instead of a price discount?", "Trim scope to match their budget (Tier 1 Essentials) or ask for 100% upfront payment in exchange for a small 5% fast-pay credit."),
-            ("When is a discount actually smart?", "Only when paired with a multi-month retainer commitment or reduced deliverable scope."),
+            ("¿Cuál es el porcentaje de costo ideal para café y bebidas?", "En café espresso y bebidas frías el costo ideal está entre 18% y 25%, lo que deja 75%–82% de margen bruto para cubrir local y baristas."),
+            ("¿Tanto pesa el vaso descartable en la utilidad?", "En bebidas para llevar, el vaso, tapa y fajilla pueden representar hasta el 25%–35% de todo el costo directo."),
+            ("¿Cómo subo el ticket en cafetería fácilmente?", "Agrupa café + croissant o brownie con un combo que eleve la venta promedio sin duplicar el trabajo de barra."),
         ],
         [
-            ("3-Tier Project Quote Calculator", "project-quote-margin-calculator.html"),
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
-            ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
-        ],
-        base_url,
-        upsell_product=p1,
-    )
-
-    # 9. Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal & Stripe)
-    body9 = f"""
-    <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal &amp; Stripe)</h1>
-      <p class="lead" style="margin-left:0;">See exact marketplace or payment fees and calculate the exact invoice amount (gross-up) so you take home 100% of your target pay.</p>
-      <div class="calc-layout">
-        <div class="card">
-          <div class="field">
-            <label for="pf-platform">Platform / Payment Processor</label>
-            <select id="pf-platform" onchange="applyPlatformPreset()">
-              <option value="upwork">Upwork (10% flat fee)</option>
-              <option value="fiverr">Fiverr (20% seller fee)</option>
-              <option value="paypal">PayPal Standard (3.49% + $0.49)</option>
-              <option value="stripe">Stripe Card (2.9% + $0.30)</option>
-              <option value="custom">Custom Fee (%)</option>
-            </select>
-          </div>
-          <div class="field"><label for="pf-net">Desired Take-Home Amount ($)</label><input id="pf-net" type="number" value="1500" min="1" oninput="calcPlatformFee()"></div>
-          <div class="field"><label for="pf-pct">Platform Fee Rate (%)</label><input id="pf-pct" type="number" value="10" min="0" max="50" step="0.1" oninput="calcPlatformFee()"></div>
-          <div class="field"><label for="pf-fixed">Fixed Fee per Invoice ($)</label><input id="pf-fixed" type="number" value="0" min="0" step="0.01" oninput="calcPlatformFee()"></div>
-        </div>
-        <div>
-          <div class="card" id="pf-summary">
-            <div class="metric-box"><div class="metric-label">Invoice Amount to Charge (To Keep 100%)</div><div class="metric-val" id="pf-gross">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Platform Fee Paid on Gross Invoice</div><div class="metric-val" id="pf-fee" style="color:#f59e0b;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Take-Home If You Absorb Fees Instead</div><div class="metric-val" id="pf-absorbed" style="color:#38bdf8;">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('pf-summary', this)">Copy Fee Breakdown</button>
-          </div>
-          {render_upsell_card(p1, "Build Fees & Margin Buffers Into Every Quote")}
-        </div>
-      </div>
-    </section>
-    """
-    script9 = """<script>
-    function applyPlatformPreset() {
-      const p = document.getElementById('pf-platform').value;
-      const pctEl = document.getElementById('pf-pct');
-      const fixEl = document.getElementById('pf-fixed');
-      if (p === 'upwork') { pctEl.value = 10; fixEl.value = 0; }
-      else if (p === 'fiverr') { pctEl.value = 20; fixEl.value = 0; }
-      else if (p === 'paypal') { pctEl.value = 3.49; fixEl.value = 0.49; }
-      else if (p === 'stripe') { pctEl.value = 2.9; fixEl.value = 0.30; }
-      calcPlatformFee();
-    }
-    function calcPlatformFee() {
-      const target = parseFloat(document.getElementById('pf-net').value) || 0;
-      const pct = Math.min(0.80, (parseFloat(document.getElementById('pf-pct').value) || 0) / 100);
-      const fixed = parseFloat(document.getElementById('pf-fixed').value) || 0;
-      const gross = (target + fixed) / (1 - pct);
-      const fee = gross - target;
-      const absorbed = Math.max(0, target - (target * pct + fixed));
-      document.getElementById('pf-gross').textContent = fmtUSD(gross);
-      document.getElementById('pf-fee').textContent = fmtUSD(fee);
-      document.getElementById('pf-absorbed').textContent = fmtUSD(absorbed);
-    }
-    calcPlatformFee();
-    </script>"""
-    pages["freelance-platform-fee-calculator"] = _tool_shell(
-        "freelance-platform-fee-calculator",
-        "Freelance Platform Fee Calculator — Upwork, Fiverr, PayPal & Stripe | SoloMargin",
-        "Calculate Upwork, Fiverr, PayPal, and Stripe fees and find the exact invoice total so marketplace fees never shrink your net pay.",
-        body9,
-        script9,
-        "Gross-Up Invoice = (Desired Net + Fixed Fee) / (1 - Platform Fee Rate). Simply adding 10% on top of $1,000 leaves you short because the platform charges 10% on the new higher total.",
-        [
-            ("Why doesn't adding 10% recover a 10% Upwork fee?", "Charging $1,100 minus a 10% fee ($110) leaves you with $990. Dividing by (1 - 0.10) gives $1,111.11 so you keep the full $1,000."),
-            ("Should freelancers list payment fees as a separate line item?", "Usually it is cleaner to bake payment and platform overhead into your base project or hourly rate."),
-            ("How much does Fiverr take on orders and tips?", "Fiverr charges sellers a flat 20% service fee across gig orders, extras, and tips."),
-        ],
-        [
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
-            ("3-Tier Project Quote Calculator", "project-quote-margin-calculator.html"),
-            ("Discount Break-Even Calculator", "client-discount-break-even-calculator.html"),
+            ("Punto de Equilibrio Restaurante", "calculadora-punto-equilibrio-restaurante.html"),
+            ("Calculadora de Repostería", "calculadora-precios-pasteleria-reposteria.html"),
+            ("Precios Rappi / PedidosYa", "calculadora-comisiones-rappi-pedidosya-ubereats.html"),
         ],
         base_url,
-        upsell_product=p1,
-    )
-
-    # 10. Contractor vs Full-Time Employee Cost Calculator
-    body10 = f"""
-    <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Contractor vs Full-Time Employee Cost Calculator</h1>
-      <p class="lead" style="margin-left:0;">Help clients compare the true annual cost of hiring an employee (salary + benefits + payroll taxes) vs contracting you on retainer.</p>
-      <div class="calc-layout">
-        <div class="card">
-          <div class="field"><label for="ce-sal">Full-Time Base Salary ($/yr)</label><input id="ce-sal" type="number" value="95000" min="0" oninput="calcEmpVsCont()"></div>
-          <div class="field"><label for="ce-load">Employer Taxes, Benefits &amp; PTO Load (%)</label><input id="ce-load" type="number" value="28" min="0" max="80" oninput="calcEmpVsCont()"></div>
-          <div class="field"><label for="ce-equip">Annual Onboarding, Software &amp; Overhead ($)</label><input id="ce-equip" type="number" value="4500" min="0" oninput="calcEmpVsCont()"></div>
-          <div class="field"><label for="ce-rate">Your Contractor Hourly Rate ($/hr)</label><input id="ce-rate" type="number" value="95" min="1" oninput="calcEmpVsCont()"></div>
-          <div class="field"><label for="ce-hrs">Contracted Hours per Year</label><input id="ce-hrs" type="number" value="1040" min="1" oninput="calcEmpVsCont()"></div>
-        </div>
-        <div>
-          <div class="card" id="ce-summary">
-            <div class="metric-box"><div class="metric-label">True Annual Full-Time Employee Cost</div><div class="metric-val" id="ce-emp" style="color:#f59e0b;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Annual Contractor Retainer Cost</div><div class="metric-val" id="ce-cont">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Client Annual Savings With Contractor</div><div class="metric-val" id="ce-diff" style="color:#38bdf8;">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('ce-summary', this)">Copy ROI Comparison</button>
-          </div>
-          {render_upsell_card(p2, "Pitch Retainers Against Full-Time Hires")}
-        </div>
-      </div>
-    </section>
-    """
-    script10 = """<script>
-    function calcEmpVsCont() {
-      const sal = parseFloat(document.getElementById('ce-sal').value) || 0;
-      const load = (parseFloat(document.getElementById('ce-load').value) || 0) / 100;
-      const eq = parseFloat(document.getElementById('ce-equip').value) || 0;
-      const rate = parseFloat(document.getElementById('ce-rate').value) || 0;
-      const hrs = parseFloat(document.getElementById('ce-hrs').value) || 0;
-      const empCost = sal * (1 + load) + eq;
-      const contCost = rate * hrs;
-      const diff = empCost - contCost;
-      document.getElementById('ce-emp').textContent = fmtUSD(empCost) + '/yr';
-      document.getElementById('ce-cont').textContent = fmtUSD(contCost) + '/yr';
-      document.getElementById('ce-diff').textContent = (diff >= 0 ? 'Saves ' : '+') + fmtUSD(Math.abs(diff)) + '/yr';
-    }
-    calcEmpVsCont();
-    </script>"""
-    pages["contractor-vs-employee-cost-calculator"] = _tool_shell(
-        "contractor-vs-employee-cost-calculator",
-        "Contractor vs Full-Time Employee Cost Calculator (Free) | SoloMargin",
-        "Compare true employer cost of a full-time hire (salary, benefits, payroll taxes, overhead) versus a freelance contractor retainer.",
-        body10,
-        script10,
-        "True Employee Cost = Base Salary × (1 + Employer Tax/Benefits Load) + Equipment & Onboarding Overhead. Contractor Cost = Hourly Rate × Contracted Hours.",
-        [
-            ("What is the typical employer overhead multiplier on salary?", "In North America and Europe, payroll taxes, health insurance, retirement match, and paid time off typically add 25% to 35% on top of base salary."),
-            ("How can freelancers use this comparison in sales calls?", "Show CFOs and founders that a $2,000–$4,000/month retainer delivers senior expertise without $120k+ fixed payroll commitment."),
-            ("When is a full-time hire cheaper than a contractor?", "Only when the company needs 1,800+ dedicated hours per year of ongoing execution."),
-        ],
-        [
-            ("Day Rate vs Salary Converter", "day-rate-to-salary-converter.html"),
-            ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
-            ("Retainer MRR Bridge Calculator", "saas-mrr-freelance-bridge-calculator.html"),
-        ],
-        base_url,
-        upsell_product=p2,
-    )
-
-    # 11. Retainer MRR Salary-Replacement Calculator
-    body11 = f"""
-    <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Retainer MRR Salary-Replacement Calculator</h1>
-      <p class="lead" style="margin-left:0;">Find out exactly how many monthly retainer clients you need to cover your living burn, business tools, and taxes.</p>
-      <div class="calc-layout">
-        <div class="card">
-          <div class="field"><label for="mr-living">Target Monthly Take-Home Pay ($)</label><input id="mr-living" type="number" value="4500" min="0" oninput="calcMrrBridge()"></div>
-          <div class="field"><label for="mr-biz">Monthly Business Overhead ($)</label><input id="mr-biz" type="number" value="500" min="0" oninput="calcMrrBridge()"></div>
-          <div class="field"><label for="mr-tax">Effective Tax Rate (%)</label><input id="mr-tax" type="number" value="25" min="0" max="70" oninput="calcMrrBridge()"></div>
-          <div class="field"><label for="mr-retainer">Average Monthly Retainer Price ($/client)</label><input id="mr-retainer" type="number" value="1800" min="1" oninput="calcMrrBridge()"></div>
-        </div>
-        <div>
-          <div class="card" id="mr-summary">
-            <div class="metric-box"><div class="metric-label">Monthly Gross MRR Target</div><div class="metric-val" id="mr-gross">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Retainer Clients Needed</div><div class="metric-val" id="mr-clients" style="color:#38bdf8;">0</div></div>
-            <div class="metric-box"><div class="metric-label">Annualized Recurring Revenue</div><div class="metric-val" id="mr-arr">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('mr-summary', this)">Copy MRR Plan</button>
-          </div>
-          {render_upsell_card(p2, "Build Predictable Monthly Retainer Income")}
-        </div>
-      </div>
-    </section>
-    """
-    script11 = """<script>
-    function calcMrrBridge() {
-      const liv = parseFloat(document.getElementById('mr-living').value) || 0;
-      const biz = parseFloat(document.getElementById('mr-biz').value) || 0;
-      const tax = Math.min(0.80, (parseFloat(document.getElementById('mr-tax').value) || 0) / 100);
-      const ret = Math.max(1, parseFloat(document.getElementById('mr-retainer').value) || 1);
-      const grossMrr = (liv / (1 - tax)) + biz;
-      const clients = Math.ceil(grossMrr / ret);
-      document.getElementById('mr-gross').textContent = fmtUSD(grossMrr) + '/mo';
-      document.getElementById('mr-clients').textContent = clients + ' clients';
-      document.getElementById('mr-arr').textContent = fmtUSD(grossMrr * 12) + '/yr';
-    }
-    calcMrrBridge();
-    </script>"""
-    pages["saas-mrr-freelance-bridge-calculator"] = _tool_shell(
-        "saas-mrr-freelance-bridge-calculator",
-        "Retainer MRR Salary-Replacement Calculator (Free) | SoloMargin",
-        "Calculate the exact monthly recurring revenue and number of retainer clients required to replace your full-time paycheck.",
-        body11,
-        script11,
-        "Gross MRR Needed = (Target Monthly Take-Home / (1 - Tax Rate)) + Business Overhead. Clients Needed = ceil(Gross MRR / Average Monthly Retainer).",
-        [
-            ("How many retainer clients can one freelancer safely manage?", "Most solo operators stay comfortable with 3 to 6 retainer clients—fewer than 3 creates concentration risk, and more than 6 crowds your calendar."),
-            ("What if my retainers are smaller than $1,500/month?", "Either bundle extra deliverables into a $1,500–$2,500 tier or keep small maintenance clients under 5 hours/month."),
-            ("Why separate tax before counting take-home pay?", "Counting gross MRR as spendable salary leads to painful tax-season shortfalls."),
-        ],
-        [
-            ("Monthly Retainer Calculator", "retainer-pricing-calculator.html"),
-            ("Studio Utilization Calculator", "agency-utilization-rate-calculator.html"),
-            ("Tax Reserve & Runway Calculator", "freelance-tax-runway-calculator.html"),
-        ],
-        base_url,
-        upsell_product=p2,
-    )
-
-    # 12. Quarterly Self-Employment Tax Safe-Harbor Estimator
-    body12 = f"""
-    <section class="section">
-      <span class="pill">FREE CALCULATOR</span>
-      <h1>Quarterly Self-Employment Tax Safe-Harbor Estimator</h1>
-      <p class="lead" style="margin-left:0;">Estimate your safe-harbor quarterly tax target (100% or 110% of prior-year tax vs 90% of current-year estimate).</p>
-      <div class="calc-layout">
-        <div class="card">
-          <div class="field"><label for="qt-prior">Prior Year Total Tax Liability ($)</label><input id="qt-prior" type="number" value="14000" min="0" oninput="calcSafeHarbor()"></div>
-          <div class="field"><label for="qt-curr">Estimated Current Year Tax ($)</label><input id="qt-curr" type="number" value="18500" min="0" oninput="calcSafeHarbor()"></div>
-          <div class="field">
-            <label for="qt-high">Prior Year AGI Over $150,000?</label>
-            <select id="qt-high" onchange="calcSafeHarbor()">
-              <option value="no">No (100% Safe Harbor)</option>
-              <option value="yes">Yes (110% Safe Harbor)</option>
-            </select>
-          </div>
-          <div class="field"><label for="qt-paid">Estimated Taxes Already Paid YTD ($)</label><input id="qt-paid" type="number" value="4000" min="0" oninput="calcSafeHarbor()"></div>
-        </div>
-        <div>
-          <div class="card" id="qt-summary">
-            <div class="metric-box"><div class="metric-label">Minimum Annual Safe-Harbor Target</div><div class="metric-val" id="qt-target">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Quarterly Transfer Benchmark</div><div class="metric-val" id="qt-qtr" style="color:#38bdf8;">$0.00</div></div>
-            <div class="metric-box"><div class="metric-label">Remaining Safe-Harbor Balance</div><div class="metric-val" id="qt-rem" style="color:#f59e0b;">$0.00</div></div>
-            <button class="btn btn-secondary" type="button" onclick="copyTextById('qt-summary', this)">Copy Safe-Harbor Plan</button>
-          </div>
-          {render_upsell_card(p3, "Automate Your Monthly & Quarterly Tax Reserve")}
-        </div>
-      </div>
-    </section>
-    """
-    script12 = """<script>
-    function calcSafeHarbor() {
-      const prior = parseFloat(document.getElementById('qt-prior').value) || 0;
-      const curr = parseFloat(document.getElementById('qt-curr').value) || 0;
-      const high = document.getElementById('qt-high').value === 'yes';
-      const paid = parseFloat(document.getElementById('qt-paid').value) || 0;
-      const priorRule = prior * (high ? 1.10 : 1.00);
-      const currRule = curr * 0.90;
-      const target = Math.min(priorRule, currRule);
-      const rem = Math.max(0, target - paid);
-      document.getElementById('qt-target').textContent = fmtUSD(target) + '/yr';
-      document.getElementById('qt-qtr').textContent = fmtUSD(target / 4) + '/qtr';
-      document.getElementById('qt-rem').textContent = fmtUSD(rem);
-    }
-    calcSafeHarbor();
-    </script>"""
-    pages["quarterly-estimated-tax-penalty-estimator"] = _tool_shell(
-        "quarterly-estimated-tax-penalty-estimator",
-        "Quarterly Self-Employment Tax Safe-Harbor Estimator (Free) | SoloMargin",
-        "Estimate your annual safe-harbor tax target and quarterly self-employment tax payments to avoid underpayment penalties.",
-        body12,
-        script12,
-        "Safe-Harbor Minimum = min(Prior-Year Tax × 100% or 110%, Current-Year Estimated Tax × 90%). Dividing by 4 gives your quarterly benchmark.",
-        [
-            ("What does the 100% / 110% safe-harbor rule mean?", "Paying at least 100% of last year's tax (110% if prior AGI exceeded $150k) in timely quarterly installments generally avoids underpayment penalties even if income grows."),
-            ("Is this formal tax advice?", "No—use this estimator for cash budgeting and confirm exact filings with a licensed CPA in your jurisdiction."),
-            ("How should I save for taxes between quarterly deadlines?", "Automate a transfer into your Tax Savings account on every invoice payment."),
-        ],
-        [
-            ("Tax Reserve & Runway Calculator", "freelance-tax-runway-calculator.html"),
-            ("Freelance Hourly Rate Calculator", "freelance-hourly-rate-calculator.html"),
-            ("Day Rate vs Salary Converter", "day-rate-to-salary-converter.html"),
-        ],
-        base_url,
-        upsell_product=p3,
+        p_fin,
     )
 
     return pages

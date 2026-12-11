@@ -1,25 +1,171 @@
 {
-  "run_at": "2026-12-11T16:15:05+00:00",
-  "mode": "distribute",
+  "run_at": "2026-12-11T16:25:24+00:00",
+  "mode": "full",
   "overall_status": "ok",
   "agents": [
+    {
+      "agent_name": "researcher",
+      "role": "Investigador de Oportunidades",
+      "status": "ok",
+      "summary": "8 calculadoras gastronómicas activas + 3 en backlog.",
+      "started_at": "2026-12-11T16:25:24+00:00",
+      "finished_at": "2026-12-11T16:25:24+00:00",
+      "duration_seconds": 0.003,
+      "artifacts": [
+        "data\\opportunities.json"
+      ],
+      "metrics": {
+        "active_opportunities": 8,
+        "backlog_ideas": 3,
+        "llm_mode": "deterministic"
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "builder",
+      "role": "Constructor de Productos y Sitio Web",
+      "status": "ok",
+      "summary": "3 kits Pro (.zip + .xlsx con gráficos) y 21 archivos web en dist/.",
+      "started_at": "2026-12-11T16:25:24+00:00",
+      "finished_at": "2026-12-11T16:25:24+00:00",
+      "duration_seconds": 0.431,
+      "artifacts": [
+        "data\\products_catalog.json",
+        "products\\covers\\sistema-costeo-recetas-pro-cover.png",
+        "dist\\assets\\covers\\sistema-costeo-recetas-pro-cover.png",
+        "products\\covers\\kit-rentabilidad-reposteria-cover.png",
+        "dist\\assets\\covers\\kit-rentabilidad-reposteria-cover.png",
+        "products\\covers\\control-financiero-restaurante-cover.png",
+        "dist\\assets\\covers\\control-financiero-restaurante-cover.png",
+        "dist\\assets\\og-cover.png",
+        "dist\\assets\\styles.css",
+        "dist\\assets\\app.js",
+        "dist\\index.html",
+        "dist\\store\\index.html",
+        "dist\\tools\\calculadora-costo-receta-precio-venta.html",
+        "dist\\tools\\calculadora-comisiones-rappi-pedidosya-ubereats.html",
+        "dist\\tools\\calculadora-merma-rendimiento-alimentos.html",
+        "dist\\tools\\calculadora-punto-equilibrio-restaurante.html",
+        "dist\\tools\\calculadora-precios-pasteleria-reposteria.html",
+        "dist\\tools\\calculadora-prime-cost-restaurante.html",
+        "dist\\tools\\calculadora-rentabilidad-menu-platos.html",
+        "dist\\tools\\calculadora-margen-ganancia-bebidas-cafe.html",
+        "dist\\googlef3679bf3dcf3a86b.html",
+        "dist\\8f4b9c2e7a1d4f60b3c5e8a9d2f17c40.txt"
+      ],
+      "metrics": {
+        "products_built": 3,
+        "web_files_built": 21
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "copywriter_seo",
+      "role": "Agente de Copy, SEO y Distribución",
+      "status": "ok",
+      "summary": "5 guías SEO en español, sitemap.xml, feed.xml y kits LATAM generados.",
+      "started_at": "2026-12-11T16:25:24+00:00",
+      "finished_at": "2026-12-11T16:25:24+00:00",
+      "duration_seconds": 0.032,
+      "artifacts": [
+        "dist\\blog\\index.html",
+        "dist\\blog\\como-calcular-costo-receta-y-food-cost.html",
+        "dist\\blog\\como-fijar-precios-en-rappi-pedidosya-y-ubereats-sin-perder-dinero.html",
+        "dist\\blog\\como-calcular-precios-de-tortas-y-reposteria-desde-casa.html",
+        "dist\\blog\\punto-de-equilibrio-y-prime-cost-para-restaurantes.html",
+        "dist\\blog\\como-controlar-la-merma-en-cocina-y-subir-tu-margen.html",
+        "dist\\sitemap.xml",
+        "dist\\robots.txt",
+        "dist\\feed.xml",
+        "distribution\\organic_articles\\como-calcular-costo-receta-y-food-cost.md",
+        "distribution\\organic_articles\\como-fijar-precios-en-rappi-pedidosya-y-ubereats-sin-perder-dinero.md",
+        "distribution\\organic_articles\\como-calcular-precios-de-tortas-y-reposteria-desde-casa.md",
+        "distribution\\organic_articles\\punto-de-equilibrio-y-prime-cost-para-restaurantes.md",
+        "distribution\\organic_articles\\como-controlar-la-merma-en-cocina-y-subir-tu-margen.md",
+        "distribution\\fichas_gumroad_payhip.md",
+        "distribution\\guiones_tiktok_reels_pinterest.md",
+        "distribution\\mensajes_comunidades_sin_spam.md"
+      ],
+      "metrics": {
+        "articles_published": 5,
+        "sitemap_urls": 16
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "qa_publisher",
+      "role": "Auditoría QA y Empaquetado",
+      "status": "ok",
+      "summary": "QA PASS: 17 HTML sin enlaces rotos, 3 ZIPs, 323 fórmulas y 5 gráficos Excel verificados.",
+      "started_at": "2026-12-11T16:25:24+00:00",
+      "finished_at": "2026-12-11T16:25:24+00:00",
+      "duration_seconds": 0.139,
+      "artifacts": [
+        "data\\qa_report.json"
+      ],
+      "metrics": {
+        "qa_status": "PASS",
+        "html_pages": 17,
+        "verified_zips": 3,
+        "excel_formulas": 323,
+        "excel_charts": 5,
+        "warnings": 0
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "treasury",
+      "role": "Tesorería y Reinversión",
+      "status": "ok",
+      "summary": "Real neto: $0.00 (Fondo reinversión: $0.00, Nivel 0). Simulado: $0.00.",
+      "started_at": "2026-12-11T16:25:24+00:00",
+      "finished_at": "2026-12-11T16:25:24+00:00",
+      "duration_seconds": 0.003,
+      "artifacts": [
+        "data\\sales_ledger.json",
+        "data\\reinvestment_plan.json"
+      ],
+      "metrics": {
+        "real_net_usd": 0,
+        "real_reinvestment_fund_usd": 0.0,
+        "real_level": 0,
+        "simulated_net_usd": 0
+      },
+      "errors": []
+    },
     {
       "agent_name": "distributor",
       "role": "Distribuidor IndexNow y APIs Oficiales",
       "status": "ok",
-      "summary": "[EN VIVO] IndexNow: warning (23 URLs) · Dev.to: ok · Hashnode: awaiting_api_key.",
-      "started_at": "2026-12-11T16:14:31+00:00",
-      "finished_at": "2026-12-11T16:15:05+00:00",
-      "duration_seconds": 34.149,
+      "summary": "[DRY-RUN] IndexNow: dry-run (16 URLs) · Dev.to: awaiting_api_key · Hashnode: awaiting_api_key.",
+      "started_at": "2026-12-11T16:25:24+00:00",
+      "finished_at": "2026-12-11T16:25:24+00:00",
+      "duration_seconds": 0.003,
       "artifacts": [
-        "data/distribution_state.json"
+        "data\\distribution_state.json"
       ],
       "metrics": {
-        "live": true,
-        "sitemap_urls": 23,
-        "indexnow_status": "warning",
-        "devto_status": "ok",
+        "live": false,
+        "sitemap_urls": 16,
+        "indexnow_status": "dry-run",
+        "devto_status": "awaiting_api_key",
         "hashnode_status": "awaiting_api_key"
+      },
+      "errors": []
+    },
+    {
+      "agent_name": "git_sync",
+      "role": "Sincronización y Despliegue Git",
+      "status": "ok",
+      "summary": "Git listo (git.exe). 0 archivos pendientes en solomargin.",
+      "started_at": "2026-12-11T16:25:24+00:00",
+      "finished_at": "2026-12-11T16:25:24+00:00",
+      "duration_seconds": 0.268,
+      "artifacts": [],
+      "metrics": {
+        "git_available": true,
+        "pending_changes": 0,
+        "pushed": false
       },
       "errors": []
     }

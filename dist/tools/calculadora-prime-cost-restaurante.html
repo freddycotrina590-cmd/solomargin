@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Prime Cost para Restaurantes | MargenChef</title>
+  <meta name="description" content="Calcula gratis tu Food Cost, Labor Cost y Prime Cost mensual y verifica si tu restaurante está dentro del límite saludable del 60%." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-prime-cost-restaurante.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Calculadora de Prime Cost para Restaurantes | MargenChef" />
+  <meta property="og:description" content="Calcula gratis tu Food Cost, Labor Cost y Prime Cost mensual y verifica si tu restaurante está dentro del límite saludable del 60%." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-prime-cost-restaurante.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Prime Cost para Restaurantes | MargenChef" />
+  <meta name="twitter:description" content="Calcula gratis tu Food Cost, Labor Cost y Prime Cost mensual y verifica si tu restaurante está dentro del límite saludable del 60%." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Prime Cost para Restaurantes", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el Prime Cost es más importante que el Food Cost solo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque puedes tener comida barata (25%) pero demasiados empleados (42%), sumando 67% y dejando al restaurante sin utilidad."}}, {"@type": "Question", "name": "¿Incluye el costo de cargas sociales o beneficios del personal?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, debes sumar sueldos brutos más aportes y bonificaciones."}}, {"@type": "Question", "name": "¿Cada cuánto revisar el Prime Cost?", "acceptedAnswer": {"@type": "Answer", "text": "Al menos una vez al mes (idealmente cada semana en negocios de alto volumen)."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>MargenChef</a>
+      <nav class="nav-links">
+        <a href="../index.html#herramientas">Calculadoras Gratis</a>
+        <a href="../store/index.html">Plantillas Excel Pro</a>
+        <a href="../blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="../store/index.html">Ver Sistemas Excel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">INDICADOR GERENCIAL</span>
+      <h1>Calculadora de Prime Cost (Alimentos + Personal)</h1>
+      <p class="lead" style="margin-left:0;">Mide el indicador número uno de rentabilidad en restaurantes: la suma de tu costo de alimentos más tu costo total de personal.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="pc-vta">Ventas Totales del Mes (<span class="currency-sym">$</span>)</label><input id="pc-vta" type="number" value="18500" min="1" oninput="calcPrime()"></div>
+          <div class="field"><label for="pc-alim">Costo de Alimentos y Bebidas del Mes (<span class="currency-sym">$</span>)</label><input id="pc-alim" type="number" value="5600" min="0" oninput="calcPrime()"></div>
+          <div class="field"><label for="pc-nom">Costo Total de Personal / Nómina (<span class="currency-sym">$</span>)</label><input id="pc-nom" type="number" value="4900" min="0" oninput="calcPrime()"></div>
+        </div>
+        <div>
+          <div class="card" id="pc-summary">
+            <div class="metric-box"><div class="metric-label">Food Cost (%)</div><div class="metric-val" id="pc-fc" style="color:#38bdf8;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Labor Cost / Nómina (%)</div><div class="metric-val" id="pc-lc">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Prime Cost Total (Meta &le; 60%)</div><div class="metric-val" id="pc-tot" style="color:#f59e0b;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Diagnóstico Operativo</div><div class="metric-val" id="pc-diag" style="font-size:1.15rem;">—</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('pc-summary', this)">Copiar Prime Cost</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">SISTEMA EXCEL PRO · $17 USD</span>
+      <h2 style="margin: 10px 0 6px;">Lleva tu Prime Cost y Flujo de Caja Mensual en Excel</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Control Financiero Gastronómico PRO:</strong> Excel gerencial (Dashboard Prime Cost, Punto de Equilibrio diario, Flujo de Caja 12 meses Salón vs Delivery y Registro de Compras con SUMIF).</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('control-financiero-restaurante', 'paypal')">Comprar ahora — PayPal o Tarjeta ($17 USD)</button><a class="btn btn-secondary" href="../store/index.html">Ver qué incluye</a></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>Cómo funciona la fórmula y preguntas frecuentes</h2>
+        <p style="color:#cbd5e1;">Prime Cost (%) = ((Costo Alimentos + Costo Personal) / Ventas Totales) × 100. La regla de oro en gastronomía es mantenerlo igual o menor al 60%.</p>
+        <div class="faq-item"><h3>¿Por qué el Prime Cost es más importante que el Food Cost solo?</h3><p>Porque puedes tener comida barata (25%) pero demasiados empleados (42%), sumando 67% y dejando al restaurante sin utilidad.</p></div><div class="faq-item"><h3>¿Incluye el costo de cargas sociales o beneficios del personal?</h3><p>Sí, debes sumar sueldos brutos más aportes y bonificaciones.</p></div><div class="faq-item"><h3>¿Cada cuánto revisar el Prime Cost?</h3><p>Al menos una vez al mes (idealmente cada semana en negocios de alto volumen).</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Otras calculadoras gratuitas:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="calculadora-punto-equilibrio-restaurante.html">Punto de Equilibrio Restaurante</a><a class="btn btn-secondary" href="calculadora-costo-receta-precio-venta.html">Costo de Receta y Precio de Venta</a><a class="btn btn-secondary" href="calculadora-rentabilidad-menu-platos.html">Ingeniería de Menú</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;">
+        <strong>Lleva esto a Excel automático:</strong> Control Financiero Gastronómico PRO ($17 USD)
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Compartir calculadora</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('control-financiero-restaurante', 'paypal')">Descargar Excel ($17)</button>
+        <button class="sticky-close" type="button" aria-label="Cerrar" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcPrime() {
+      const vta = Math.max(1, parseFloat(document.getElementById('pc-vta').value) || 1);
+      const alim = parseFloat(document.getElementById('pc-alim').value) || 0;
+      const nom = parseFloat(document.getElementById('pc-nom').value) || 0;
+      const fc = (alim / vta) * 100;
+      const lc = (nom / vta) * 100;
+      const pc = fc + lc;
+      document.getElementById('pc-fc').textContent = fc.toFixed(1) + '%';
+      document.getElementById('pc-lc').textContent = lc.toFixed(1) + '%';
+      document.getElementById('pc-tot').textContent = pc.toFixed(1) + '%';
+      const diag = pc <= 60 ? 'SALUDABLE (<= 60%)' : (pc <= 65 ? 'PRECAUCIÓN (61% - 65%)' : 'PELIGRO: MARGEN EN RIESGO (> 65%)');
+      document.getElementById('pc-diag').textContent = diag;
+    }
+    window.recalcActiveTool = calcPrime;
+    calcPrime();
+    </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Agent 1: Opportunity Researcher for SoloMargin ($0 SEO tool -> Pro kit pairs)."""
+"""Agent 1: Investigador de Oportunidades para MargenChef (Gastronomía, Delivery y Repostería LATAM)."""
 
 from __future__ import annotations
 
@@ -8,162 +8,118 @@ from .base import BaseAgent, read_json, utc_now_iso, write_json
 
 DEFAULT_OPPORTUNITIES = [
     {
-        "tool_slug": "freelance-hourly-rate-calculator",
-        "title": "Freelance Hourly Rate Calculator",
-        "primary_keyword": "freelance hourly rate calculator",
+        "tool_slug": "calculadora-costo-receta-precio-venta",
+        "title": "Calculadora de Costo de Receta y Precio de Venta",
+        "primary_keyword": "calculadora costo receta y precio venta",
         "search_intent": "high-commercial",
-        "estimated_monthly_searches": 14800,
-        "opportunity_score": 94,
-        "target_product_slug": "freelance-pricing-os",
-        "conversion_angle": "Turn your target hourly rate into winning 3-tier proposals and annual profit plans.",
+        "estimated_monthly_searches": 8400,
+        "opportunity_score": 95,
+        "target_product_slug": "sistema-costeo-recetas-pro",
+        "conversion_angle": "Calcula el costo real de tus ingredientes con merma, el Food Cost % y el precio rentable por porción.",
         "status": "published",
     },
     {
-        "tool_slug": "project-quote-margin-calculator",
-        "title": "Project Quote & Margin Calculator",
-        "primary_keyword": "freelance project quote calculator",
+        "tool_slug": "calculadora-comisiones-rappi-pedidosya-ubereats",
+        "title": "Calculadora de Precios para Rappi, PedidosYa y Uber Eats",
+        "primary_keyword": "calculadora comision rappi pedidosya uber eats",
         "search_intent": "high-commercial",
-        "estimated_monthly_searches": 6400,
-        "opportunity_score": 91,
-        "target_product_slug": "retainer-profit-kit",
-        "conversion_angle": "Protect project margins from scope creep with pre-built Excel quote and change-order templates.",
+        "estimated_monthly_searches": 9600,
+        "opportunity_score": 96,
+        "target_product_slug": "sistema-costeo-recetas-pro",
+        "conversion_angle": "Descubre a qué precio debes vender en apps de delivery para conservar exactamente la misma ganancia que en salón.",
         "status": "published",
     },
     {
-        "tool_slug": "retainer-pricing-calculator",
-        "title": "Monthly Retainer Pricing Calculator",
-        "primary_keyword": "retainer pricing calculator",
-        "search_intent": "high-commercial",
-        "estimated_monthly_searches": 4900,
-        "opportunity_score": 89,
-        "target_product_slug": "retainer-profit-kit",
-        "conversion_angle": "Package recurring client retainers with clear hour caps and automatic overage pricing.",
-        "status": "published",
-    },
-    {
-        "tool_slug": "freelance-tax-runway-calculator",
-        "title": "Freelance Tax Reserve & Runway Calculator",
-        "primary_keyword": "freelance tax and runway calculator",
+        "tool_slug": "calculadora-merma-rendimiento-alimentos",
+        "title": "Calculadora de Merma y Rendimiento en Cocina",
+        "primary_keyword": "calculadora merma alimentos rendimiento cocina",
         "search_intent": "problem-solving",
-        "estimated_monthly_searches": 8100,
-        "opportunity_score": 88,
-        "target_product_slug": "solopreneur-tax-runway",
-        "conversion_angle": "Track every invoice, quarterly tax reserve, and 12-month cash runway in one automated workbook.",
-        "status": "published",
-    },
-    {
-        "tool_slug": "late-fee-invoice-calculator",
-        "title": "Late Invoice Fee & Follow-Up Calculator",
-        "primary_keyword": "late invoice fee calculator",
-        "search_intent": "urgent-problem",
-        "estimated_monthly_searches": 9200,
+        "estimated_monthly_searches": 4800,
         "opportunity_score": 90,
-        "target_product_slug": "freelance-pricing-os",
-        "conversion_angle": "Stop chasing unpaid invoices manually—upgrade your full pricing, billing, and follow-up system.",
+        "target_product_slug": "sistema-costeo-recetas-pro",
+        "conversion_angle": "Convierte el peso bruto comprado en costo real por kilo limpio después de limpiar carnes, frutas o vegetales.",
         "status": "published",
     },
     {
-        "tool_slug": "day-rate-to-salary-converter",
-        "title": "Consultant Day Rate to Full-Time Salary Converter",
-        "primary_keyword": "day rate to salary calculator",
+        "tool_slug": "calculadora-punto-equilibrio-restaurante",
+        "title": "Calculadora de Punto de Equilibrio para Restaurantes",
+        "primary_keyword": "punto de equilibrio restaurante calculadora",
+        "search_intent": "high-commercial",
+        "estimated_monthly_searches": 6200,
+        "opportunity_score": 92,
+        "target_product_slug": "control-financiero-restaurante",
+        "conversion_angle": "Calcula cuántas ventas y clientes diarios necesitas para cubrir alquiler, nómina y servicios sin perder dinero.",
+        "status": "published",
+    },
+    {
+        "tool_slug": "calculadora-precios-pasteleria-reposteria",
+        "title": "Calculadora de Precios para Tortas y Repostería",
+        "primary_keyword": "calculadora precios reposteria pasteleria tortas",
         "search_intent": "high-commercial",
         "estimated_monthly_searches": 11200,
-        "opportunity_score": 87,
-        "target_product_slug": "freelance-pricing-os",
-        "conversion_angle": "Compare independent day rates vs W-2/salaried offers after taxes, PTO, and benefits.",
+        "opportunity_score": 97,
+        "target_product_slug": "kit-rentabilidad-reposteria",
+        "conversion_angle": "Incluye insumos, empaque, horno/gas y tus horas de trabajo — más cotización lista para copiar a WhatsApp.",
         "status": "published",
     },
     {
-        "tool_slug": "agency-utilization-rate-calculator",
-        "title": "Solo Studio Utilization & Capacity Calculator",
-        "primary_keyword": "billable utilization rate calculator",
+        "tool_slug": "calculadora-prime-cost-restaurante",
+        "title": "Calculadora de Prime Cost (Alimentos + Personal)",
+        "primary_keyword": "prime cost restaurante calculadora",
         "search_intent": "problem-solving",
-        "estimated_monthly_searches": 5300,
-        "opportunity_score": 85,
-        "target_product_slug": "retainer-profit-kit",
-        "conversion_angle": "Discover your true monthly billable capacity before overbooking clients or burning out.",
+        "estimated_monthly_searches": 3400,
+        "opportunity_score": 88,
+        "target_product_slug": "control-financiero-restaurante",
+        "conversion_angle": "Mide tu indicador clave gastronómico y verifica al instante si tu operación está debajo del límite sano del 60%.",
         "status": "published",
     },
     {
-        "tool_slug": "client-discount-break-even-calculator",
-        "title": "Client Discount vs Margin Break-Even Calculator",
-        "primary_keyword": "discount margin break-even calculator",
-        "search_intent": "high-commercial",
-        "estimated_monthly_searches": 4400,
-        "opportunity_score": 84,
-        "target_product_slug": "freelance-pricing-os",
-        "conversion_angle": "See how much extra work a 15% client discount forces you to deliver just to make the same profit.",
-        "status": "published",
-    },
-    {
-        "tool_slug": "freelance-platform-fee-calculator",
-        "title": "Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal & Stripe)",
-        "primary_keyword": "upwork fiverr paypal fee calculator",
-        "search_intent": "high-commercial",
-        "estimated_monthly_searches": 18500,
-        "opportunity_score": 95,
-        "target_product_slug": "freelance-pricing-os",
-        "conversion_angle": "Gross up your client invoice so marketplace and payment processor fees never cut into your net pay.",
-        "status": "published",
-    },
-    {
-        "tool_slug": "contractor-vs-employee-cost-calculator",
-        "title": "Contractor vs Full-Time Employee Cost Calculator",
-        "primary_keyword": "contractor vs employee cost calculator",
-        "search_intent": "high-commercial",
-        "estimated_monthly_searches": 7800,
-        "opportunity_score": 86,
-        "target_product_slug": "retainer-profit-kit",
-        "conversion_angle": "Show clients why hiring you on a monthly retainer costs less than a salaried full-time hire.",
-        "status": "published",
-    },
-    {
-        "tool_slug": "saas-mrr-freelance-bridge-calculator",
-        "title": "Retainer MRR Salary-Replacement Calculator",
-        "primary_keyword": "retainer clients to replace salary calculator",
-        "search_intent": "high-commercial",
-        "estimated_monthly_searches": 5100,
-        "opportunity_score": 84,
-        "target_product_slug": "retainer-profit-kit",
-        "conversion_angle": "Calculate the exact number of monthly retainer clients needed to replace your full-time paycheck.",
-        "status": "published",
-    },
-    {
-        "tool_slug": "quarterly-estimated-tax-penalty-estimator",
-        "title": "Quarterly Self-Employment Tax Safe-Harbor Estimator",
-        "primary_keyword": "quarterly tax safe harbor calculator",
+        "tool_slug": "calculadora-rentabilidad-menu-platos",
+        "title": "Calculadora de Ingeniería de Menú (Matriz de Platos)",
+        "primary_keyword": "ingenieria de menu matriz rentabilidad platos",
         "search_intent": "problem-solving",
-        "estimated_monthly_searches": 6900,
-        "opportunity_score": 85,
-        "target_product_slug": "solopreneur-tax-runway",
-        "conversion_angle": "Calculate safe-harbor quarterly tax transfers so you stay penalty-free all year.",
+        "estimated_monthly_searches": 3900,
+        "opportunity_score": 89,
+        "target_product_slug": "sistema-costeo-recetas-pro",
+        "conversion_angle": "Clasifica cada plato como Estrella, Caballito, Rompecabezas o Perro según su margen y popularidad.",
+        "status": "published",
+    },
+    {
+        "tool_slug": "calculadora-margen-ganancia-bebidas-cafe",
+        "title": "Calculadora de Costo y Margen para Café y Bebidas",
+        "primary_keyword": "calculadora costo margen cafeteria bebidas",
+        "search_intent": "high-commercial",
+        "estimated_monthly_searches": 4500,
+        "opportunity_score": 91,
+        "target_product_slug": "control-financiero-restaurante",
+        "conversion_angle": "Calcula el costo real por vaso incluyendo grano, leche, jarabes, vaso, tapa y sorbete.",
         "status": "published",
     },
 ]
 
 DEFAULT_BACKLOG = [
     {
-        "tool_slug": "scope-creep-cost-estimator",
-        "title": "Unbilled Scope Creep Annual Loss Estimator",
-        "primary_keyword": "scope creep cost calculator",
-        "opportunity_score": 82,
-        "target_product_slug": "retainer-profit-kit",
-        "status": "backlog",
-    },
-    {
-        "tool_slug": "freelance-equipment-roi-calculator",
-        "title": "Freelance Software & Equipment Break-Even Calculator",
-        "primary_keyword": "freelance expense break-even calculator",
-        "opportunity_score": 79,
-        "target_product_slug": "solopreneur-tax-runway",
-        "status": "backlog",
-    },
-    {
-        "tool_slug": "value-based-pricing-anchor-generator",
-        "title": "Value-Based Project ROI Price Anchor Calculator",
-        "primary_keyword": "value based pricing calculator",
+        "tool_slug": "calculadora-desperdicio-mensual-cocina",
+        "title": "Calculadora de Pérdida Mensual por Desperdicio en Cocina",
+        "primary_keyword": "desperdicio alimentos restaurante costo",
         "opportunity_score": 84,
-        "target_product_slug": "freelance-pricing-os",
+        "target_product_slug": "control-financiero-restaurante",
+        "status": "backlog",
+    },
+    {
+        "tool_slug": "calculadora-precio-menu-ejecutivo-almuerzo",
+        "title": "Calculadora de Rentabilidad para Menú Ejecutivo / Almuerzos",
+        "primary_keyword": "costo menu ejecutivo restaurante",
+        "opportunity_score": 86,
+        "target_product_slug": "sistema-costeo-recetas-pro",
+        "status": "backlog",
+    },
+    {
+        "tool_slug": "calculadora-combo-box-desayunos-regalo",
+        "title": "Cotizador de Boxes de Desayuno y Mesas Dulces",
+        "primary_keyword": "como calcular precio box desayuno",
+        "opportunity_score": 88,
+        "target_product_slug": "kit-rentabilidad-reposteria",
         "status": "backlog",
     },
 ]
@@ -178,29 +134,30 @@ class ResearcherAgent(BaseAgent):
         existing = read_json(out_path, {})
 
         active_slugs = {o["tool_slug"] for o in DEFAULT_OPPORTUNITIES}
+        old_niche = existing.get("niche", "")
+        raw_backlog = existing.get("backlog", DEFAULT_BACKLOG) if old_niche == "gastronomia-reposteria-delivery-latam" else DEFAULT_BACKLOG
         backlog = [
-            b for b in existing.get("backlog", DEFAULT_BACKLOG)
+            b for b in raw_backlog
             if isinstance(b, dict) and b.get("tool_slug") not in active_slugs
-        ]
-        if not backlog:
-            backlog = list(DEFAULT_BACKLOG)
+        ] or list(DEFAULT_BACKLOG)
+
         if self.llm.is_ai_enabled():
             prompt = (
-                "Return JSON with key 'ideas': array of 2 micro-calculator ideas for freelancers "
+                "Return JSON with key 'ideas': array of 2 calculator ideas in Spanish for restaurants/bakeries "
                 "with keys tool_slug, title, primary_keyword, opportunity_score (70-95), target_product_slug "
-                "(one of freelance-pricing-os, retainer-profit-kit, solopreneur-tax-runway)."
+                "(one of sistema-costeo-recetas-pro, kit-rentabilidad-reposteria, control-financiero-restaurante)."
             )
             ai_res = self.llm.generate_json(prompt, fallback={})
             for item in ai_res.get("ideas", []):
                 if isinstance(item, dict) and item.get("tool_slug"):
                     slugs = {b.get("tool_slug") for b in backlog}
-                    if item["tool_slug"] not in slugs:
+                    if item["tool_slug"] not in slugs and item["tool_slug"] not in active_slugs:
                         item["status"] = "backlog"
                         backlog.append(item)
 
         payload = {
             "updated_at": utc_now_iso(),
-            "niche": self.load_settings().get("niche", "freelancers-solopreneurs"),
+            "niche": self.load_settings().get("niche", "gastronomia-reposteria-delivery-latam"),
             "llm_mode": self.llm.provider if self.llm.is_ai_enabled() else "deterministic",
             "active_opportunities": DEFAULT_OPPORTUNITIES,
             "backlog": backlog,
@@ -210,7 +167,7 @@ class ResearcherAgent(BaseAgent):
 
         return {
             "status": "ok",
-            "summary": f"{len(DEFAULT_OPPORTUNITIES)} herramientas activas validadas + {len(backlog)} en backlog.",
+            "summary": f"{len(DEFAULT_OPPORTUNITIES)} calculadoras gastronómicas activas + {len(backlog)} en backlog.",
             "artifacts": [str(out_path.relative_to(self.root_dir))],
             "metrics": {
                 "active_opportunities": len(DEFAULT_OPPORTUNITIES),

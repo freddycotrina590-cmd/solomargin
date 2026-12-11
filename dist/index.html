@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SoloMargin — 12 Free Freelance Pricing Calculators &amp; Pro Excel Kits</title>
-  <meta name="description" content="12 free freelance hourly rate, Upwork/PayPal fee, day rate vs salary, discount break-even, retainer pricing, utilization, tax runway, and late invoice calculators plus Excel business kits." />
+  <title>MargenChef — Calculadoras Gratis de Costeo de Recetas, Delivery y Repostería</title>
+  <meta name="description" content="Calculadoras gratis de escandallo y costo de recetas, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería, merma y punto de equilibrio para restaurantes." />
   <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SoloMargin — 12 Free Freelance Pricing Calculators &amp; Pro Excel Kits" />
-  <meta property="og:description" content="12 free freelance hourly rate, Upwork/PayPal fee, day rate vs salary, discount break-even, retainer pricing, utilization, tax runway, and late invoice calculators plus Excel business kits." />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="MargenChef — Calculadoras Gratis de Costeo de Recetas, Delivery y Repostería" />
+  <meta property="og:description" content="Calculadoras gratis de escandallo y costo de recetas, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería, merma y punto de equilibrio para restaurantes." />
   <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/" />
   <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SoloMargin — 12 Free Freelance Pricing Calculators &amp; Pro Excel Kits" />
-  <meta name="twitter:description" content="12 free freelance hourly rate, Upwork/PayPal fee, day rate vs salary, discount break-even, retainer pricing, utilization, tax runway, and late invoice calculators plus Excel business kits." />
+  <meta name="twitter:title" content="MargenChef — Calculadoras Gratis de Costeo de Recetas, Delivery y Repostería" />
+  <meta name="twitter:description" content="Calculadoras gratis de escandallo y costo de recetas, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería, merma y punto de equilibrio para restaurantes." />
   <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
   
   <link rel="stylesheet" href="assets/styles.css" />
@@ -21,12 +22,19 @@
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="index.html"><span class="dot"></span>SoloMargin</a>
+      <a class="brand" href="index.html"><span class="dot"></span>MargenChef</a>
       <nav class="nav-links">
-        <a href="index.html#tools">Free Tools</a>
-        <a href="store/index.html">Pro Kits</a>
-        <a href="blog/index.html">Guides</a>
-        <a class="btn btn-primary" href="store/index.html">Get Pro Templates</a>
+        <a href="index.html#herramientas">Calculadoras Gratis</a>
+        <a href="store/index.html">Plantillas Excel Pro</a>
+        <a href="blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="store/index.html">Ver Sistemas Excel</a>
       </nav>
     </div>
   </header>
@@ -34,161 +42,133 @@
   <main class="container">
     
     <section class="hero">
-      <div class="hero-badge">12 Free Client-Side Calculators · Instant Pro Excel Kits</div>
-      <h1>Price Your Freelance Work With Real Margin</h1>
-      <p class="lead">Stop guessing hourly rates, losing money to platform fees, or underpricing discounts. Run your numbers free in seconds, or grab our ready-to-use Excel &amp; template systems.</p>
+      <div class="hero-badge">8 Calculadoras Gratis en Español · Sistemas Excel Pro con Gráficos</div>
+      <h1>Costea tus Recetas, Delivery y Repostería Sin Perder Dinero</h1>
+      <p class="lead">Deja de calcular tus precios a ojo o regalar tu margen a Rappi, PedidosYa y Uber Eats. Usa nuestras 8 calculadoras gratuitas o descarga nuestros sistemas Excel listos para usar.</p>
       <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="#tools">Try 12 Free Calculators</a>
-        <a class="btn btn-secondary" href="store/index.html">Browse Pro Kits ($12–$19)</a>
+        <a class="btn btn-primary" href="#herramientas">Probar 8 Calculadoras Gratis</a>
+        <a class="btn btn-secondary" href="store/index.html">Ver Sistemas Excel Pro ($12–$17 USD)</a>
       </div>
     </section>
 
-    <section id="tools" class="section">
-      <h2>12 Free Financial Calculators for Freelancers</h2>
+    <section id="herramientas" class="section">
+      <h2>8 Calculadoras Gratuitas para Negocios Gastronómicos</h2>
       <div class="grid grid-3">
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Freelance Hourly Rate Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Turn your target hourly rate into winning 3-tier proposals and annual profit plans.</p>
-              <a class="btn btn-secondary" href="tools/freelance-hourly-rate-calculator.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Costo de Receta y Precio de Venta</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Calcula el costo real de tus ingredientes con merma, el Food Cost % y el precio rentable por porción.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-costo-receta-precio-venta.html">Abrir calculadora &rarr;</a>
             </div>
             
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Project Quote &amp; Margin Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Protect project margins from scope creep with pre-built Excel quote and change-order templates.</p>
-              <a class="btn btn-secondary" href="tools/project-quote-margin-calculator.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Precios para Rappi, PedidosYa y Uber Eats</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Descubre a qué precio debes vender en apps de delivery para conservar exactamente la misma ganancia que en salón.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-comisiones-rappi-pedidosya-ubereats.html">Abrir calculadora &rarr;</a>
             </div>
             
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Monthly Retainer Pricing Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Package recurring client retainers with clear hour caps and automatic overage pricing.</p>
-              <a class="btn btn-secondary" href="tools/retainer-pricing-calculator.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Merma y Rendimiento en Cocina</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Convierte el peso bruto comprado en costo real por kilo limpio después de limpiar carnes, frutas o vegetales.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-merma-rendimiento-alimentos.html">Abrir calculadora &rarr;</a>
             </div>
             
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Freelance Tax Reserve &amp; Runway Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Track every invoice, quarterly tax reserve, and 12-month cash runway in one automated workbook.</p>
-              <a class="btn btn-secondary" href="tools/freelance-tax-runway-calculator.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Punto de Equilibrio para Restaurantes</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Calcula cuántas ventas y clientes diarios necesitas para cubrir alquiler, nómina y servicios sin perder dinero.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-punto-equilibrio-restaurante.html">Abrir calculadora &rarr;</a>
             </div>
             
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Late Invoice Fee &amp; Follow-Up Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Stop chasing unpaid invoices manually—upgrade your full pricing, billing, and follow-up system.</p>
-              <a class="btn btn-secondary" href="tools/late-fee-invoice-calculator.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Precios para Tortas y Repostería</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Incluye insumos, empaque, horno/gas y tus horas de trabajo — más cotización lista para copiar a WhatsApp.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-precios-pasteleria-reposteria.html">Abrir calculadora &rarr;</a>
             </div>
             
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Consultant Day Rate to Full-Time Salary Converter</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Compare independent day rates vs W-2/salaried offers after taxes, PTO, and benefits.</p>
-              <a class="btn btn-secondary" href="tools/day-rate-to-salary-converter.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Prime Cost (Alimentos + Personal)</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Mide tu indicador clave gastronómico y verifica al instante si tu operación está debajo del límite sano del 60%.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-prime-cost-restaurante.html">Abrir calculadora &rarr;</a>
             </div>
             
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Solo Studio Utilization &amp; Capacity Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Discover your true monthly billable capacity before overbooking clients or burning out.</p>
-              <a class="btn btn-secondary" href="tools/agency-utilization-rate-calculator.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Ingeniería de Menú (Matriz de Platos)</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Clasifica cada plato como Estrella, Caballito, Rompecabezas o Perro según su margen y popularidad.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-rentabilidad-menu-platos.html">Abrir calculadora &rarr;</a>
             </div>
             
             <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Client Discount vs Margin Break-Even Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">See how much extra work a 15% client discount forces you to deliver just to make the same profit.</p>
-              <a class="btn btn-secondary" href="tools/client-discount-break-even-calculator.html">Launch Calculator &rarr;</a>
-            </div>
-            
-            <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Freelance Platform Fee Calculator (Upwork, Fiverr, PayPal &amp; Stripe)</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Gross up your client invoice so marketplace and payment processor fees never cut into your net pay.</p>
-              <a class="btn btn-secondary" href="tools/freelance-platform-fee-calculator.html">Launch Calculator &rarr;</a>
-            </div>
-            
-            <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Contractor vs Full-Time Employee Cost Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Show clients why hiring you on a monthly retainer costs less than a salaried full-time hire.</p>
-              <a class="btn btn-secondary" href="tools/contractor-vs-employee-cost-calculator.html">Launch Calculator &rarr;</a>
-            </div>
-            
-            <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Retainer MRR Salary-Replacement Calculator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Calculate the exact number of monthly retainer clients needed to replace your full-time paycheck.</p>
-              <a class="btn btn-secondary" href="tools/saas-mrr-freelance-bridge-calculator.html">Launch Calculator &rarr;</a>
-            </div>
-            
-            <div class="card">
-              <span class="pill">FREE CALCULATOR</span>
-              <h3 style="margin:10px 0 8px;">Quarterly Self-Employment Tax Safe-Harbor Estimator</h3>
-              <p style="color:var(--muted); font-size:0.95rem;">Calculate safe-harbor quarterly tax transfers so you stay penalty-free all year.</p>
-              <a class="btn btn-secondary" href="tools/quarterly-estimated-tax-penalty-estimator.html">Launch Calculator &rarr;</a>
+              <span class="pill">CALCULADORA GRATIS</span>
+              <h3 style="margin:10px 0 8px;">Calculadora de Costo y Margen para Café y Bebidas</h3>
+              <p style="color:var(--muted); font-size:0.95rem;">Calcula el costo real por vaso incluyendo grano, leche, jarabes, vaso, tapa y sorbete.</p>
+              <a class="btn btn-secondary" href="tools/calculadora-margen-ganancia-bebidas-cafe.html">Abrir calculadora &rarr;</a>
             </div>
             </div>
     </section>
 
     <section class="section">
-      <h2>Pro Downloadable Systems (Instant ZIP)</h2>
+      <h2>Sistemas Excel Pro Descargables (Con Gráficos y Fórmulas)</h2>
       <div class="grid grid-3">
             <div class="card">
-              <img class="cover-img" src="assets/covers/freelance-pricing-os-cover.png" alt="Freelance Pricing OS cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">Most Popular</span>
-              <h3 style="margin:10px 0 6px;">Freelance Pricing OS</h3>
-              <div class="price-tag">$19</div>
-              <p style="color:var(--muted); font-size:0.95rem;">Excel Rate &amp; Profit Planner + 3-Tier Quote Builder + Client Proposal &amp; Rate Increase Scripts.</p>
-              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('freelance-pricing-os', 'paypal')">Buy Now — PayPal or Card ($19)</button></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+              <img class="cover-img" src="assets/covers/sistema-costeo-recetas-pro-cover.png" alt="Portada Sistema de Costeo de Recetas PRO" width="1200" height="800" loading="lazy" />
+              <span class="pill">Más Vendido · Restaurantes y Dark Kitchens</span>
+              <h3 style="margin:10px 0 6px;">Sistema de Costeo de Recetas PRO</h3>
+              <div class="price-tag">$15 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD</span></div>
+              <p style="color:var(--muted); font-size:0.95rem;">Excel con 5 pestañas conectadas (Dashboard, Base de Insumos con merma, Escandallo INDEX/MATCH, Precios Rappi/PedidosYa/UberEats e Ingeniería de Menú) + Plantillas de Proveedores.</p>
+              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Comprar ahora — PayPal o Tarjeta ($15 USD)</button></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
             </div>
             
             <div class="card">
-              <img class="cover-img" src="assets/covers/retainer-profit-kit-cover.png" alt="Retainer Profit Kit cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">Best for Agencies</span>
-              <h3 style="margin:10px 0 6px;">Retainer Profit Kit</h3>
-              <div class="price-tag">$15</div>
-              <p style="color:var(--muted); font-size:0.95rem;">Retainer Tier Designer + Scope-Creep Impact Calculator + Agreement Checklist &amp; Change Order Pack.</p>
-              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('retainer-profit-kit', 'paypal')">Buy Now — PayPal or Card ($15)</button></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+              <img class="cover-img" src="assets/covers/kit-rentabilidad-reposteria-cover.png" alt="Portada Kit de Rentabilidad para Repostería" width="1200" height="800" loading="lazy" />
+              <span class="pill">Ideal Pastelería y Emprendimientos</span>
+              <h3 style="margin:10px 0 6px;">Kit de Rentabilidad para Repostería</h3>
+              <div class="price-tag">$12 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD</span></div>
+              <p style="color:var(--muted); font-size:0.95rem;">Excel para pastelería y postres desde casa (Dashboard, Insumos por gramo, Cotizador de Tortas con gas/empaque/mano de obra y Agenda de Pedidos con anticipos).</p>
+              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('kit-rentabilidad-reposteria', 'paypal')">Comprar ahora — PayPal o Tarjeta ($12 USD)</button></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
             </div>
             
             <div class="card">
-              <img class="cover-img" src="assets/covers/solopreneur-tax-runway-cover.png" alt="Solopreneur Tax &amp; Runway Tracker cover" width="1200" height="800" loading="lazy" />
-              <span class="pill">Starter Essential</span>
-              <h3 style="margin:10px 0 6px;">Solopreneur Tax &amp; Runway Tracker</h3>
-              <div class="price-tag">$12</div>
-              <p style="color:var(--muted); font-size:0.95rem;">12-Month Runway &amp; Quarterly Tax Reserve Excel Workbook + Invoice Follow-Up Scripts.</p>
-              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('solopreneur-tax-runway', 'paypal')">Buy Now — PayPal or Card ($12)</button></div><div class="trust-note">Instant ZIP download · Works in Excel &amp; Google Sheets · Secure PayPal &amp; Card checkout</div>
+              <img class="cover-img" src="assets/covers/control-financiero-restaurante-cover.png" alt="Portada Control Financiero Gastronómico PRO" width="1200" height="800" loading="lazy" />
+              <span class="pill">Control Total · Cafés y Restaurantes</span>
+              <h3 style="margin:10px 0 6px;">Control Financiero Gastronómico PRO</h3>
+              <div class="price-tag">$17 <span style="font-size:0.9rem;color:var(--muted);font-weight:400;">USD</span></div>
+              <p style="color:var(--muted); font-size:0.95rem;">Excel gerencial (Dashboard Prime Cost, Punto de Equilibrio diario, Flujo de Caja 12 meses Salón vs Delivery y Registro de Compras con SUMIF).</p>
+              <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('control-financiero-restaurante', 'paypal')">Comprar ahora — PayPal o Tarjeta ($17 USD)</button></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
             </div>
             </div>
     </section>
 
     <section class="section card">
-      <h2>Learn the Exact Pricing &amp; Margin Formulas</h2>
-      <p style="color:var(--muted);">Read our step-by-step playbooks on hourly rates, platform fees, day-rate comparisons, discounts, retainers, and cash runway.</p>
-      <a class="btn btn-secondary" href="blog/index.html">Read Freelance Finance Guides &rarr;</a>
+      <h2>Guías Prácticas de Costeo y Rentabilidad</h2>
+      <p style="color:var(--muted);">Aprende paso a paso a calcular escandallos con merma, fijar precios en apps de delivery, cotizar tortas y controlar tu Prime Cost.</p>
+      <a class="btn btn-secondary" href="blog/index.html">Leer Guías de MargenChef &rarr;</a>
     </section>
     
   </main>
 
   <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
     <div class="modal-card">
-      <h3 id="modal-product-title">Pro Kit Checkout</h3>
-      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
       <div class="notice">
-        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
       </div>
       <div class="btn-row" style="margin-top: 16px;">
-        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
       </div>
     </div>
   </div>
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
-      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
     </div>
   </footer>
   <script src="assets/app.js"></script>

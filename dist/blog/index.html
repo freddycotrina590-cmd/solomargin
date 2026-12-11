@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freelance Pricing &amp; Finance Guides | SoloMargin</title>
-  <meta name="description" content="Actionable guides on freelance hourly rates, day rates, discount margins, retainer pricing, tax reserves, and cash runway." />
+  <title>Guías de Costeo de Recetas, Delivery y Repostería | MargenChef</title>
+  <meta name="description" content="Aprende a calcular costos de recetas, merma, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería y Prime Cost." />
   <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/blog/index.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Freelance Pricing &amp; Finance Guides | SoloMargin" />
-  <meta property="og:description" content="Actionable guides on freelance hourly rates, day rates, discount margins, retainer pricing, tax reserves, and cash runway." />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Guías de Costeo de Recetas, Delivery y Repostería | MargenChef" />
+  <meta property="og:description" content="Aprende a calcular costos de recetas, merma, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería y Prime Cost." />
   <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/blog/index.html" />
   <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Freelance Pricing &amp; Finance Guides | SoloMargin" />
-  <meta name="twitter:description" content="Actionable guides on freelance hourly rates, day rates, discount margins, retainer pricing, tax reserves, and cash runway." />
+  <meta name="twitter:title" content="Guías de Costeo de Recetas, Delivery y Repostería | MargenChef" />
+  <meta name="twitter:description" content="Aprende a calcular costos de recetas, merma, comisiones Rappi/PedidosYa/Uber Eats, precios de repostería y Prime Cost." />
   <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
   
   <link rel="stylesheet" href="../assets/styles.css" />
@@ -21,12 +22,19 @@
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="../index.html"><span class="dot"></span>SoloMargin</a>
+      <a class="brand" href="../index.html"><span class="dot"></span>MargenChef</a>
       <nav class="nav-links">
-        <a href="../index.html#tools">Free Tools</a>
-        <a href="../store/index.html">Pro Kits</a>
-        <a href="../blog/index.html">Guides</a>
-        <a class="btn btn-primary" href="../store/index.html">Get Pro Templates</a>
+        <a href="../index.html#herramientas">Calculadoras Gratis</a>
+        <a href="../store/index.html">Plantillas Excel Pro</a>
+        <a href="../blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="../store/index.html">Ver Sistemas Excel</a>
       </nav>
     </div>
   </header>
@@ -34,65 +42,44 @@
   <main class="container">
     
         <section class="hero" style="padding-bottom:16px;">
-          <div class="hero-badge">Free Playbooks &amp; Pricing Guides</div>
-          <h1>SoloMargin Freelance Finance Guides</h1>
-          <p class="lead">Actionable pricing, retainer, and cash-flow frameworks paired with free interactive calculators.</p>
+          <div class="hero-badge">Guías Prácticas de Costeo y Rentabilidad</div>
+          <h1>Guías Gastronómicas de MargenChef</h1>
+          <p class="lead">Fórmulas claras para costear recetas, fijar precios en apps de delivery, cotizar repostería y controlar tu restaurante.</p>
         </section>
         <section class="section"><div class="grid grid-3">
                 <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">How to Calculate Your Freelance Hourly Rate Without Undercharging</h2>
-                  <p style="color:var(--muted);">Learn the exact formula freelancers use to factor taxes, unbillable admin hours, business expenses, and vacation weeks into a profitable hourly rate.</p>
-                  <a class="btn btn-secondary" href="how-to-calculate-your-freelance-hourly-rate.html">Read Guide &rarr;</a>
+                  <span class="pill">GUÍA PRÁCTICA</span>
+                  <h2 style="margin:10px 0 8px;">Cómo Calcular el Costo Real de una Receta y Fijar tu Precio de Venta</h2>
+                  <p style="color:var(--muted);">Guía práctica con fórmula exacta de escandallo: incluye merma de ingredientes, empaque, Food Cost objetivo (28%–32%) y margen por porción.</p>
+                  <a class="btn btn-secondary" href="como-calcular-costo-receta-y-food-cost.html">Leer guía &rarr;</a>
                 </article>
                 
                 <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">How to Price Monthly Retainers Without Burning Out on Scope Creep</h2>
-                  <p style="color:var(--muted);">Structure predictable monthly client retainers with clear hour caps, smart commitment discounts, and clean overage billing.</p>
-                  <a class="btn btn-secondary" href="how-to-price-monthly-retainers-without-scope-creep.html">Read Guide &rarr;</a>
+                  <span class="pill">GUÍA PRÁCTICA</span>
+                  <h2 style="margin:10px 0 8px;">Cómo Fijar Precios en Rappi, PedidosYa y Uber Eats sin Regalar tu Ganancia</h2>
+                  <p style="color:var(--muted);">Aprende la fórmula gross-up exacta para compensar comisiones del 27%–30%, IVA/IGV sobre comisión y empaques de delivery.</p>
+                  <a class="btn btn-secondary" href="como-fijar-precios-en-rappi-pedidosya-y-ubereats-sin-perder-dinero.html">Leer guía &rarr;</a>
                 </article>
                 
                 <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">The Freelance Tax Reserve &amp; 6-Month Cash Runway System</h2>
-                  <p style="color:var(--muted);">Avoid tax-season surprises and client desperation by automating your monthly tax reserve and tracking your true cash runway.</p>
-                  <a class="btn btn-secondary" href="freelance-tax-reserve-and-runway-guide.html">Read Guide &rarr;</a>
+                  <span class="pill">GUÍA PRÁCTICA</span>
+                  <h2 style="margin:10px 0 8px;">Cómo Calcular el Precio de Tortas y Repostería desde Casa sin Trabajar Gratis</h2>
+                  <p style="color:var(--muted);">Incluye gramos exactos de insumos, cajas doradas, gas del horno, tus horas de decoración y un margen real para hacer crecer tu pastelería.</p>
+                  <a class="btn btn-secondary" href="como-calcular-precios-de-tortas-y-reposteria-desde-casa.html">Leer guía &rarr;</a>
                 </article>
                 
                 <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">Consultant Day Rate vs Full-Time Salary: How to Compare Offers Properly</h2>
-                  <p style="color:var(--muted);">Learn why $750/day does not equal a $195,000 salary and how to factor PTO, health benefits, self-employment tax, and bench weeks.</p>
-                  <a class="btn btn-secondary" href="consultant-day-rate-vs-full-time-salary-guide.html">Read Guide &rarr;</a>
+                  <span class="pill">GUÍA PRÁCTICA</span>
+                  <h2 style="margin:10px 0 8px;">Punto de Equilibrio y Prime Cost: Los 2 Números que Salvan a un Restaurante</h2>
+                  <p style="color:var(--muted);">Descubre cuántos clientes diarios necesitas para no perder dinero y cómo mantener tu Prime Cost (alimentos + nómina) debajo del 60%.</p>
+                  <a class="btn btn-secondary" href="punto-de-equilibrio-y-prime-cost-para-restaurantes.html">Leer guía &rarr;</a>
                 </article>
                 
                 <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">Why a 15% Client Discount Costs Way More Than 15% of Your Profit</h2>
-                  <p style="color:var(--muted);">See the math behind discount margin erosion and learn what to offer clients instead of cutting your hourly or project rate.</p>
-                  <a class="btn btn-secondary" href="why-client-discounts-destroy-freelance-profit-margins.html">Read Guide &rarr;</a>
-                </article>
-                
-                <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">Upwork, Fiverr &amp; PayPal Fees: How Much to Add So You Keep 100% of Your Rate</h2>
-                  <p style="color:var(--muted);">Stop losing 10% to 20% of your freelance pay to marketplace and payment fees—learn the exact gross-up formula.</p>
-                  <a class="btn btn-secondary" href="upwork-fiverr-paypal-fees-how-much-to-add-to-your-rate.html">Read Guide &rarr;</a>
-                </article>
-                
-                <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">Contractor vs Full-Time Employee: The Real Cost Math Clients Need to See</h2>
-                  <p style="color:var(--muted);">Learn how to compare a $95k salaried hire against a freelance retainer by accounting for payroll taxes, benefits, PTO, and overhead.</p>
-                  <a class="btn btn-secondary" href="contractor-vs-full-time-employee-true-cost-breakdown.html">Read Guide &rarr;</a>
-                </article>
-                
-                <article class="card">
-                  <span class="pill">GUIDE</span>
-                  <h2 style="margin:10px 0 8px;">How Many Monthly Retainer Clients Do You Need to Replace a Full-Time Salary?</h2>
-                  <p style="color:var(--muted);">Calculate your exact gross MRR target after taxes and overhead—and see how 3 to 5 retainers create calm freelance income.</p>
-                  <a class="btn btn-secondary" href="how-many-retainer-clients-to-replace-your-salary.html">Read Guide &rarr;</a>
+                  <span class="pill">GUÍA PRÁCTICA</span>
+                  <h2 style="margin:10px 0 8px;">Cómo Controlar la Merma en Cocina y Subir tu Margen 5% sin Subir Precios</h2>
+                  <p style="color:var(--muted);">Mide el rendimiento real al limpiar proteínas y vegetales, corrige tus escandallos y evita fugas invisibles de dinero en compras.</p>
+                  <a class="btn btn-secondary" href="como-controlar-la-merma-en-cocina-y-subir-tu-margen.html">Leer guía &rarr;</a>
                 </article>
                 </div></section>
         
@@ -100,21 +87,21 @@
 
   <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
     <div class="modal-card">
-      <h3 id="modal-product-title">Pro Kit Checkout</h3>
-      <p style="color: var(--muted); margin-top: 0;">Selected method: <strong id="modal-channel-label">PayPal</strong></p>
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
       <div class="notice">
-        Checkout link is being updated. Please use the PayPal or Card checkout button on the product card.
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
       </div>
       <div class="btn-row" style="margin-top: 16px;">
-        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Close</button>
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
       </div>
     </div>
   </div>
 
   <footer class="site-footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>SoloMargin</strong> — Free calculators &amp; formula-driven Excel systems for freelancers.</div>
-      <div>Instant ZIP Delivery · Secure PayPal &amp; Card Checkout</div>
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
     </div>
   </footer>
   <script src="../assets/app.js"></script>

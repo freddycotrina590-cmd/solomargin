@@ -74,9 +74,9 @@ class SoloMarginHandler(http.server.SimpleHTTPRequestHandler):
         if route == "/api/simulate-sale":
             agent = TreasuryAgent(ROOT_DIR)
             entry = agent.record_sale(
-                product_slug=str(payload.get("product_slug", "freelance-pricing-os")),
+                product_slug=str(payload.get("product_slug", "sistema-costeo-recetas-pro")),
                 channel=str(payload.get("channel", "paypal")),
-                gross_usd=float(payload.get("amount", 19.0)),
+                gross_usd=float(payload.get("amount", 15.0)),
                 simulated=True,
             )
             run_pipeline("treasury", ROOT_DIR)

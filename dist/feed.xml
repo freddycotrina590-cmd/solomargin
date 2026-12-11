@@ -1,65 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>SoloMargin — Freelance Pricing &amp; Finance Guides</title>
+  <title>MargenChef — Guías de Costeo Gastronómico, Delivery y Repostería</title>
   <link>https://freddycotrina590-cmd.github.io/solomargin/</link>
-  <description>Free financial calculators and practical pricing guides for freelancers.</description>
-  <language>en-us</language>
+  <description>Calculadoras gratuitas y guías prácticas de rentabilidad para restaurantes, dark kitchens y reposterías.</description>
+  <language>es</language>
   <item>
-    <title>How to Calculate Your Freelance Hourly Rate Without Undercharging</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/how-to-calculate-your-freelance-hourly-rate.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/how-to-calculate-your-freelance-hourly-rate.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>Learn the exact formula freelancers use to factor taxes, unbillable admin hours, business expenses, and vacation weeks into a profitable hourly rate.</description>
+    <title>Cómo Calcular el Costo Real de una Receta y Fijar tu Precio de Venta</title>
+    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/como-calcular-costo-receta-y-food-cost.html</link>
+    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/como-calcular-costo-receta-y-food-cost.html</guid>
+    <pubDate>Fri, 11 Dec 2026 16:25:51 +0000</pubDate>
+    <description>Guía práctica con fórmula exacta de escandallo: incluye merma de ingredientes, empaque, Food Cost objetivo (28%–32%) y margen por porción.</description>
   </item>
   <item>
-    <title>How to Price Monthly Retainers Without Burning Out on Scope Creep</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/how-to-price-monthly-retainers-without-scope-creep.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/how-to-price-monthly-retainers-without-scope-creep.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>Structure predictable monthly client retainers with clear hour caps, smart commitment discounts, and clean overage billing.</description>
+    <title>Cómo Fijar Precios en Rappi, PedidosYa y Uber Eats sin Regalar tu Ganancia</title>
+    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/como-fijar-precios-en-rappi-pedidosya-y-ubereats-sin-perder-dinero.html</link>
+    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/como-fijar-precios-en-rappi-pedidosya-y-ubereats-sin-perder-dinero.html</guid>
+    <pubDate>Fri, 11 Dec 2026 16:25:51 +0000</pubDate>
+    <description>Aprende la fórmula gross-up exacta para compensar comisiones del 27%–30%, IVA/IGV sobre comisión y empaques de delivery.</description>
   </item>
   <item>
-    <title>The Freelance Tax Reserve &amp; 6-Month Cash Runway System</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/freelance-tax-reserve-and-runway-guide.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/freelance-tax-reserve-and-runway-guide.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>Avoid tax-season surprises and client desperation by automating your monthly tax reserve and tracking your true cash runway.</description>
+    <title>Cómo Calcular el Precio de Tortas y Repostería desde Casa sin Trabajar Gratis</title>
+    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/como-calcular-precios-de-tortas-y-reposteria-desde-casa.html</link>
+    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/como-calcular-precios-de-tortas-y-reposteria-desde-casa.html</guid>
+    <pubDate>Fri, 11 Dec 2026 16:25:51 +0000</pubDate>
+    <description>Incluye gramos exactos de insumos, cajas doradas, gas del horno, tus horas de decoración y un margen real para hacer crecer tu pastelería.</description>
   </item>
   <item>
-    <title>Consultant Day Rate vs Full-Time Salary: How to Compare Offers Properly</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/consultant-day-rate-vs-full-time-salary-guide.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/consultant-day-rate-vs-full-time-salary-guide.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>Learn why $750/day does not equal a $195,000 salary and how to factor PTO, health benefits, self-employment tax, and bench weeks.</description>
+    <title>Punto de Equilibrio y Prime Cost: Los 2 Números que Salvan a un Restaurante</title>
+    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/punto-de-equilibrio-y-prime-cost-para-restaurantes.html</link>
+    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/punto-de-equilibrio-y-prime-cost-para-restaurantes.html</guid>
+    <pubDate>Fri, 11 Dec 2026 16:25:51 +0000</pubDate>
+    <description>Descubre cuántos clientes diarios necesitas para no perder dinero y cómo mantener tu Prime Cost (alimentos + nómina) debajo del 60%.</description>
   </item>
   <item>
-    <title>Why a 15% Client Discount Costs Way More Than 15% of Your Profit</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/why-client-discounts-destroy-freelance-profit-margins.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/why-client-discounts-destroy-freelance-profit-margins.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>See the math behind discount margin erosion and learn what to offer clients instead of cutting your hourly or project rate.</description>
-  </item>
-  <item>
-    <title>Upwork, Fiverr &amp; PayPal Fees: How Much to Add So You Keep 100% of Your Rate</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/upwork-fiverr-paypal-fees-how-much-to-add-to-your-rate.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/upwork-fiverr-paypal-fees-how-much-to-add-to-your-rate.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>Stop losing 10% to 20% of your freelance pay to marketplace and payment fees—learn the exact gross-up formula.</description>
-  </item>
-  <item>
-    <title>Contractor vs Full-Time Employee: The Real Cost Math Clients Need to See</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/contractor-vs-full-time-employee-true-cost-breakdown.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/contractor-vs-full-time-employee-true-cost-breakdown.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>Learn how to compare a $95k salaried hire against a freelance retainer by accounting for payroll taxes, benefits, PTO, and overhead.</description>
-  </item>
-  <item>
-    <title>How Many Monthly Retainer Clients Do You Need to Replace a Full-Time Salary?</title>
-    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/how-many-retainer-clients-to-replace-your-salary.html</link>
-    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/how-many-retainer-clients-to-replace-your-salary.html</guid>
-    <pubDate>Fri, 11 Dec 2026 16:14:30 +0000</pubDate>
-    <description>Calculate your exact gross MRR target after taxes and overhead—and see how 3 to 5 retainers create calm freelance income.</description>
+    <title>Cómo Controlar la Merma en Cocina y Subir tu Margen 5% sin Subir Precios</title>
+    <link>https://freddycotrina590-cmd.github.io/solomargin/blog/como-controlar-la-merma-en-cocina-y-subir-tu-margen.html</link>
+    <guid isPermaLink="true">https://freddycotrina590-cmd.github.io/solomargin/blog/como-controlar-la-merma-en-cocina-y-subir-tu-margen.html</guid>
+    <pubDate>Fri, 11 Dec 2026 16:25:51 +0000</pubDate>
+    <description>Mide el rendimiento real al limpiar proteínas y vegetales, corrige tus escandallos y evita fugas invisibles de dinero en compras.</description>
   </item>
 </channel>
 </rss>

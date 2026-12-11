@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Merma y Rendimiento de Alimentos | MargenChef</title>
+  <meta name="description" content="Calcula gratis el rendimiento, porcentaje de merma y costo real por kilo limpio de carnes, pescados, frutas y vegetales." />
+  <link rel="canonical" href="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-merma-rendimiento-alimentos.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Calculadora de Merma y Rendimiento de Alimentos | MargenChef" />
+  <meta property="og:description" content="Calcula gratis el rendimiento, porcentaje de merma y costo real por kilo limpio de carnes, pescados, frutas y vegetales." />
+  <meta property="og:url" content="https://freddycotrina590-cmd.github.io/solomargin/tools/calculadora-merma-rendimiento-alimentos.html" />
+  <meta property="og:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Merma y Rendimiento de Alimentos | MargenChef" />
+  <meta name="twitter:description" content="Calcula gratis el rendimiento, porcentaje de merma y costo real por kilo limpio de carnes, pescados, frutas y vegetales." />
+  <meta name="twitter:image" content="https://freddycotrina590-cmd.github.io/solomargin/assets/og-cover.png" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Merma y Rendimiento de Alimentos", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la merma promedio de proteínas y vegetales?", "acceptedAnswer": {"@type": "Answer", "text": "Pollo y lomo limpio suelen perder entre 12% y 20%; salmón entero 18%–25%; papas y paltas entre 20% y 30%."}}, {"@type": "Question", "name": "¿Cada cuánto conviene medir la merma en cocina?", "acceptedAnswer": {"@type": "Answer", "text": "Cada vez que cambies de proveedor o cortes un producto nuevo de alto costo."}}, {"@type": "Question", "name": "¿La merma aprovechable (huesos para fondos) reduce el costo?", "acceptedAnswer": {"@type": "Answer", "text": "Si realmente la usas para caldos que reemplazan compras externas, puedes asignarle un valor de recuperación; si va a basura, es merma 100%."}}]}]</script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html"><span class="dot"></span>MargenChef</a>
+      <nav class="nav-links">
+        <a href="../index.html#herramientas">Calculadoras Gratis</a>
+        <a href="../store/index.html">Plantillas Excel Pro</a>
+        <a href="../blog/index.html">Guías</a>
+        <select id="global-currency" class="currency-select" aria-label="Moneda" onchange="setCurrencySymbol(this.value)">
+          <option value="$">$ USD</option>
+          <option value="S/">S/ PEN</option>
+          <option value="MX$">MX$ MXN</option>
+          <option value="COP$">COP$</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <a class="btn btn-primary" href="../store/index.html">Ver Sistemas Excel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section">
+      <span class="pill">CALCULADORA GRATIS</span>
+      <h1>Calculadora de Merma y Rendimiento en Cocina</h1>
+      <p class="lead" style="margin-left:0;">Calcula el porcentaje real de desperdicio al limpiar carnes, pescados, verduras o frutas y el verdadero costo por kilo útil.</p>
+      <div class="calc-layout">
+        <div class="card">
+          <div class="field"><label for="mr-bruto">Peso Bruto Comprado (kg o g)</label><input id="mr-bruto" type="number" value="10" min="0.01" step="0.1" oninput="calcMerma()"></div>
+          <div class="field"><label for="mr-neto">Peso Neto Limpio Aprovechable (misma unidad)</label><input id="mr-neto" type="number" value="7.8" min="0.01" step="0.1" oninput="calcMerma()"></div>
+          <div class="field"><label for="mr-precio">Precio Pagado por Kilo/Unidad Bruto (<span class="currency-sym">$</span>)</label><input id="mr-precio" type="number" value="11.50" min="0" step="0.1" oninput="calcMerma()"></div>
+        </div>
+        <div>
+          <div class="card" id="mr-summary">
+            <div class="metric-box"><div class="metric-label">Porcentaje de Rendimiento Útil</div><div class="metric-val" id="mr-rend">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Porcentaje de Merma</div><div class="metric-val" id="mr-pct" style="color:#f59e0b;">0%</div></div>
+            <div class="metric-box"><div class="metric-label">Costo Real por Kilo/Unidad Limpia</div><div class="metric-val" id="mr-real" style="color:#38bdf8;">$0.00</div></div>
+            <button class="btn btn-secondary" type="button" onclick="copyTextById('mr-summary', this)">Copiar Rendimiento</button>
+          </div>
+          
+    <div class="upsell-box">
+      <span class="pill">SISTEMA EXCEL PRO · $15 USD</span>
+      <h2 style="margin: 10px 0 6px;">Guarda Toda tu Base de Insumos con Merma Automática</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;"><strong>Sistema de Costeo de Recetas PRO:</strong> Excel con 5 pestañas conectadas (Dashboard, Base de Insumos con merma, Escandallo INDEX/MATCH, Precios Rappi/PedidosYa/UberEats e Ingeniería de Menú) + Plantillas de Proveedores.</p>
+      <div class="btn-row"><button class="btn btn-paypal" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Comprar ahora — PayPal o Tarjeta ($15 USD)</button><a class="btn btn-secondary" href="../store/index.html">Ver qué incluye</a></div><div class="trust-note">Descarga ZIP inmediata · Compatible con Excel y Google Sheets · Pago seguro PayPal y Tarjeta</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="card">
+        <h2>Cómo funciona la fórmula y preguntas frecuentes</h2>
+        <p style="color:#cbd5e1;">Rendimiento (%) = (Peso Neto Limpio / Peso Bruto) × 100. Costo Real Limpio = Precio de Compra / (Rendimiento %).</p>
+        <div class="faq-item"><h3>¿Cuál es la merma promedio de proteínas y vegetales?</h3><p>Pollo y lomo limpio suelen perder entre 12% y 20%; salmón entero 18%–25%; papas y paltas entre 20% y 30%.</p></div><div class="faq-item"><h3>¿Cada cuánto conviene medir la merma en cocina?</h3><p>Cada vez que cambies de proveedor o cortes un producto nuevo de alto costo.</p></div><div class="faq-item"><h3>¿La merma aprovechable (huesos para fondos) reduce el costo?</h3><p>Si realmente la usas para caldos que reemplazan compras externas, puedes asignarle un valor de recuperación; si va a basura, es merma 100%.</p></div>
+        <div style="margin-top:20px;">
+          <strong style="font-size:0.9rem; color:var(--muted);">Otras calculadoras gratuitas:</strong>
+          <div class="btn-row"><a class="btn btn-secondary" href="calculadora-costo-receta-precio-venta.html">Costo de Receta y Precio de Venta</a><a class="btn btn-secondary" href="calculadora-rentabilidad-menu-platos.html">Ingeniería de Menú</a><a class="btn btn-secondary" href="calculadora-prime-cost-restaurante.html">Prime Cost Restaurante</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <div id="sticky-cta" class="sticky-cta">
+      <div style="font-size:0.9rem;">
+        <strong>Lleva esto a Excel automático:</strong> Sistema de Costeo de Recetas PRO ($15 USD)
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.85rem;" type="button" onclick="copyCurrentUrl(this)">Compartir calculadora</button>
+        <button class="btn btn-primary" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="openCheckout('sistema-costeo-recetas-pro', 'paypal')">Descargar Excel ($15)</button>
+        <button class="sticky-close" type="button" aria-label="Cerrar" onclick="document.getElementById('sticky-cta').style.display='none'">&times;</button>
+      </div>
+    </div>
+    
+  </main>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card">
+      <h3 id="modal-product-title">Sistema Excel Pro</h3>
+      <p style="color: var(--muted); margin-top: 0;">Método elegido: <strong id="modal-channel-label">PayPal</strong></p>
+      <div class="notice">
+        Usa el botón de compra con PayPal o Tarjeta en la tarjeta del producto para completar la descarga instantánea.
+      </div>
+      <div class="btn-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" type="button" onclick="closeCheckoutModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>MargenChef</strong> — Calculadoras gratuitas y sistemas Excel para restaurantes, delivery y repostería.</div>
+      <div>Descarga ZIP inmediata · Pago seguro con PayPal o Tarjeta</div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    function calcMerma() {
+      const bruto = Math.max(0.001, parseFloat(document.getElementById('mr-bruto').value) || 1);
+      const neto = Math.min(bruto, Math.max(0.001, parseFloat(document.getElementById('mr-neto').value) || 0));
+      const precio = parseFloat(document.getElementById('mr-precio').value) || 0;
+      const rend = (neto / bruto) * 100;
+      const merma = 100 - rend;
+      const costoReal = precio / (neto / bruto);
+      document.getElementById('mr-rend').textContent = rend.toFixed(1) + '%';
+      document.getElementById('mr-pct').textContent = merma.toFixed(1) + '%';
+      document.getElementById('mr-real').textContent = fmtMoney(costoReal);
+    }
+    window.recalcActiveTool = calcMerma;
+    calcMerma();
+    </script>
+</body>
+</html>

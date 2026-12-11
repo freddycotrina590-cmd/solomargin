@@ -1,49 +1,48 @@
 {
-  "updated_at": "2026-12-11T16:14:30+00:00",
+  "updated_at": "2026-12-11T16:25:51+00:00",
   "products": [
     {
-      "slug": "freelance-pricing-os",
-      "name": "Freelance Pricing OS",
-      "price_usd": 19.0,
-      "zip_filename": "freelance-pricing-os.zip",
-      "zip_path": "products/freelance-pricing-os.zip",
-      "size_bytes": 9273,
-      "sha256": "e98f61574c9bc623cb46467fb10d79761bff30b4e87533146d56fe464123b959",
-      "files": [
-        "Freelance_Pricing_OS.xlsx",
-        "Proposal_Template.md",
-        "Rate_Increase_Email_Scripts.md",
-        "QuickStart_Guide.md"
-      ],
-      "configured": true
-    },
-    {
-      "slug": "retainer-profit-kit",
-      "name": "Retainer Profit Kit",
+      "slug": "sistema-costeo-recetas-pro",
+      "name": "Sistema de Costeo de Recetas PRO",
       "price_usd": 15.0,
-      "zip_filename": "retainer-profit-kit.zip",
-      "zip_path": "products/retainer-profit-kit.zip",
-      "size_bytes": 7874,
-      "sha256": "8579df51d9533206f5cabfe3acfdf26f4bd1204120a5d2dcda0a1e67d9a0a8e3",
+      "zip_filename": "sistema-costeo-recetas-pro.zip",
+      "zip_path": "products\\sistema-costeo-recetas-pro.zip",
+      "size_bytes": 15082,
+      "sha256": "808bca49c458ac4c1255fa48d96dbc2e8777c5e1da6bfbbe696d0d65f62611fc",
       "files": [
-        "Retainer_Profit_Workbook.xlsx",
-        "Retainer_Agreement_Checklist.md",
-        "Change_Order_Template.md"
+        "Sistema_Costeo_Recetas_PRO.xlsx",
+        "Guia_Rapida_Escandallo.md",
+        "Checklist_Compras_y_Merma.md"
       ],
       "configured": true
     },
     {
-      "slug": "solopreneur-tax-runway",
-      "name": "Solopreneur Tax & Runway Tracker",
+      "slug": "kit-rentabilidad-reposteria",
+      "name": "Kit de Rentabilidad para Repostería",
       "price_usd": 12.0,
-      "zip_filename": "solopreneur-tax-runway.zip",
-      "zip_path": "products/solopreneur-tax-runway.zip",
-      "size_bytes": 8136,
-      "sha256": "2d425ec4e6506b3432663733b22341a20e343a86c2193953b288850da0347d53",
+      "zip_filename": "kit-rentabilidad-reposteria.zip",
+      "zip_path": "products\\kit-rentabilidad-reposteria.zip",
+      "size_bytes": 12297,
+      "sha256": "d17dca950aa886354c3c619d38093c75e623f43ab2695e0a67ac340ff10dc1a1",
       "files": [
-        "Tax_Runway_Tracker.xlsx",
-        "Quarterly_Tax_Checklist.md",
-        "Invoice_Followup_Scripts.md"
+        "Rentabilidad_Reposteria_PRO.xlsx",
+        "Guia_Rapida_Reposteria.md",
+        "Plantillas_WhatsApp_Pedidos.md"
+      ],
+      "configured": true
+    },
+    {
+      "slug": "control-financiero-restaurante",
+      "name": "Control Financiero Gastronómico PRO",
+      "price_usd": 17.0,
+      "zip_filename": "control-financiero-restaurante.zip",
+      "zip_path": "products\\control-financiero-restaurante.zip",
+      "size_bytes": 13212,
+      "sha256": "79f5403f72ab442a865a24b2d98d8fdf70a044b8b713d61d487a1e8e2b5e23d9",
+      "files": [
+        "Control_Financiero_Gastro_PRO.xlsx",
+        "Guia_Control_Financiero.md",
+        "Checklist_Cierre_Mensual.md"
       ],
       "configured": true
     }

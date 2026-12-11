@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T16:14:30+00:00",
+  "updated_at": "2026-12-11T16:25:24+00:00",
   "safety_policy": "Los agentes calculan y proponen reinversiones automáticamente, pero nunca gastan dinero real sin confirmación humana.",
   "reinvestment_ratio": 0.7,
   "real_totals": {
@@ -39,15 +39,15 @@
         "level": 0,
         "threshold_usd": 0.0,
         "title": "Nivel 0 ($0): Infraestructura Gratuita",
-        "action": "Publicar en GitHub Pages / Cloudflare Pages ($0), cobrar por Payhip/Gumroad + Crypto y activar ciclos semanales gratuitos.",
+        "action": "Publicar en GitHub Pages ($0), cobrar vía Payhip + Gumroad Discover y activar ciclos automáticos semanales.",
         "auto_ready": true
       }
     ],
     "next_milestone": {
       "level": 1,
       "threshold_usd": 15.0,
-      "title": "Nivel 1 ($15): Dominio .com propio + Cloudflare Analytics",
-      "action": "Registrar dominio .com (~$10-$12/ano) en Cloudflare Registrar o Porkbun y actualizar SITE_BASE_URL para mejorar confianza y SEO.",
+      "title": "Nivel 1 ($15): Dominio .com propio (margenchef.com) + IndexNow",
+      "action": "Registrar dominio .com (~$10-$12/año) para multiplicar confianza y activar indexación instantánea IndexNow en raíz.",
       "auto_ready": false,
       "remaining_usd": 15.0
     }
@@ -59,15 +59,15 @@
         "level": 0,
         "threshold_usd": 0.0,
         "title": "Nivel 0 ($0): Infraestructura Gratuita",
-        "action": "Publicar en GitHub Pages / Cloudflare Pages ($0), cobrar por Payhip/Gumroad + Crypto y activar ciclos semanales gratuitos.",
+        "action": "Publicar en GitHub Pages ($0), cobrar vía Payhip + Gumroad Discover y activar ciclos automáticos semanales.",
         "auto_ready": true
       }
     ],
     "next_milestone": {
       "level": 1,
       "threshold_usd": 15.0,
-      "title": "Nivel 1 ($15): Dominio .com propio + Cloudflare Analytics",
-      "action": "Registrar dominio .com (~$10-$12/ano) en Cloudflare Registrar o Porkbun y actualizar SITE_BASE_URL para mejorar confianza y SEO.",
+      "title": "Nivel 1 ($15): Dominio .com propio (margenchef.com) + IndexNow",
+      "action": "Registrar dominio .com (~$10-$12/año) para multiplicar confianza y activar indexación instantánea IndexNow en raíz.",
       "auto_ready": false,
       "remaining_usd": 15.0
     }
